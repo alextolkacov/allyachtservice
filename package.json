@@ -22,6 +22,7 @@
     "check:calculators": "node scripts/check-calculator-localisation.mjs",
     "check:docs": "node scripts/check-documentation.mjs",
     "check:seo": "node scripts/check-seo-output.mjs",
+    "check:analytics": "node scripts/check-analytics.mjs",
     "typecheck": "astro check && tsc --project functions/tsconfig.json --noEmit",
     "functions:types": "wrangler types --path=./functions/types.d.ts",
     "preview:cloudflare": "npm run build && wrangler pages dev dist"

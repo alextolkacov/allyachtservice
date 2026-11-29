@@ -723,7 +723,7 @@ const translatedLegalRoutes = [
     ru: '/ru/cookie-policy',
     title: 'Политика cookies и хранения данных | All Yacht Service',
     description:
-      'Информация о cookies, Cloudflare Turnstile и данных калькуляторов, временно сохраняемых в браузере на сайте All Yacht Service.',
+      'Информация о cookies, Cloudflare Turnstile, данных калькуляторов и аналитике Google Analytics на сайте All Yacht Service.',
     heading: 'Политика использования cookies и хранения данных в браузере',
   },
   {
@@ -1327,7 +1327,9 @@ if (existsSync(distDirectory)) {
       );
     }
     assert(
-      !/\b(?:null|undefined|company name here)\b/iu.test(html),
+      !/\b(?:null|undefined|company name here)\b/iu.test(
+        html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/giu, ''),
+      ),
       `${route.ru} renders an unresolved configuration token.`,
     );
   }
@@ -1349,6 +1351,7 @@ if (existsSync(distDirectory)) {
     'ays:pre-purchase-survey-estimate:v1',
     'ays:yacht-delivery-estimate:v1',
     'ays:contact-prefill',
+    'ays:analytics-consent:v1',
   ]) {
     assert(
       russianCookiePolicy.includes(`<code>${storageKey}</code>`),
@@ -1360,10 +1363,10 @@ if (existsSync(distDirectory)) {
       'Текущий исходный код не создаёт этот ключ.',
     ) &&
       visibleText(russianCookiePolicy).includes(
-        'баннер согласия не реализован',
+        'Google Analytics 4 измеряет посещения только после вашего согласия',
       ) &&
       visibleText(russianCookiePolicy).includes(
-        'настроек Turnstile в панели Cloudflare до запуска',
+        'Изменить выбор можно через «Настройки cookies»',
       ),
     '/ru/cookie-policy does not preserve the current storage or consent assessment.',
   );

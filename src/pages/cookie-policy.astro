@@ -14,9 +14,9 @@ const toc = [
 
 <PolicyPageLayout
   title="Cookie and Browser Storage Policy | All Yacht Service"
-  description="Learn which cookies and browser-storage technologies are used by the All Yacht Service website and how they support essential functions."
+  description="Learn how All Yacht Service uses browser storage and consent-controlled Google Analytics."
   heading="Cookie and Browser Storage Policy"
-  intro="This policy describes the limited browser-storage and security technologies currently used by the All Yacht Service website."
+  intro="This policy describes browser storage, security technologies and optional analytics used by the All Yacht Service website."
   pathname="/cookie-policy"
   routeId="cookiePolicy"
   toc={toc}
@@ -106,6 +106,28 @@ const toc = [
             <td>No, for the current security purpose</td>
             <td>Contact form</td>
           </tr>
+          <tr>
+            <th scope="row"><code>ays:analytics-consent:v1</code></th>
+            <td>All Yacht Service</td>
+            <td>Remembers your analytics choice.</td>
+            <td>First-party <code>localStorage</code></td>
+            <td>Until you change it or clear site data.</td>
+            <td>No; needed to respect your choice</td>
+            <td>All pages</td>
+          </tr>
+          <tr>
+            <th scope="row"
+              >Google Analytics (<code>_ga</code> and related identifiers)</th
+            >
+            <td>Google</td>
+            <td>Measures page visits after analytics consent.</td>
+            <td>Optional first-party analytics cookies and Google requests</td>
+            <td
+              >Set by Google; duration depends on its current configuration.</td
+            >
+            <td>Yes</td>
+            <td>All pages after acceptance</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -163,14 +185,19 @@ const toc = [
   >
     <h2 id="analytics-marketing-heading">5. Analytics and Marketing</h2>
     <p>
-      The website does not currently use analytics or advertising cookies. The
-      current source also contains no marketing tags or social-media embeds.
-      Images are served locally, and fonts use the visitor’s installed system
-      fonts.
+      Google Analytics 4 measures page visits only after you accept analytics.
+      Before acceptance or after rejection, the Google tag is not loaded and no
+      analytics page view is sent. Advertising storage and personalization
+      remain disabled. The website does not add Google Ads conversion or
+      remarketing tags.
     </p>
     <p>
-      If analytics or marketing technologies are introduced, this policy and any
-      required consent controls must be updated before activation.
+      The site sends the page title and URL path without query parameters or
+      fragments. It does not send Contact-form contents to Analytics. Google may
+      process technical visit data under its own service terms. Use the Cookie
+      settings control in the footer to change your choice. Withdrawal stops
+      future tracking and removes accessible first-party Google Analytics
+      cookies.
     </p>
   </section>
 
@@ -178,7 +205,9 @@ const toc = [
     <h2 id="managing-storage-heading">6. Managing Browser Storage</h2>
     <p>
       Browser settings generally allow you to inspect or clear cookies and site
-      data. Closing the relevant tab or browser session normally clears
+      data. The footer Cookie settings control also lets you accept or reject
+      analytics at any time. Closing the relevant tab or browser session
+      normally clears
       <code>sessionStorage</code>. Blocking strictly necessary storage or
       security features may prevent calculator transfer or Contact-form
       submission. Consult the current help documentation for your browser or

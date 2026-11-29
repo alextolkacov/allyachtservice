@@ -122,6 +122,29 @@ const ui = getSharedUi('es');
             <td>No, para la finalidad de seguridad actual</td>
             <td>Formulario de contacto</td>
           </tr>
+          <tr>
+            <th scope="row"><code>ays:analytics-consent:v1</code></th>
+            <td>All Yacht Service</td>
+            <td>Recuerda su elección sobre analítica.</td>
+            <td><code>localStorage</code> propio</td>
+            <td>Hasta que cambie su elección o borre los datos del sitio.</td>
+            <td>No; necesario para respetar su elección</td>
+            <td>Todas las páginas</td>
+          </tr>
+          <tr>
+            <th scope="row"
+              >Google Analytics (<code>_ga</code> e identificadores relacionados)</th
+            >
+            <td>Google</td>
+            <td>Mide las visitas tras aceptar la analítica.</td>
+            <td>Cookies analíticas opcionales y solicitudes a Google</td>
+            <td
+              >Las establece Google; su duración depende de la configuración
+              vigente.</td
+            >
+            <td>Sí</td>
+            <td>Todas las páginas tras la aceptación</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -187,23 +210,19 @@ const ui = getSharedUi('es');
   >
     <h2 id="analytics-marketing-heading">5. Analítica y marketing</h2>
     <p>
-      El sitio web no utiliza actualmente cookies de analítica o publicidad. El
-      código fuente actual tampoco contiene etiquetas de marketing ni contenidos
-      incrustados de redes sociales. Las imágenes se sirven localmente y las
-      fuentes utilizan las tipografías del sistema instaladas en el dispositivo
-      del visitante.
+      Google Analytics 4 mide las visitas solo después de que acepte la
+      analítica. Antes de aceptarla o después de rechazarla, no se carga la
+      etiqueta de Google ni se envían visitas a Analytics. El almacenamiento y
+      la personalización publicitarios permanecen desactivados. El sitio no
+      añade etiquetas de conversión o remarketing de Google Ads.
     </p>
     <p>
-      La implementación auditada utiliza únicamente el almacenamiento esencial
-      de las calculadoras y la seguridad del formulario, por lo que actualmente
-      no requiere un banner de consentimiento. Esta conclusión está sujeta a
-      confirmar antes de producción el tipo de widget, la preautorización y los
-      demás ajustes de Turnstile en el panel de Cloudflare.
-    </p>
-    <p>
-      Si se introducen tecnologías de analítica, marketing u otras tecnologías
-      no esenciales, esta política y los controles de consentimiento necesarios
-      deberán actualizarse antes de activarlas.
+      Se envían el título y la ruta de la página, sin parámetros de consulta ni
+      fragmentos. El contenido del formulario de contacto no se envía a
+      Analytics. Google puede tratar datos técnicos de la visita según sus
+      condiciones. Puede cambiar su elección mediante Configuración de cookies
+      en el pie de página. La retirada detiene el seguimiento futuro y elimina
+      las cookies propias de Analytics a las que puede acceder el sitio.
     </p>
   </section>
 
@@ -213,12 +232,14 @@ const ui = getSharedUi('es');
     </h2>
     <p>
       La configuración del navegador normalmente permite consultar o eliminar
-      cookies y datos del sitio. Cerrar la pestaña o sesión del navegador
-      correspondiente suele eliminar <code>sessionStorage</code>. Bloquear el
-      almacenamiento estrictamente necesario o las funciones de seguridad puede
-      impedir la transferencia de una estimación o el envío del formulario de
-      contacto. Consulte la documentación de ayuda vigente de su navegador o
-      dispositivo para conocer los controles exactos.
+      cookies y datos del sitio. Configuración de cookies en el pie de página
+      permite aceptar o rechazar la analítica en cualquier momento. Cerrar la
+      pestaña o sesión del navegador correspondiente suele eliminar <code
+        >sessionStorage</code
+      >. Bloquear el almacenamiento estrictamente necesario o las funciones de
+      seguridad puede impedir la transferencia de una estimación o el envío del
+      formulario de contacto. Consulte la documentación de ayuda vigente de su
+      navegador o dispositivo para conocer los controles exactos.
     </p>
   </section>
 

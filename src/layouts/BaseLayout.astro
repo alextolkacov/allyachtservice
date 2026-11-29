@@ -1,5 +1,6 @@
 ---
 import Footer from '../components/Footer.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 import Header from '../components/Header.astro';
 import SeoHead from '../components/SeoHead.astro';
 import { getLanguage, type Locale } from '../data/languages';
@@ -108,10 +109,11 @@ const footerProps = {
     <a class="skip-link" href="#main-content">{ui.skipToContent}</a>
     <div class="flex min-h-screen flex-col">
       <Header {...headerProps} />
-      <main id="main-content" class="grow">
+      <main id="main-content" class="grow" tabindex="-1">
         <slot />
       </main>
       <Footer {...footerProps} />
     </div>
+    <CookieConsent locale={locale} />
   </body>
 </html>

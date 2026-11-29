@@ -11,6 +11,7 @@ This documentation preserves the current product, engineering and operating cont
 | How do I resume on a new Mac or in a fresh Codex session?    | [Development Handoff](DEVELOPMENT_HANDOFF.md)             |
 | What does the product do?                                    | [Project Specification](PROJECT_SPECIFICATION.md)         |
 | How is it built?                                             | [Architecture](ARCHITECTURE.md)                           |
+| How does analytics and consent work?                         | [Analytics](ANALYTICS.md)                                 |
 | Why was an architectural decision made?                      | [Architecture Decision Records](adr/README.md)            |
 | How should pages look and behave responsively?               | [Design System](DESIGN_SYSTEM.md)                         |
 | How do EN/ES/RU content and routes work?                     | [Content and Localisation](CONTENT_AND_LOCALISATION.md)   |

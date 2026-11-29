@@ -3,10 +3,10 @@ import type { RussianPolicyPage } from './types';
 export const russianCookiePolicy = {
   title: 'Политика cookies и хранения данных | All Yacht Service',
   description:
-    'Информация о cookies, Cloudflare Turnstile и данных калькуляторов, временно сохраняемых в браузере на сайте All Yacht Service.',
+    'Информация о cookies, Cloudflare Turnstile, данных калькуляторов и аналитике Google Analytics на сайте All Yacht Service.',
   heading: 'Политика использования cookies и хранения данных в браузере',
   intro:
-    'Эта политика описывает ограниченный набор технологий хранения данных в браузере и средств безопасности, которые в настоящее время использует сайт All Yacht Service.',
+    'Эта политика описывает хранение данных в браузере, средства безопасности и необязательную аналитику сайта All Yacht Service.',
   pathname: '/ru/cookie-policy',
   routeId: 'cookiePolicy',
   toc: [

@@ -1,6 +1,6 @@
 # Architecture
 
-Last reviewed: 2026-11-13
+Last reviewed: 2026-11-29
 
 ## Stack and runtime contract
 
@@ -18,6 +18,8 @@ The declared runtime and dependency ranges are authoritative in [`package.json`]
 [`astro.config.ts`](../astro.config.ts) defines a static multipage build, file-format output and no trailing slashes. Every valid route has its own generated HTML file. There is no SPA fallback. [`public/_routes.json`](../public/_routes.json) sends only `/api/*` through Functions; all other paths are static Pages assets or Cloudflare's normal 404 handling.
 
 Dynamic server-side behavior is deliberately limited to the Contact endpoint in [`functions/api/contact.ts`](../functions/api/contact.ts). Calculators run in the browser but their formulas and stored-payload validators are maintained as typed domain modules.
+
+The shared document shell includes the consent-controlled Google Analytics integration. See [Analytics](ANALYTICS.md) for its storage, loading and page-view contract.
 
 ```mermaid
 flowchart LR

@@ -3,10 +3,10 @@ import type { SpanishPolicyPage } from './types';
 export const spanishCookiePolicy = {
   title: 'Política de cookies y almacenamiento | All Yacht Service',
   description:
-    'Conozca las cookies y tecnologías de almacenamiento del navegador utilizadas por All Yacht Service para funciones esenciales, calculadoras y seguridad.',
+    'Conozca las cookies, el almacenamiento y el control de consentimiento de Google Analytics utilizados por All Yacht Service.',
   heading: 'Política de cookies y almacenamiento del navegador',
   intro:
-    'Esta política describe las tecnologías limitadas de almacenamiento del navegador y seguridad que utiliza actualmente el sitio web de All Yacht Service.',
+    'Esta política describe el almacenamiento del navegador, la seguridad y la analítica opcional del sitio web de All Yacht Service.',
   pathname: '/es/cookie-policy',
   routeId: 'cookiePolicy',
   toc: [

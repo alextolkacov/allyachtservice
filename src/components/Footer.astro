@@ -229,6 +229,15 @@ const localizedFooter =
   <div class="footer-legal">
     <div class="site-container footer-legal-inner">
       <p>&copy; {`${new Date().getFullYear()} ${siteConfig.name}`}</p>
+      <button type="button" class="footer-cookie-settings" data-cookie-settings>
+        {
+          currentLocale === 'es'
+            ? 'Configuración de cookies'
+            : currentLocale === 'ru'
+              ? 'Настройки cookies'
+              : 'Cookie settings'
+        }
+      </button>
     </div>
   </div>
 </footer>

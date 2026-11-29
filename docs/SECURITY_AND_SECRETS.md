@@ -1,6 +1,6 @@
 # Security and secrets
 
-Last reviewed: 2026-11-13
+Last reviewed: 2026-11-29
 
 ## Rule
 
@@ -41,7 +41,7 @@ The Function exchanges the stored refresh token for a short-lived Google access 
 
 ## Browser storage and third parties
 
-Current code uses `sessionStorage` only for calculator handoff and a read/remove compatibility key. Regression checks prohibit unrecorded cookies, `localStorage`, IndexedDB, service workers, external fonts/embeds and common analytics scripts. Turnstile and Gmail are the relevant external processors in current website operation; policy text must change if tracking, storage or processors change.
+Current code uses `sessionStorage` for calculator handoff and a read/remove compatibility key. The analytics choice is stored in first-party `localStorage`; the Google tag and its cookies are allowed only after an explicit analytics grant. Regression checks restrict this tracking and persistent storage to the consent component and still prohibit unrecorded services. Turnstile, Gmail and consented Google Analytics are the relevant external processors in current website operation. See [Analytics](ANALYTICS.md) and the localized cookie policies.
 
 ## Headers and routing
 

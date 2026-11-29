@@ -27,7 +27,7 @@ const policies = [
     equivalentRoute: '/es/cookie-policy',
     title: 'Cookie and Browser Storage Policy | All Yacht Service',
     description:
-      'Learn which cookies and browser-storage technologies are used by the All Yacht Service website and how they support essential functions.',
+      'Learn how All Yacht Service uses browser storage and consent-controlled Google Analytics.',
     h1: 'Cookie and Browser Storage Policy',
   },
   {
@@ -67,7 +67,7 @@ const policies = [
     equivalentRoute: '/cookie-policy',
     title: 'Política de cookies y almacenamiento | All Yacht Service',
     description:
-      'Conozca las cookies y tecnologías de almacenamiento del navegador utilizadas por All Yacht Service para funciones esenciales, calculadoras y seguridad.',
+      'Conozca las cookies, el almacenamiento y el control de consentimiento de Google Analytics utilizados por All Yacht Service.',
     h1: 'Política de cookies y almacenamiento del navegador',
   },
   {
@@ -105,7 +105,7 @@ const policies = [
     locale: 'ru',
     title: 'Политика cookies и хранения данных | All Yacht Service',
     description:
-      'Информация о cookies, Cloudflare Turnstile и данных калькуляторов, временно сохраняемых в браузере на сайте All Yacht Service.',
+      'Информация о cookies, Cloudflare Turnstile, данных калькуляторов и аналитике Google Analytics на сайте All Yacht Service.',
     h1: 'Политика использования cookies и хранения данных в браузере',
   },
   {
@@ -130,6 +130,8 @@ const policies = [
 const footer = read('src/components/Footer.astro');
 const navigation = read('src/data/navigation.ts');
 const contactForm = read('src/components/ContactForm.astro');
+const cookieConsent = read('src/components/CookieConsent.astro');
+const analyticsConfig = read('src/data/analytics.ts');
 const contactCopy = read('src/i18n/contact.ts');
 const contactValidation = read('functions/_lib/contact-form.ts');
 const contactEndpoint = read('functions/api/contact.ts');
@@ -184,6 +186,15 @@ const auditedImplementationCorpus = [
   walkAuditedSource(resolve(projectRoot, 'src')),
   walkAuditedSource(resolve(projectRoot, 'functions')),
 ].join('\n');
+const auditedSourceOutsideConsentAndPolicy = [
+  'src/components/CookieConsent.astro',
+  'src/pages/cookie-policy.astro',
+  'src/pages/es/cookie-policy.astro',
+  'src/pages/ru/cookie-policy.astro',
+].reduce(
+  (source, path) => source.replace(read(path), ''),
+  auditedImplementationCorpus,
+);
 
 for (const route of [
   '/es/privacy-policy',
@@ -223,16 +234,24 @@ assert(
   'Server-side acknowledgement validation wording is missing.',
 );
 assert(
-  !/(google-analytics\.com|googletagmanager\.com|connect\.facebook\.net|clarity\.ms|plausible\.io|segment\.com)/iu.test(
+  !/(connect\.facebook\.net|clarity\.ms|plausible\.io|segment\.com)/iu.test(
     auditedImplementationCorpus,
-  ),
-  'An analytics or advertising script was found; update the cookie inventory and consent controls.',
+  ) &&
+    analyticsConfig.includes("'G-3WDX4NP4TW'") &&
+    cookieConsent.includes('googletagmanager.com/gtm.js?id=') &&
+    !/googletagmanager\.com|google-analytics\.com/iu.test(
+      auditedImplementationCorpus.replace(cookieConsent, ''),
+    ),
+  'Analytics must use only the consent-controlled Google tag.',
 );
 assert(
-  !/\bdocument\.cookie\b|\bSet-Cookie\b|\blocalStorage\b|\bindexedDB\b|\bnavigator\.serviceWorker\b/iu.test(
+  !/\bSet-Cookie\b|\bindexedDB\b|\bnavigator\.serviceWorker\b/iu.test(
     auditedImplementationCorpus,
-  ),
-  'A cookie write, localStorage, IndexedDB or service-worker registration was found; update the storage inventory.',
+  ) &&
+    !/\bdocument\.cookie\b|\blocalStorage\b/iu.test(
+      auditedSourceOutsideConsentAndPolicy,
+    ),
+  'Browser storage must remain limited to the documented consent component.',
 );
 assert(
   !/<iframe\b|fonts\.googleapis\.com|use\.typekit\.net|@font-face/iu.test(
@@ -247,8 +266,11 @@ assert(
   'The previously inert analytics data attributes now have runtime handling; update the tracking audit.',
 );
 assert(
-  !/\blocalStorage\b/u.test(sourceCorpus),
-  'localStorage is used but is not included in the current storage inventory.',
+  cookieConsent.includes("'ays:analytics-consent:v1'") &&
+    cookieConsent.includes("choice === 'granted'") &&
+    cookieConsent.includes("choice === 'denied'") &&
+    cookieConsent.includes("if (choice === 'granted') startAnalytics()"),
+  'Analytics consent persistence or returning-visitor handling changed.',
 );
 assert(
   sourceCorpus.includes('sessionStorage'),
@@ -286,6 +308,18 @@ assert(
       source.includes('<code>ays:yacht-delivery-estimate:v1</code>'),
   ),
   'One or more localized cookie policies omit a current sessionStorage key.',
+);
+assert(
+  [
+    read('src/pages/cookie-policy.astro'),
+    ...spanishPolicySources.slice(1, 2),
+    russianPolicySources[1],
+  ].every(
+    (source) =>
+      source.includes('<code>ays:analytics-consent:v1</code>') &&
+      source.includes('Google Analytics'),
+  ),
+  'Localized cookie policies must disclose analytics and consent storage.',
 );
 assert(
   contactValidation.includes('attachmentCount: 3') &&
@@ -495,7 +529,9 @@ for (const policy of policies) {
     `${policy.route} contains unsupported structured data.`,
   );
   assert(
-    !/\b(null|undefined|company name here)\b/iu.test(html),
+    !/\b(null|undefined|company name here)\b/iu.test(
+      html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/giu, ''),
+    ),
     `${policy.route} renders an unresolved placeholder value.`,
   );
   assert(

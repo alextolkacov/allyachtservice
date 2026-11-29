@@ -1,0 +1,204 @@
+---
+import type { Locale } from '../data/languages';
+import { getRequiredRoutePath } from '../data/navigation';
+import { GA4_MEASUREMENT_ID } from '../data/analytics';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = {
+  en: {
+    heading: 'Analytics cookies',
+    message:
+      'With your permission, Google Analytics helps us understand visits to this website. It is off until you accept. You can change your choice at any time.',
+    accept: 'Accept analytics',
+    reject: 'Reject analytics',
+    settings: 'Cookie settings',
+    policy: 'Cookie policy',
+  },
+  es: {
+    heading: 'Cookies de analítica',
+    message:
+      'Con su permiso, Google Analytics nos ayuda a comprender las visitas a este sitio. Está desactivado hasta que acepte. Puede cambiar su elección en cualquier momento.',
+    accept: 'Aceptar analítica',
+    reject: 'Rechazar analítica',
+    settings: 'Configuración de cookies',
+    policy: 'Política de cookies',
+  },
+  ru: {
+    heading: 'Аналитические cookies',
+    message:
+      'С вашего разрешения Google Analytics помогает нам оценивать посещения сайта. До вашего согласия аналитика отключена. Вы можете изменить выбор в любое время.',
+    accept: 'Разрешить аналитику',
+    reject: 'Отклонить аналитику',
+    settings: 'Настройки cookies',
+    policy: 'Политика cookies',
+  },
+}[locale];
+---
+
+<section
+  class="cookie-consent"
+  data-cookie-consent
+  data-measurement-id={GA4_MEASUREMENT_ID}
+  aria-labelledby="cookie-consent-heading"
+  hidden
+>
+  <div class="cookie-consent-inner">
+    <div>
+      <h2 id="cookie-consent-heading">{copy.heading}</h2>
+      <p>
+        {copy.message}
+        <a href={getRequiredRoutePath('cookiePolicy', locale)}>{copy.policy}</a>
+      </p>
+    </div>
+    <div class="cookie-consent-actions">
+      <button type="button" data-consent-reject>{copy.reject}</button>
+      <button type="button" data-consent-accept>{copy.accept}</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const panel = document.querySelector<HTMLElement>('[data-cookie-consent]');
+  const settingsButton = document.querySelector<HTMLButtonElement>(
+    '[data-cookie-settings]',
+  );
+  const main = document.querySelector<HTMLElement>('#main-content');
+  const storageKey = 'ays:analytics-consent:v1';
+  const measurementId = panel?.dataset.measurementId;
+  let tagStarted = false;
+
+  type ConsentState = 'granted' | 'denied';
+  type ConsentValues = {
+    analytics_storage: ConsentState;
+    ad_storage: 'denied';
+    ad_user_data: 'denied';
+    ad_personalization: 'denied';
+  };
+  type DataLayer = IArguments[];
+  type GoogleWindow = Window & { dataLayer?: DataLayer };
+
+  function consentValues(analytics: ConsentState): ConsentValues {
+    return {
+      analytics_storage: analytics,
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    };
+  }
+
+  // Keep Google's arguments-object queue shape; the typed parameter is intentionally unused.
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  function gtag(..._args: unknown[]): void {
+    const googleWindow = window as GoogleWindow;
+    googleWindow.dataLayer ??= [];
+    // Google expects the arguments object in the data layer.
+    // eslint-disable-next-line prefer-rest-params
+    googleWindow.dataLayer.push(arguments);
+  }
+
+  function savedChoice(): ConsentState | null {
+    try {
+      const choice = localStorage.getItem(storageKey);
+      return choice === 'granted' || choice === 'denied' ? choice : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveChoice(choice: ConsentState): boolean {
+    try {
+      localStorage.setItem(storageKey, choice);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function clearAnalyticsCookies(): void {
+    const names = document.cookie
+      .split(';')
+      .map((part) => part.trim().split('=')[0])
+      .filter((name): name is string => Boolean(name));
+    const host = location.hostname;
+    const domains = ['', host, `.${host}`];
+    if (host.startsWith('www.'))
+      domains.push(host.slice(4), `.${host.slice(4)}`);
+
+    for (const name of names) {
+      if (!/^_ga(?:_|$)|^_gid$|^_gat(?:_|$)/u.test(name)) continue;
+      for (const domain of domains) {
+        document.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax${domain ? `; Domain=${domain}` : ''}`;
+      }
+    }
+  }
+
+  function startAnalytics(): void {
+    if (tagStarted || !measurementId) return;
+    tagStarted = true;
+    // Basic consent mode: no Google script exists until analytics is granted.
+    gtag('consent', 'default', consentValues('denied'));
+    gtag('consent', 'update', consentValues('granted'));
+    // Never pass URL query parameters or fragments, which can contain enquiry data.
+    let pageReferrer = '';
+    if (document.referrer) {
+      try {
+        const referrer = new URL(document.referrer);
+        if (referrer.origin === location.origin) {
+          pageReferrer = `${referrer.origin}${referrer.pathname}`;
+        }
+      } catch {
+        // Ignore an invalid referrer rather than forwarding it to Analytics.
+      }
+    }
+    gtag('set', {
+      page_location: `${location.origin}${location.pathname}`,
+      page_path: location.pathname,
+      page_referrer: pageReferrer,
+    });
+    gtag('js', new Date());
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(measurementId)}`;
+    document.head.append(script);
+  }
+
+  if (panel) {
+    const choice = savedChoice();
+    panel.hidden = choice !== null;
+    if (choice === 'granted') startAnalytics();
+
+    settingsButton?.addEventListener('click', () => {
+      panel.hidden = false;
+      panel.querySelector<HTMLButtonElement>('[data-consent-reject]')?.focus();
+    });
+
+    panel
+      .querySelector('[data-consent-accept]')
+      ?.addEventListener('click', () => {
+        if (!saveChoice('granted')) return;
+        panel.hidden = true;
+        startAnalytics();
+        main?.focus({ preventScroll: true });
+      });
+
+    panel
+      .querySelector('[data-consent-reject]')
+      ?.addEventListener('click', () => {
+        if (!saveChoice('denied')) return;
+        panel.hidden = true;
+        if (tagStarted) {
+          gtag('consent', 'update', consentValues('denied'));
+          clearAnalyticsCookies();
+          // This multipage site reloads into the blocked state after withdrawal.
+          location.reload();
+        } else {
+          main?.focus({ preventScroll: true });
+        }
+      });
+  }
+</script>
