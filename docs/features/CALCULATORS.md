@@ -1,6 +1,6 @@
 # Calculators
 
-Last reviewed: 2026-09-02
+Last reviewed: 2026-11-30
 
 ## Product contract
 
@@ -21,7 +21,7 @@ Both return approximate, non-binding planning estimates. Final scope and quotati
 | Localized presentation            | [`src/i18n/calculators.ts`](../../src/i18n/calculators.ts) plus localized page data           | Same                                                                                          |
 | Browser component                 | [`PrePurchaseSurveyCalculator.astro`](../../src/components/PrePurchaseSurveyCalculator.astro) | [`YachtDeliveryCalculator.astro`](../../src/components/YachtDeliveryCalculator.astro)         |
 
-Do not copy formula constants into localized data. Pricing provenance/version information is recorded in the domain modules.
+Do not copy formula constants into localized data. Pricing provenance/version information is recorded in the domain modules. The published maximum lengths come from [service-limits.ts](../../src/data/service-limits.ts), independently of rates.
 
 ## Survey calculator
 
@@ -31,7 +31,7 @@ Do not describe the optional engine or rigging calculation as proof that a stand
 
 ## Delivery calculator
 
-Inputs include departure/destination route nodes, sailing/motor type, length band, passage complexity and urgency. The route module builds a bidirectional Mediterranean graph from curated nodes/edges and computes the shortest maintained corridor. Distance and rate/multiplier rules produce an estimated starting professional fee.
+Inputs include departure/destination route nodes, sailing/motor type, length band, passage complexity and urgency. The existing valid bands are up to 12 m, over 12–18 m, and over 18–24 m. The calculator does not take an exact length. The retired `xlarge` band (over 24 m) cannot produce a new estimate or be transferred from an older saved estimate. The price rules for the retained bands are unchanged. The route module builds a bidirectional Mediterranean graph from curated nodes/edges and computes the shortest maintained corridor. Distance and rate/multiplier rules produce an estimated starting professional fee.
 
 The route is an approximate planning corridor, not navigation, weather routing, a passage plan or a guarantee that a port/leg is available or safe.
 
@@ -55,7 +55,7 @@ Each valid estimate is stored in browser `sessionStorage` under a versioned key:
 
 Payload version is currently `1`. A stored estimate is accepted for at most 24 hours, must match the reference in the Contact URL, must contain only allowed bounded fields, and must not be future-dated beyond the allowed clock tolerance. Contact recomputes the result from canonical inputs and rejects any mismatch in totals, items, route or distance.
 
-The Contact handoff sends the canonical service code, source and estimate reference in the URL. The estimate itself stays in same-tab `sessionStorage` until Contact validates and renders a localized summary. No request is sent simply by using the calculator.
+The Contact handoff sends the canonical service code, source and estimate reference in the URL. The estimate itself stays in same-tab `sessionStorage` until Contact validates and renders a localized summary. No request is sent simply by using the calculator. On enquiry submission, Contact posts the structured estimate and the server independently validates and recomputes it; see [Contact](CONTACT_FORM.md#calculator-handoff). The v1 session shape and valid in-scope estimates are unchanged.
 
 ## Change rules
 

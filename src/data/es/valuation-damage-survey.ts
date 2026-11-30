@@ -1,3 +1,4 @@
+import { serviceLimits } from '../service-limits';
 import { valuationDamageSurveyPage } from '../valuation-damage-survey';
 import { siteConfig } from '../site';
 import { createContactHref } from '../../utils/contact';
@@ -247,7 +248,7 @@ const whyChoose = [
 export const spanishValuationDamageSurveyPage = {
   title: 'Valoración y evaluación de daños de yates | All Yacht Service',
   description:
-    'Valoración independiente y evaluación de daños de yates en España y el Mediterráneo, con pruebas documentadas e informes claros.',
+    'Valoración de embarcaciones y evaluación de daños desde Altea, Alicante. Informe técnico según el propósito, el estado observado y el alcance acordado.',
   pathname: '/es/valuation-damage-survey',
   eyebrow: 'Evaluación técnica independiente',
   heading: 'Valoración y evaluación de daños de yates en España',
@@ -273,7 +274,7 @@ export const spanishValuationDamageSurveyPage = {
     },
   ],
   primaryCta: {
-    label: 'Solicitar presupuesto de evaluación',
+    label: 'Solicitar presupuesto de valoración o daños',
     href: createContactHref({
       locale: 'es',
       service: 'valuation-damage-survey',
@@ -291,13 +292,12 @@ export const spanishValuationDamageSurveyPage = {
       blocks: [
         {
           type: 'paragraph',
-          content:
-            'All Yacht Service ofrece servicios independientes de valoración de yates y evaluación de daños para veleros, yates a motor y catamaranes de hasta 40 metros.',
+          content: `All Yacht Service ofrece servicios independientes de valoración y evaluación de daños para veleros, yates a motor y catamaranes de hasta ${serviceLimits.surveyMaxLengthMetres} metros de eslora, según la embarcación, los requisitos de evaluación y el alcance acordado.`,
         },
         {
           type: 'paragraph',
           content:
-            'Una valoración proporciona una opinión profesional sobre el valor de un yate en una fecha determinada y para un propósito acordado.',
+            'Una valoración proporciona una opinión profesional sobre el valor de un yate en una fecha determinada y para un propósito acordado. Coordinamos el encargo desde nuestra base en Altea, Alicante.',
         },
         {
           type: 'paragraph',
@@ -407,6 +407,17 @@ export const spanishValuationDamageSurveyPage = {
             'El objetivo puede ser ayudar a un propietario, comprador, aseguradora, bróker, varadero u otra parte a comprender:',
         },
         { type: 'list', style: 'check', items: damagePurposes },
+        {
+          type: 'paragraph',
+          content: [
+            'Como orientación para reconocer señales que requieren investigación, consulte la guía sobre la ',
+            {
+              text: 'unión entre la quilla y el casco',
+              href: '/es/yacht-survey-tips/keel-to-hull-joint',
+            },
+            '. Una grieta o una mancha por sí sola no determina la causa ni la extensión de un daño.',
+          ],
+        },
         {
           type: 'paragraph',
           style: 'note',
@@ -673,7 +684,7 @@ export const spanishValuationDamageSurveyPage = {
     note: 'El formulario de Contacto permite adjuntar archivos PDF e imágenes dentro de los límites configurados.',
     links: [
       {
-        label: 'Solicitar presupuesto de evaluación',
+        label: 'Solicitar presupuesto de valoración o daños',
         href: createContactHref({
           locale: 'es',
           service: 'valuation-damage-survey',

@@ -1,30 +1,35 @@
 # All Yacht Service documentation
 
-Last reviewed: 2026-11-13
+Last reviewed: 2026-11-30
 
 This documentation preserves the current product, engineering and operating context that cannot be inferred safely from a single source file. It is intended for maintainers and coding agents; it does not replace executable configuration, approved legal data or provider settings.
 
 ## Find the right document
 
-| Question                                                     | Read                                                      |
-| ------------------------------------------------------------ | --------------------------------------------------------- |
-| How do I resume on a new Mac or in a fresh Codex session?    | [Development Handoff](DEVELOPMENT_HANDOFF.md)             |
-| What does the product do?                                    | [Project Specification](PROJECT_SPECIFICATION.md)         |
-| How is it built?                                             | [Architecture](ARCHITECTURE.md)                           |
-| How does analytics and consent work?                         | [Analytics](ANALYTICS.md)                                 |
-| Why was an architectural decision made?                      | [Architecture Decision Records](adr/README.md)            |
-| How should pages look and behave responsively?               | [Design System](DESIGN_SYSTEM.md)                         |
-| How do EN/ES/RU content and routes work?                     | [Content and Localisation](CONTENT_AND_LOCALISATION.md)   |
-| How do SEO, schema and indexability work?                    | [SEO and Indexing](SEO_AND_INDEXING.md)                   |
-| How are old ES/RU subdomain URLs consolidated?               | [Legacy Language Redirects](LEGACY_LANGUAGE_REDIRECTS.md) |
-| What must not be changed casually in business/legal content? | [Business and Legal](BUSINESS_AND_LEGAL.md)               |
-| How is production built and deployed?                        | [Deployment and Operations](DEPLOYMENT_AND_OPERATIONS.md) |
-| Where do secrets belong?                                     | [Security and Secrets](SECURITY_AND_SECRETS.md)           |
-| How does Contact work?                                       | [Contact Form](features/CONTACT_FORM.md)                  |
-| How do the calculators work?                                 | [Calculators](features/CALCULATORS.md)                    |
-| How are Tuesday Survey Tips published?                       | [Yacht Survey Tips](features/YACHT_SURVEY_TIPS.md)        |
-| Which checks should I run?                                   | [Testing and Quality](TESTING_AND_QUALITY.md)             |
-| How should these documents be maintained?                    | [Documentation Policy](DOCUMENTATION_POLICY.md)           |
+| Question                                                     | Read                                                                  |
+| ------------------------------------------------------------ | --------------------------------------------------------------------- |
+| How do I resume on a new Mac or in a fresh Codex session?    | [Development Handoff](DEVELOPMENT_HANDOFF.md)                         |
+| What does the product do?                                    | [Project Specification](PROJECT_SPECIFICATION.md)                     |
+| How is it built?                                             | [Architecture](ARCHITECTURE.md)                                       |
+| How does analytics and consent work?                         | [Analytics](ANALYTICS.md)                                             |
+| How do we measure organic growth and enquiries?              | [SEO Growth Baseline](SEO_GROWTH_BASELINE.md)                         |
+| Why was an architectural decision made?                      | [Architecture Decision Records](adr/README.md)                        |
+| How should pages look and behave responsively?               | [Design System](DESIGN_SYSTEM.md)                                     |
+| How do EN/ES/RU content and routes work?                     | [Content and Localisation](CONTENT_AND_LOCALISATION.md)               |
+| How do SEO, schema and indexability work?                    | [SEO and Indexing](SEO_AND_INDEXING.md)                               |
+| How are old ES/RU subdomain URLs consolidated?               | [Legacy Language Redirects](LEGACY_LANGUAGE_REDIRECTS.md)             |
+| What must not be changed casually in business/legal content? | [Business and Legal](BUSINESS_AND_LEGAL.md)                           |
+| What changed in the survey-first positioning sprint?         | [Service Positioning Review](SERVICE_POSITIONING_REVIEW.md)           |
+| What changed on the pre-purchase landing pages?              | [Pre-Purchase Sprint 04](SEO_PRE_PURCHASE_SPRINT_04.md)               |
+| What changed for Spanish search and local enquiries?         | [Spanish and Local Sprint 05](SEO_SPANISH_LOCAL_SPRINT_05.md)         |
+| What are the approved limits and remaining release gates?    | [Service Limits and Release Review](SERVICE_LIMITS_RELEASE_REVIEW.md) |
+| How is production built and deployed?                        | [Deployment and Operations](DEPLOYMENT_AND_OPERATIONS.md)             |
+| Where do secrets belong?                                     | [Security and Secrets](SECURITY_AND_SECRETS.md)                       |
+| How does Contact work?                                       | [Contact Form](features/CONTACT_FORM.md)                              |
+| How do the calculators work?                                 | [Calculators](features/CALCULATORS.md)                                |
+| How are Tuesday Survey Tips published?                       | [Yacht Survey Tips](features/YACHT_SURVEY_TIPS.md)                    |
+| Which checks should I run?                                   | [Testing and Quality](TESTING_AND_QUALITY.md)                         |
+| How should these documents be maintained?                    | [Documentation Policy](DOCUMENTATION_POLICY.md)                       |
 
 ## Document types
 

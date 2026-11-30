@@ -1,6 +1,8 @@
 ---
+import { serviceLimits } from '../data/service-limits';
 import { prePurchaseSurveyPage } from '../data/pre-purchase-survey';
 import SurveyorCredentials from '../components/SurveyorCredentials.astro';
+import SurveyRelationshipNote from '../components/SurveyRelationshipNote.astro';
 import ServiceLayout from '../layouts/ServiceLayout.astro';
 import { createServiceSchema } from '../utils/seo';
 
@@ -37,13 +39,17 @@ const serviceSchema = createServiceSchema({
     <p>
       Buying a yacht is a significant financial commitment. A professional
       pre-purchase yacht survey provides an independent assessment of the
-      vessel’s condition before the buyer completes the purchase.
+      vessel’s accessible condition within an agreed scope before the buyer
+      completes the purchase. Based at Marina Greenwich in Altea, Alicante, we
+      support buyers on the Costa Blanca and elsewhere in Spain, with
+      Mediterranean assignments by arrangement.
     </p>
     <p>
       All Yacht Service carries out pre-purchase surveys for sailing yachts,
-      motor yachts and catamarans up to 40 metres. The inspection is intended to
-      identify visible defects, safety concerns, maintenance requirements and
-      areas that may require further specialist investigation.
+      motor yachts and catamarans up to {serviceLimits.surveyMaxLengthMetres} metres,
+      subject to the vessel, inspection requirements and agreed scope. The inspection
+      is intended to identify visible defects, safety concerns, maintenance requirements
+      and areas that may require further specialist investigation.
     </p>
     <p>
       Surveys are carried out by Aleksandrs Tolkacovs, an IIMS-Certified Yacht
@@ -54,6 +60,7 @@ const serviceSchema = createServiceSchema({
   </section>
 
   <SurveyorCredentials locale="en" />
+  <SurveyRelationshipNote locale="en" />
 
   <section class="service-tool-cta" aria-labelledby="survey-calculator-cta">
     <div>
@@ -101,7 +108,10 @@ const serviceSchema = createServiceSchema({
       The survey is a non-destructive inspection and is limited to areas and
       equipment that are safely accessible at the time of the survey. Where
       specialist mechanical, electrical, rigging or laboratory investigation is
-      recommended, this will be identified in the report.
+      recommended, this will be identified in the report. Visual observations
+      and agreed operational checks are not specialist diagnosis. Dismantling,
+      internal engine examination and destructive testing are not included in a
+      standard survey; any separate specialist work must be agreed.
     </p>
   </section>
 
@@ -116,7 +126,7 @@ const serviceSchema = createServiceSchema({
       substantial repair costs.
     </p>
     <p>
-      An independent survey helps the buyer understand the vessel’s actual
+      An independent survey helps the buyer understand the vessel’s observed
       condition, prioritise necessary work and make a better-informed decision
       before completing the purchase.
     </p>
@@ -178,7 +188,11 @@ const serviceSchema = createServiceSchema({
     </p>
     <p>
       Haul-out allows inspection of the underwater hull, keel, rudder,
-      propellers, shafts, saildrives and underwater fittings.
+      propellers, shafts, saildrives and underwater fittings. Our <a
+        class="text-link"
+        href="/yacht-survey-tips/propeller-shaft-inspection"
+        >propeller and shaft inspection guide</a
+      > explains why observations ashore and under way provide different information.
     </p>
     <p>
       A sea trial provides an opportunity to assess propulsion, steering,
@@ -186,9 +200,42 @@ const serviceSchema = createServiceSchema({
       conditions.
     </p>
     <p>
+      A sea trial requires the owner’s permission, agreed arrangements and a
+      competent skipper to operate the yacht. Weather, vessel condition and
+      safety may limit what can be assessed. A satisfactory trial does not
+      guarantee future reliability. See our guide to
+      {' '}<a
+        class="text-link"
+        href="/yacht-survey-tips/plan-pre-purchase-yacht-sea-trial"
+        >planning a pre-purchase yacht sea trial</a
+      >.
+    </p>
+    <p>
       Haul-out, marina, fuel and vessel-operating costs are normally arranged
       separately and are not automatically included in the survey fee unless
       specifically stated in the quotation.
+    </p>
+  </section>
+
+  <section aria-labelledby="survey-documentation-heading">
+    <h2 id="survey-documentation-heading">
+      Technical Records Before the Inspection
+    </h2>
+    <p>
+      Available engine and equipment service records, repair invoices, previous
+      surveys and maintenance history help put observations in context. Ask the
+      owner or broker for relevant records before the inspection and tell us
+      about gaps or reported repairs.
+    </p>
+    <p>
+      Reviewing these records is not legal verification of ownership, title,
+      registration or VAT status, and records do not establish present
+      condition. Our guide to
+      {' '}<a
+        class="text-link"
+        href="/yacht-survey-tips/documents-before-yacht-survey"
+        >documents to request before a yacht survey</a
+      > helps buyers prepare.
     </p>
   </section>
 
@@ -200,7 +247,9 @@ const serviceSchema = createServiceSchema({
       The survey report explains the vessel’s observed condition in clear and
       practical language. Findings are supported by photographs and prioritised
       so the buyer can distinguish between significant safety concerns,
-      important maintenance items and less urgent observations.
+      important maintenance items and less urgent observations. It also records
+      the agreed scope, inspection conditions and access or testing limitations,
+      including areas requiring further investigation.
     </p>
     <p>
       Reports are normally issued within 48 hours after completion of the
@@ -210,6 +259,7 @@ const serviceSchema = createServiceSchema({
     <p>
       The report is prepared for the commissioning client and should not be
       presented as a guarantee of future condition or freedom from defects.
+      Insurer acceptance of the report or provision of cover is not guaranteed.
     </p>
   </section>
 

@@ -1,3 +1,4 @@
+import { serviceLimits } from '../data/service-limits';
 import type { Locale } from '../data/languages';
 import type { ContactService } from '../utils/contact';
 
@@ -401,6 +402,27 @@ export const contactFormCopy = {
   },
 } as const satisfies Record<ContactLocale, ContactFormCopy>;
 
+export const contactEligibilityCopy = {
+  en: {
+    surveyLength: `Yacht surveying is offered up to ${serviceLimits.surveyMaxLengthMetres} m. For clarification, select General Enquiry.`,
+    deliveryLength: `Yacht delivery is offered up to ${serviceLimits.deliveryMaxLengthMetres} m. For clarification, select General Enquiry.`,
+    estimate:
+      'The estimate is expired, invalid or does not match this enquiry. Remove it or calculate a new estimate before sending.',
+  },
+  es: {
+    surveyLength: `Las inspecciones se ofrecen hasta ${serviceLimits.surveyMaxLengthMetres} m de eslora. Si necesita aclararlo, seleccione Consulta general.`,
+    deliveryLength: `El traslado se ofrece hasta ${serviceLimits.deliveryMaxLengthMetres} m de eslora. Si necesita aclararlo, seleccione Consulta general.`,
+    estimate:
+      'La estimación ha caducado, no es válida o no coincide con esta consulta. Elimínela o calcule otra antes de enviar la consulta.',
+  },
+  ru: {
+    surveyLength: `Осмотры предлагаются для яхт длиной до ${serviceLimits.surveyMaxLengthMetres} м. Для уточнения выберите «Общий запрос».`,
+    deliveryLength: `Перегон предлагается для яхт длиной до ${serviceLimits.deliveryMaxLengthMetres} м. Для уточнения выберите «Общий запрос».`,
+    estimate:
+      'Срок расчёта истёк, расчёт недействителен или не соответствует запросу. Удалите его или выполните новый расчёт перед отправкой.',
+  },
+} as const;
+
 export const contactClientCopy = {
   en: {
     locale: 'en-GB',
@@ -578,8 +600,7 @@ export const contactCalculatorCopy = {
       lengthBand: {
         small: 'Hasta 12 m',
         medium: 'Más de 12 m y hasta 18 m',
-        large: 'Más de 18 m y hasta 24 m',
-        xlarge: 'Más de 24 m',
+        large: `Más de 18 m y hasta ${serviceLimits.deliveryMaxLengthMetres} m`,
       },
       complexity: {
         standard: 'Entrega estándar en el Mediterráneo',
@@ -625,8 +646,7 @@ export const contactCalculatorCopy = {
       lengthBand: {
         small: 'До 12 м',
         medium: 'Более 12 м, до 18 м',
-        large: 'Более 18 м, до 24 м',
-        xlarge: 'Более 24 м',
+        large: `Более 18 м, до ${serviceLimits.deliveryMaxLengthMetres} м`,
       },
       complexity: {
         standard: 'Стандартный перегон по Средиземноморью',

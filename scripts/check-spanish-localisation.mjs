@@ -197,7 +197,7 @@ const translatedPages = [
     ru: '/ru/pre-purchase-survey',
     title: 'Inspección precompra de yates en España | All Yacht Service',
     description:
-      'Inspección precompra independiente para yates a vela, yates a motor y catamaranes en España y el Mediterráneo.',
+      'Inspección precompra de embarcaciones en España desde Altea, Alicante. Conozca el estado observado del yate y solicite un presupuesto con alcance acordado.',
     h1: 'Inspección precompra de yates en España',
     pageType: 'WebPage',
     serviceCount: 1,
@@ -209,8 +209,8 @@ const translatedPages = [
     ru: '/ru/insurance-survey',
     title: 'Inspección de yates para seguro en España | All Yacht Service',
     description:
-      'Inspecciones independientes de condición para seguro de yates en España y el Mediterráneo, con informes claros sobre estado y seguridad.',
-    h1: 'Inspección de condición para seguro de yates',
+      'Inspección del estado de yates para solicitudes y renovaciones de seguro en España, desde Altea, Alicante. Informe sujeto al alcance y requisitos acordados.',
+    h1: 'Inspección de yates para seguro en España',
     pageType: 'WebPage',
     serviceCount: 1,
     serviceCode: 'insurance-survey',
@@ -221,7 +221,7 @@ const translatedPages = [
     ru: '/ru/buyer-representation',
     title: 'Representación para compradores de yates | All Yacht Service',
     description:
-      'Asistencia técnica independiente para compradores de yates antes, durante y después de la compra en España y el Mediterráneo.',
+      'Asistencia técnica al comprador de yates en España desde Altea, Alicante. Comprenda los hallazgos de la inspección y planifique los siguientes pasos.',
     h1: 'Representación independiente para compradores de yates',
     pageType: 'WebPage',
     serviceCount: 1,
@@ -231,10 +231,9 @@ const translatedPages = [
     en: '/yacht-delivery',
     es: '/es/yacht-delivery',
     ru: '/ru/yacht-delivery',
-    title:
-      'Entrega profesional de yates en el Mediterráneo | All Yacht Service',
+    title: 'Traslado de yates en España | All Yacht Service',
     description:
-      'Servicio profesional de entrega de yates en España y el Mediterráneo, con planificación, preparación y asistencia técnica.',
+      'Traslado de yates por mar en España y el Mediterráneo, con base en Altea. Planificación de ruta y tripulación según el yate. Solicite presupuesto.',
     h1: 'Entrega profesional de yates en España y el Mediterráneo',
     pageType: 'WebPage',
     serviceCount: 1,
@@ -246,7 +245,7 @@ const translatedPages = [
     ru: '/ru/valuation-damage-survey',
     title: 'Valoración y evaluación de daños de yates | All Yacht Service',
     description:
-      'Valoración independiente y evaluación de daños de yates en España y el Mediterráneo, con pruebas documentadas e informes claros.',
+      'Valoración de embarcaciones y evaluación de daños desde Altea, Alicante. Informe técnico según el propósito, el estado observado y el alcance acordado.',
     h1: 'Valoración y evaluación de daños de yates en España',
     pageType: 'WebPage',
     serviceCount: 2,
@@ -740,10 +739,10 @@ if (existsSync(distDirectory)) {
   );
   assert(
     spanishHome.includes(
-      'Inspecciones independientes de yates con experiencia técnica, criterio imparcial e informes claros',
+      'Inspecciones precompra para conocer el estado observado del yate y los riesgos de compra, dentro de un alcance acordado',
     ) &&
       spanishHome.includes(
-        'Peritajes de precompra, para seguros y de valoración, traslado de yates y representación de compradores en toda España y el Mediterráneo.',
+        'Con base en Altea, Alicante. Inspecciones de yates en España y encargos en el Mediterráneo previa coordinación.',
       ) &&
       !spanishHome.includes('Contenido pendiente'),
     'The Spanish homepage hero must contain the completed Spanish copy.',
@@ -752,7 +751,7 @@ if (existsSync(distDirectory)) {
     'Inspector naval independiente en la Costa Blanca, España',
     '¿Por qué elegir All Yacht Service?',
     'Experiencia, precisión y atención personalizada',
-    'Con base en Marina Greenwich, Altea, y disponible en toda España y el Mediterráneo.',
+    'Con base en Marina Greenwich, Altea. Inspecciones en España y encargos en el Mediterráneo previa coordinación.',
     'href="/es/contact"',
   ]) {
     assert(
@@ -1140,8 +1139,11 @@ if (existsSync(distDirectory)) {
     );
   }
   assert(
-    spanishHome.includes('href="/es/yachts-for-sale"'),
-    'The Spanish homepage does not link to the translated Yachts for Sale page.',
+    !spanishHome.includes('href="/es/yachts-for-sale"') &&
+      getBuiltPage('/es/buyer-representation').includes(
+        'href="/es/yachts-for-sale"',
+      ),
+    'Yachts for Sale must remain reachable contextually, not promoted on the Spanish homepage.',
   );
   for (const pathname of translatedServiceRoutes.filter(
     (route) => route !== '/es/about-us',
@@ -1164,9 +1166,11 @@ if (existsSync(distDirectory)) {
       );
     }
     assert(
-      spanish.includes('href="/es/yachts-for-sale"') &&
-        !spanish.includes('href="/yachts-for-sale"'),
-      `${page.es} does not use the Spanish Yachts for Sale route.`,
+      !spanish.includes('href="/yachts-for-sale"') &&
+        !/<a class="desktop-navigation-link" href="\/es\/yachts-for-sale"/u.test(
+          spanish,
+        ),
+      `${page.es} promotes sales in the header or uses an English sales fallback.`,
     );
   }
 

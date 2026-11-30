@@ -23,6 +23,9 @@
     "check:docs": "node scripts/check-documentation.mjs",
     "check:seo": "node scripts/check-seo-output.mjs",
     "check:analytics": "node scripts/check-analytics.mjs",
+    "check:positioning": "node scripts/check-service-positioning.mjs",
+    "check:pre-purchase": "node scripts/check-pre-purchase-survey.mjs",
+    "check:es-seo": "node scripts/check-spanish-local-seo.mjs",
     "typecheck": "astro check && tsc --project functions/tsconfig.json --noEmit",
     "functions:types": "wrangler types --path=./functions/types.d.ts",
     "preview:cloudflare": "npm run build && wrangler pages dev dist"

@@ -7,6 +7,7 @@ import {
 import {
   calculateDeliveryEstimate,
   deliveryLabels,
+  isDeliveryLengthBand,
   type DeliveryComplexity,
   type DeliveryUrgency,
   type YachtLengthBand,
@@ -42,12 +43,7 @@ export type StoredDeliveryEstimateValidation =
 
 const referencePattern = /^AYS-DELIVERY-\d{8}-[A-Z0-9]{4}$/u;
 const yachtTypes = new Set<YachtType>(['sailing', 'motor']);
-const lengthBands = new Set<YachtLengthBand>([
-  'small',
-  'medium',
-  'large',
-  'xlarge',
-]);
+
 const complexities = new Set<DeliveryComplexity>([
   'standard',
   'offshore',
@@ -137,8 +133,7 @@ export function validateDeliveryEstimatePayload(
       deliveryNodes[value.destinationPortKey].name ||
     typeof value.yachtType !== 'string' ||
     !yachtTypes.has(value.yachtType as YachtType) ||
-    typeof value.lengthBand !== 'string' ||
-    !lengthBands.has(value.lengthBand as YachtLengthBand) ||
+    !isDeliveryLengthBand(value.lengthBand) ||
     typeof value.complexity !== 'string' ||
     !complexities.has(value.complexity as DeliveryComplexity) ||
     typeof value.urgency !== 'string' ||

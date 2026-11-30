@@ -120,7 +120,10 @@ const toc = [
               >Google Analytics (<code>_ga</code> and related identifiers)</th
             >
             <td>Google</td>
-            <td>Measures page visits after analytics consent.</td>
+            <td
+              >Measures visits, completed estimates and accepted enquiries after
+              analytics consent.</td
+            >
             <td>Optional first-party analytics cookies and Google requests</td>
             <td
               >Set by Google; duration depends on its current configuration.</td
@@ -192,12 +195,15 @@ const toc = [
       remarketing tags.
     </p>
     <p>
-      The site sends the page title and URL path without query parameters or
-      fragments. It does not send Contact-form contents to Analytics. Google may
-      process technical visit data under its own service terms. Use the Cookie
-      settings control in the footer to change your choice. Withdrawal stops
-      future tracking and removes accessible first-party Google Analytics
-      cookies.
+      The site sends the page title and path, referring website origins without
+      paths or queries, and approved campaign labels from a restricted UTM list.
+      Other query parameters and fragments are excluded. It also measures
+      completed calculator estimates and successfully accepted enquiries using
+      only service category, form source and page language, never Contact-form
+      contents. Google may process technical visit data under its own service
+      terms. Use the Cookie settings control in the footer to change your
+      choice. Withdrawal stops future tracking and removes accessible
+      first-party Google Analytics cookies.
     </p>
   </section>
 

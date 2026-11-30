@@ -1,5 +1,6 @@
 ---
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { aboutUsPage } from '../../data/about-us';
 import { deckMoistureSoftSpotsArticle as article } from '../../data/yacht-survey-tips/deck-moisture-soft-spots';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
@@ -47,6 +48,7 @@ const articleSchema: StructuredData = {
   inLanguage: 'en',
   author: {
     '@type': 'Person',
+    '@id': new URL(aboutUsPage.person.id, toAbsoluteUrl('/')).toString(),
     name: article.author.name,
     jobTitle: article.author.professionalDescription,
   },

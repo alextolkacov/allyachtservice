@@ -154,7 +154,6 @@ const calculatorPathPrefix =
           <option value="small" selected>{copy.labels.lengthBand.small}</option>
           <option value="medium">{copy.labels.lengthBand.medium}</option>
           <option value="large">{copy.labels.lengthBand.large}</option>
-          <option value="xlarge">{copy.labels.lengthBand.xlarge}</option>
         </select>
         <p id="delivery-length-help" class="form-field-help">
           {copy.fields.lengthHelp}
@@ -367,6 +366,7 @@ const calculatorPathPrefix =
 </section>
 
 <script>
+  import { trackMeasurement } from '../utils/analytics';
   import {
     deliveryPorts,
     type DeliveryNodeKey,
@@ -374,11 +374,11 @@ const calculatorPathPrefix =
   } from '../data/calculators/mediterraneanDeliveryRoutes';
   import {
     calculateDeliveryEstimate,
+    isDeliveryLengthBand,
     normalisePortSearch,
     type DeliveryCalculatorInput,
     type DeliveryComplexity,
     type DeliveryUrgency,
-    type YachtLengthBand,
     type YachtType,
   } from '../lib/calculators/yachtDelivery';
   import {
@@ -795,6 +795,12 @@ const calculatorPathPrefix =
           whatsappLink.href = `https://wa.me/34695718540?text=${encodeURIComponent(whatsappMessage)}`;
 
           result.hidden = false;
+          trackMeasurement(
+            'delivery_estimate_calculated',
+            locale,
+            'yacht-delivery',
+            'delivery-calculator',
+          );
           liveRegion.textContent = localizedCopy.client.liveResult(
             formatCalculatorDistance(
               locale,
@@ -843,11 +849,20 @@ const calculatorPathPrefix =
             return;
           }
 
+          lengthBandSelect.removeAttribute('aria-invalid');
+          if (!isDeliveryLengthBand(lengthBandSelect.value)) {
+            hideResult();
+            routeError.textContent = localizedCopy.fields.lengthHelp;
+            lengthBandSelect.setAttribute('aria-invalid', 'true');
+            lengthBandSelect.focus();
+            return;
+          }
+
           const input: DeliveryCalculatorInput = {
             departurePortKey,
             destinationPortKey,
             yachtType: yachtTypeSelect.value as YachtType,
-            lengthBand: lengthBandSelect.value as YachtLengthBand,
+            lengthBand: lengthBandSelect.value,
             complexity: selectedRadioValue<DeliveryComplexity>('complexity'),
             urgency: selectedRadioValue<DeliveryUrgency>('urgency'),
           };

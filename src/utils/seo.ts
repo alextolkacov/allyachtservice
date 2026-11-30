@@ -82,7 +82,7 @@ export function createProfessionalServiceSchema(): StructuredData {
     url: siteConfig.url,
     telephone: siteConfig.contact.phone,
     email: siteConfig.contact.email,
-    description: siteConfig.professionalDescription,
+    description: siteConfig.businessDescription,
     founder: {
       '@type': 'Person',
       '@id': surveyorEntityId,

@@ -2,6 +2,8 @@ export const siteConfig = {
   name: 'All Yacht Service',
   url: 'https://www.allyachtservice.com',
   surveyor: 'Aleksandrs Tolkacovs',
+  businessDescription:
+    'Professional yacht surveying and technical support based in Altea, Alicante, Spain, with Mediterranean assignments by arrangement.',
   professionalDescription:
     'IIMS-Certified Yacht and Small Craft Marine Surveyor and Licensed Captain.',
   qualification: 'Yacht & Small Craft Professional Qualification',

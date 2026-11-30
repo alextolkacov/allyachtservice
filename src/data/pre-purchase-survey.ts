@@ -4,12 +4,12 @@ import { createContactHref } from '../utils/contact';
 export const prePurchaseSurveyPage = {
   title: 'Pre-Purchase Yacht Survey in Spain | All Yacht Service',
   description:
-    'Independent pre-purchase yacht surveys across Spain and the Mediterranean by an IIMS-certified surveyor, with clear reports and practical advice.',
+    'Pre-purchase yacht surveys in Spain from Altea, Alicante. Assess accessible condition before buying, with a photographic report. Request a survey quote.',
   pathname: '/pre-purchase-survey',
   eyebrow: 'Independent yacht surveying',
   heading: 'Pre-Purchase Yacht Survey in Spain',
   summary:
-    'Independent inspection of sailing yachts, motor yachts and catamarans up to 40 metres before purchase.',
+    'An assessment of accessible yacht condition before purchase, with an agreed inspection scope and a written photographic report.',
   heroImage: {
     src: '/images/pre-purchase-survey.webp',
     alt: 'Yacht undergoing an independent pre-purchase inspection',
@@ -24,7 +24,7 @@ export const prePurchaseSurveyPage = {
     },
   ],
   primaryCta: {
-    label: 'Request a Survey Quote',
+    label: 'Request a Pre-Purchase Survey Quote',
     href: createContactHref({
       service: 'pre-purchase-survey',
       source: 'pre-purchase-survey-hero',
@@ -129,12 +129,12 @@ export const prePurchaseSurveyPage = {
     {
       title: 'Initial Enquiry and Scope',
       description:
-        'We review the yacht type, length, age, construction, location and intended survey requirements. Available documentation and any known concerns can also be discussed before quotation.',
+        'Send the yacht details, location, preferred dates and known concerns. We review the available information and agree the inspection scope and quotation before attendance.',
     },
     {
       title: 'Inspection Arrangements',
       description:
-        'Access is coordinated with the owner, broker, marina or boatyard. Where possible, the survey may include an in-water inspection, haul-out and sea trial.',
+        'Coordinate access with the owner, broker, marina or boatyard. Agree any haul-out, sea trial, permissions and skipper arrangements included in the assignment.',
     },
     {
       title: 'Detailed Inspection',
@@ -149,7 +149,7 @@ export const prePurchaseSurveyPage = {
     {
       title: 'Report and Recommendations',
       description:
-        'The client receives a clear written report with photographs, findings, defect priorities and practical recommendations.',
+        'The commissioning client receives a written report with photographs, findings, limitations and practical recommendations. Discussion of material findings is available where included in the agreed scope.',
     },
   ],
   preOfferItems: [
@@ -180,10 +180,10 @@ export const prePurchaseSurveyPage = {
   ],
   finalCta: {
     heading: 'Considering the Purchase of a Yacht?',
-    body: 'Tell us the yacht type, length, age, current location and preferred inspection date. We will review the survey requirements and provide a tailored quotation.',
+    body: 'Send the yacht’s listing or model, length, age, current location and preferred dates. Tell us whether haul-out or a sea trial is required and note any known concerns. We will review availability and scope before providing a tailored quotation.',
     links: [
       {
-        label: 'Request a Survey Quote',
+        label: 'Request a Pre-Purchase Survey Quote',
         href: createContactHref({
           service: 'pre-purchase-survey',
           source: 'pre-purchase-survey-final-cta',

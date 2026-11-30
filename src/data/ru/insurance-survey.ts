@@ -1,3 +1,4 @@
+import { serviceLimits } from '../service-limits';
 import { insuranceSurveyPage } from '../insurance-survey';
 import { siteConfig } from '../site';
 import { createContactHref } from '../../utils/contact';
@@ -43,8 +44,7 @@ const sections: readonly LocalizedSection[] = [
       },
       {
         type: 'paragraph',
-        content:
-          'All Yacht Service проводит осмотры парусных яхт, моторных яхт и катамаранов в Испании и Средиземноморье.',
+        content: `All Yacht Service проводит осмотры парусных яхт, моторных яхт и катамаранов длиной до ${serviceLimits.surveyMaxLengthMetres} метров в Испании и Средиземноморье с учётом характеристик судна, требований к осмотру и согласованного объёма работ.`,
       },
       {
         type: 'paragraph',

@@ -1,4 +1,5 @@
 ---
+import { serviceLimits } from '../data/service-limits';
 import { insuranceSurveyPage } from '../data/insurance-survey';
 import SurveyorCredentials from '../components/SurveyorCredentials.astro';
 import ServiceLayout from '../layouts/ServiceLayout.astro';
@@ -48,7 +49,9 @@ const serviceSchema = createServiceSchema({
     </p>
     <p>
       All Yacht Service carries out insurance condition surveys for sailing
-      yachts, motor yachts and catamarans up to 40 metres.
+      yachts, motor yachts and catamarans up to {
+        serviceLimits.surveyMaxLengthMetres
+      } metres, subject to the vessel, inspection requirements and agreed scope.
     </p>
     <p>
       Surveys are carried out by Aleksandrs Tolkacovs, an IIMS-Certified Yacht

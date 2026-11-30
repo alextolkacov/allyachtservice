@@ -1,3 +1,4 @@
+import { serviceLimits } from '../service-limits';
 import { yachtDeliveryPage } from '../yacht-delivery';
 import { siteConfig } from '../site';
 import { createContactHref } from '../../utils/contact';
@@ -10,8 +11,7 @@ const sections: readonly LocalizedSection[] = [
     blocks: [
       {
         type: 'paragraph',
-        content:
-          'All Yacht Service планирует и выполняет перегоны парусных яхт, моторных яхт и катамаранов между портами Испании и Средиземноморья.',
+        content: `All Yacht Service планирует и выполняет перегоны парусных яхт, моторных яхт и катамаранов длиной до ${serviceLimits.deliveryMaxLengthMetres} метров между портами Испании и Средиземноморья. Возможность перегона зависит от применимых требований к лицензированию и квалификации экипажа, характеристик судна и условий перехода.`,
       },
       {
         type: 'paragraph',

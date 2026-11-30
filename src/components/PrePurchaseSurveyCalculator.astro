@@ -1,4 +1,8 @@
 ---
+import {
+  SURVEY_ESTIMATE_MIN_LOA_METRES,
+  SURVEY_ESTIMATE_MAX_LOA_METRES,
+} from '../lib/calculators/prePurchaseSurvey';
 import { siteConfig } from '../data/site';
 import {
   getCalculatorLocale,
@@ -40,8 +44,8 @@ const calculatorPathPrefix =
           id="survey-loa"
           name="loa"
           type="number"
-          min="5"
-          max="40"
+          min={SURVEY_ESTIMATE_MIN_LOA_METRES}
+          max={SURVEY_ESTIMATE_MAX_LOA_METRES}
           step="0.1"
           inputmode="decimal"
           placeholder={copy.fields.loaPlaceholder}
@@ -60,11 +64,11 @@ const calculatorPathPrefix =
         </p>
         <a
           class="text-arrow-link survey-calculator-contact-link"
-          href={`${calculatorPathPrefix}/contact?service=pre-purchase-survey&source=survey-calculator`}
+          href={`${calculatorPathPrefix}/contact?service=general-enquiry`}
           hidden
           data-over-limit-contact
         >
-          {copy.fields.individualQuote}
+          {copy.fields.scopeEnquiry}
           <span aria-hidden="true">→</span>
         </a>
       </div>
@@ -329,6 +333,7 @@ const calculatorPathPrefix =
 </section>
 
 <script>
+  import { trackMeasurement } from '../utils/analytics';
   import {
     calculateSurveyEstimate,
     validateSurveyInput,
@@ -510,7 +515,7 @@ const calculatorPathPrefix =
       };
 
       const readInput = (): SurveyCalculatorInput => ({
-        loaMetres: Number.parseFloat(loaInput.value),
+        loaMetres: loaInput.valueAsNumber,
         vesselType: vesselSelect.value as VesselType,
         packageType: packageSelect.value as SurveyPackage,
         hullInspection: hullSelect.value as HullInspection,
@@ -614,6 +619,12 @@ const calculatorPathPrefix =
 
         setQuotationLinks(reference);
         result.hidden = false;
+        trackMeasurement(
+          'survey_estimate_calculated',
+          locale,
+          'pre-purchase-survey',
+          'survey-calculator',
+        );
         liveRegion.textContent = localizedCopy.client.liveResult(
           formatCalculatorCurrency(locale, calculation.estimatedPriceEur),
           reference,

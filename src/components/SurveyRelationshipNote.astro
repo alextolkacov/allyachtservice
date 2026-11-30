@@ -1,0 +1,35 @@
+---
+import type { Locale } from '../data/languages';
+import { legalConfig } from '../data/legal';
+import { getRequiredRoutePath } from '../data/navigation';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = {
+  en: {
+    heading: 'Technical Impartiality and Commercial Relationships',
+    body: `All Yacht Service and Premium Yachts Spain are separate commercial brands and service areas operated by ${legalConfig.legalOperatorName} An independent technical assessment does not mean separate corporate ownership. Relevant relationships and potential conflicts are disclosed before appointment; the client may choose another surveyor. Findings are prepared for the commissioning client within the agreed scope.`,
+    link: 'Read about the surveyor and commercial relationships',
+  },
+  es: {
+    heading: 'Imparcialidad técnica y relaciones comerciales',
+    body: `All Yacht Service y Premium Yachts Spain son marcas comerciales y áreas de servicio separadas operadas por ${legalConfig.legalOperatorName} Una evaluación técnica independiente no implica una titularidad empresarial distinta. Las relaciones pertinentes y los posibles conflictos se comunican antes de aceptar el encargo; el cliente puede elegir otro inspector naval. Las conclusiones se preparan para el cliente que encarga la inspección, dentro del alcance acordado.`,
+    link: 'Información sobre el inspector y las relaciones comerciales',
+  },
+  ru: {
+    heading: 'Техническая беспристрастность и коммерческие связи',
+    body: `All Yacht Service и Premium Yachts Spain — отдельные коммерческие бренды и направления услуг, оператором которых является ${legalConfig.legalOperatorName} Независимая техническая оценка не означает раздельную корпоративную собственность. Соответствующие связи и возможные конфликты раскрываются до принятия задания; клиент вправе выбрать другого сюрвейера. Заключение готовится для заказчика в рамках согласованного объёма работ.`,
+    link: 'О сюрвейере и коммерческих связях',
+  },
+}[locale];
+---
+
+<section aria-labelledby="survey-relationship-heading">
+  <h2 id="survey-relationship-heading">{copy.heading}</h2>
+  <p>{copy.body}</p>
+  <a class="text-link" href={getRequiredRoutePath('aboutUs', locale)}
+    >{copy.link}</a
+  >
+</section>

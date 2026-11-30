@@ -62,6 +62,7 @@ const copy = {
 </section>
 
 <script>
+  import { safeAttribution, setAnalyticsSender } from '../utils/analytics';
   const panel = document.querySelector<HTMLElement>('[data-cookie-consent]');
   const settingsButton = document.querySelector<HTMLButtonElement>(
     '[data-cookie-settings]',
@@ -142,24 +143,31 @@ const copy = {
     // Basic consent mode: no Google script exists until analytics is granted.
     gtag('consent', 'default', consentValues('denied'));
     gtag('consent', 'update', consentValues('granted'));
-    // Never pass URL query parameters or fragments, which can contain enquiry data.
-    let pageReferrer = '';
-    if (document.referrer) {
-      try {
-        const referrer = new URL(document.referrer);
-        if (referrer.origin === location.origin) {
-          pageReferrer = `${referrer.origin}${referrer.pathname}`;
-        }
-      } catch {
-        // Ignore an invalid referrer rather than forwarding it to Analytics.
-      }
+    // Use the generated route, not an arbitrary unknown-URL path on the 404 page.
+    let pagePath = '/404';
+    try {
+      const canonical = document.querySelector<HTMLLinkElement>(
+        'link[rel="canonical"]',
+      );
+      if (canonical?.href) pagePath = new URL(canonical.href).pathname;
+    } catch {
+      /* Keep the non-identifying fallback. */
     }
     gtag('set', {
-      page_location: `${location.origin}${location.pathname}`,
-      page_path: location.pathname,
-      page_referrer: pageReferrer,
+      ...safeAttribution(
+        location.origin,
+        pagePath,
+        location.search,
+        document.referrer,
+      ),
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
     });
     gtag('js', new Date());
+    setAnalyticsSender((event, parameters) => {
+      if (savedChoice() !== 'granted') return;
+      gtag('event', event, { ...parameters, send_to: measurementId });
+    });
 
     const script = document.createElement('script');
     script.async = true;
@@ -192,6 +200,7 @@ const copy = {
         if (!saveChoice('denied')) return;
         panel.hidden = true;
         if (tagStarted) {
+          setAnalyticsSender(undefined);
           gtag('consent', 'update', consentValues('denied'));
           clearAnalyticsCookies();
           // This multipage site reloads into the blocked state after withdrawal.

@@ -1,3 +1,4 @@
+import { serviceLimits } from '../service-limits';
 import { aboutUsPage } from '../about-us';
 import { legalConfig } from '../legal';
 import { siteConfig } from '../site';
@@ -21,8 +22,7 @@ const sections: readonly LocalizedSection[] = [
       },
       {
         type: 'paragraph',
-        content:
-          'Сюрвейерские услуги доступны для парусных яхт, моторных яхт и катамаранов длиной до 24 метров в зависимости от цели и согласованного объёма задания.',
+        content: `Сюрвейерские услуги предоставляются для яхт длиной до ${serviceLimits.surveyMaxLengthMetres} метров с учётом характеристик судна, требований к осмотру и согласованного объёма работ. Профессиональный перегон ограничен длиной ${serviceLimits.deliveryMaxLengthMetres} метра и зависит от применимых требований к лицензированию и квалификации экипажа, характеристик судна и условий перехода.`,
       },
     ],
   },

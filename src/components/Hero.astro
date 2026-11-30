@@ -6,9 +6,18 @@ interface Props {
   supportingText: string;
   serviceLine: string;
   image: HomeImage;
+  primaryCta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
 }
 
-const { heading, supportingText, serviceLine, image } = Astro.props;
+const {
+  heading,
+  supportingText,
+  serviceLine,
+  image,
+  primaryCta,
+  secondaryCta,
+} = Astro.props;
 ---
 
 <section class="home-hero" aria-labelledby="home-hero-title">
@@ -28,5 +37,19 @@ const { heading, supportingText, serviceLine, image } = Astro.props;
     </div>
     <p class="home-hero-supporting">{supportingText}</p>
     <p class="home-hero-service-line">{serviceLine}</p>
+    {
+      primaryCta && (
+        <div class="service-hero-actions">
+          <a class="button button-light" href={primaryCta.href}>
+            {primaryCta.label}
+          </a>
+          {secondaryCta && (
+            <a class="button button-outline-light" href={secondaryCta.href}>
+              {secondaryCta.label}
+            </a>
+          )}
+        </div>
+      )
+    }
   </div>
 </section>

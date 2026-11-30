@@ -1,3 +1,4 @@
+import { serviceLimits } from '../service-limits';
 import { insuranceSurveyPage } from '../insurance-survey';
 import { siteConfig } from '../site';
 import { createContactHref } from '../../utils/contact';
@@ -204,12 +205,12 @@ const whyChoose = [
 export const spanishInsuranceSurveyPage = {
   title: 'Inspección de yates para seguro en España | All Yacht Service',
   description:
-    'Inspecciones independientes de condición para seguro de yates en España y el Mediterráneo, con informes claros sobre estado y seguridad.',
+    'Inspección del estado de yates para solicitudes y renovaciones de seguro en España, desde Altea, Alicante. Informe sujeto al alcance y requisitos acordados.',
   schemaDescription:
     'Evaluación independiente del estado para solicitudes y renovaciones de seguros de yates y cambios de propiedad.',
   pathname: '/es/insurance-survey',
   eyebrow: 'Inspección independiente para seguros',
-  heading: 'Inspección de condición para seguro de yates',
+  heading: 'Inspección de yates para seguro en España',
   summary:
     'Evaluaciones independientes del estado para nuevas solicitudes de seguro, renovaciones de póliza y cambios de propiedad.',
   heroImage: {
@@ -226,7 +227,7 @@ export const spanishInsuranceSurveyPage = {
     },
   ],
   primaryCta: {
-    label: 'Solicitar presupuesto de inspección',
+    label: 'Solicitar presupuesto de inspección para seguro',
     href: createContactHref({
       locale: 'es',
       service: 'insurance-survey',
@@ -246,7 +247,7 @@ export const spanishInsuranceSurveyPage = {
         {
           type: 'paragraph',
           content:
-            'Una inspección de condición para seguro ofrece una evaluación independiente del estado general del yate, sus disposiciones de seguridad y los defectos visibles para que un suscriptor de seguros pueda considerarlos.',
+            'Una inspección de condición para seguro documenta el estado general observado del yate, los equipos y medidas de seguridad y los defectos visibles para su valoración por la aseguradora.',
         },
         {
           type: 'paragraph',
@@ -255,8 +256,7 @@ export const spanishInsuranceSurveyPage = {
         },
         {
           type: 'paragraph',
-          content:
-            'All Yacht Service realiza inspecciones de condición para seguro de veleros, yates a motor y catamaranes de hasta 40 metros.',
+          content: `All Yacht Service realiza inspecciones de condición para seguro de veleros, yates a motor y catamaranes de hasta ${serviceLimits.surveyMaxLengthMetres} metros de eslora, según la embarcación, los requisitos de inspección y el alcance acordado.`,
         },
         {
           type: 'paragraph',
@@ -313,6 +313,22 @@ export const spanishInsuranceSurveyPage = {
         },
         { type: 'paragraph', content: 'Los hallazgos pueden incluir:' },
         { type: 'list', style: 'defect', items: findings },
+        {
+          type: 'paragraph',
+          content: [
+            'Para comprender algunas señales de deterioro, consulte los consejos sobre ',
+            {
+              text: 'corrosión en conexiones eléctricas',
+              href: '/es/yacht-survey-tips/yacht-electrical-corrosion',
+            },
+            ' y ',
+            {
+              text: 'comprobaciones de la sentina',
+              href: '/es/yacht-survey-tips/check-yacht-bilge',
+            },
+            '. Son orientación general, no una evaluación del yate ni un informe para la aseguradora.',
+          ],
+        },
         {
           type: 'paragraph',
           style: 'note',
@@ -465,7 +481,7 @@ export const spanishInsuranceSurveyPage = {
         {
           type: 'paragraph',
           content:
-            'Con base en Marina Greenwich, Altea, All Yacht Service realiza inspecciones de condición para seguro en Alicante, Costa Blanca, Valencia, Barcelona, la costa mediterránea española y otros puntos de la España peninsular.',
+            'Con base en Marina Greenwich / Puerto Campomanes, en Altea, Alicante, All Yacht Service realiza inspecciones de condición para seguro en la Costa Blanca, Valencia, Barcelona, la costa mediterránea española y otros puntos de la España peninsular. La disponibilidad, el acceso al yate y los desplazamientos se confirman al acordar el encargo.',
         },
         {
           type: 'paragraph',
@@ -509,7 +525,7 @@ export const spanishInsuranceSurveyPage = {
     note: 'Cuando esté disponible, adjunte a su consulta el formulario, cuestionario o las instrucciones escritas de la aseguradora.',
     links: [
       {
-        label: 'Solicitar presupuesto de inspección',
+        label: 'Solicitar presupuesto de inspección para seguro',
         href: createContactHref({
           locale: 'es',
           service: 'insurance-survey',

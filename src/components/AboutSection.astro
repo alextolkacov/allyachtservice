@@ -6,6 +6,7 @@ interface Props {
   paragraphs: readonly string[];
   image: HomeImage;
   eyebrow?: string;
+  link?: { href: string; label: string };
 }
 
 const {
@@ -13,6 +14,7 @@ const {
   paragraphs,
   image,
   eyebrow = 'About All Yacht Service',
+  link,
 } = Astro.props;
 ---
 
@@ -33,6 +35,13 @@ const {
       <h2 id="about-heading" class="section-heading">{heading}</h2>
       <div class="about-copy">
         {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        {
+          link && (
+            <a class="text-arrow-link" href={link.href}>
+              {link.label} <span aria-hidden="true">→</span>
+            </a>
+          )
+        }
       </div>
     </div>
   </div>

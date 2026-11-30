@@ -1,3 +1,4 @@
+import { serviceLimits } from '../service-limits';
 import { aboutUsPage } from '../about-us';
 import { legalConfig } from '../legal';
 import { siteConfig } from '../site';
@@ -189,8 +190,7 @@ export const spanishAboutUsPage = {
         },
         {
           type: 'paragraph',
-          content:
-            'Los servicios están disponibles para veleros, yates a motor y catamaranes de hasta 24 metros.',
+          content: `Las inspecciones de yates se ofrecen para embarcaciones de hasta ${serviceLimits.surveyMaxLengthMetres} metros de eslora, según la embarcación, los requisitos de inspección y el alcance acordado. El traslado profesional se limita a ${serviceLimits.deliveryMaxLengthMetres} metros de eslora y está sujeto a las titulaciones aplicables, la cualificación de la tripulación, los requisitos de la embarcación y las condiciones operativas.`,
         },
         {
           type: 'paragraph',

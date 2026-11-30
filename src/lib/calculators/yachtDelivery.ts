@@ -1,3 +1,4 @@
+import { serviceLimits } from '../../data/service-limits';
 import {
   deliveryEdges,
   deliveryNodes,
@@ -7,7 +8,7 @@ import {
 } from '../../data/calculators/mediterraneanDeliveryRoutes';
 
 export type YachtType = 'sailing' | 'motor';
-export type YachtLengthBand = 'small' | 'medium' | 'large' | 'xlarge';
+export type YachtLengthBand = 'small' | 'medium' | 'large';
 export type DeliveryComplexity = 'standard' | 'offshore' | 'complex';
 export type DeliveryUrgency = 'standard' | 'urgent';
 
@@ -63,12 +64,24 @@ export const DELIVERY_DEFAULT_EDGE_FACTOR = 1.08;
 export const EARTH_RADIUS_NM = 3440.065;
 
 const yachtTypes = new Set<YachtType>(['sailing', 'motor']);
-const lengthBands = new Set<YachtLengthBand>([
-  'small',
-  'medium',
-  'large',
-  'xlarge',
-]);
+const lengthBands = new Set<YachtLengthBand>(['small', 'medium', 'large']);
+
+export function isDeliveryLengthBand(value: unknown): value is YachtLengthBand {
+  return typeof value === 'string' && lengthBands.has(value as YachtLengthBand);
+}
+
+export function deliveryLengthBandForLoa(
+  loaMetres: number,
+): YachtLengthBand | undefined {
+  if (
+    !Number.isFinite(loaMetres) ||
+    loaMetres <= 0 ||
+    loaMetres > serviceLimits.deliveryMaxLengthMetres
+  ) {
+    return undefined;
+  }
+  return loaMetres <= 12 ? 'small' : loaMetres <= 18 ? 'medium' : 'large';
+}
 const complexities = new Set<DeliveryComplexity>([
   'standard',
   'offshore',
@@ -81,13 +94,11 @@ const rates: Record<YachtType, Record<YachtLengthBand, number>> = {
     small: 4,
     medium: 5,
     large: 6.5,
-    xlarge: 8,
   },
   motor: {
     small: 5,
     medium: 6.5,
     large: 8,
-    xlarge: 10,
   },
 };
 
@@ -111,8 +122,7 @@ export const deliveryLabels = {
   lengthBand: {
     small: 'Up to 12 m',
     medium: 'Over 12 m to 18 m',
-    large: 'Over 18 m to 24 m',
-    xlarge: 'Over 24 m',
+    large: `Over 18 m to ${serviceLimits.deliveryMaxLengthMetres} m`,
   },
   complexity: {
     standard: 'Standard Mediterranean Delivery',

@@ -1,3 +1,5 @@
+import { serviceLimits } from '../../data/service-limits';
+
 /**
  * Pricing logic ported into this repository from:
  * https://github.com/alextolkacov/pys-calculators/blob/5ce07c0123f26fd46bd0dec0896b1c21d67df18a/survey/index.html
@@ -14,7 +16,8 @@ export const PRE_PURCHASE_SURVEY_PRICING_SOURCE = {
 } as const;
 
 export const SURVEY_ESTIMATE_MIN_LOA_METRES = 5;
-export const SURVEY_ESTIMATE_MAX_LOA_METRES = 40;
+export const SURVEY_ESTIMATE_MAX_LOA_METRES =
+  serviceLimits.surveyMaxLengthMetres;
 export const FULL_PACKAGE_DISCOUNT_RATE = 0.15;
 
 export type VesselType = 'sailing' | 'motor';
@@ -174,8 +177,7 @@ export function validateSurveyInput(
     return {
       isValid: false,
       code: 'above-maximum-loa',
-      message:
-        'For vessels over 40 metres, please contact All Yacht Service for an individual quotation.',
+      message: `Yacht surveying is offered up to ${SURVEY_ESTIMATE_MAX_LOA_METRES} metres. For clarification, send a general enquiry.`,
     };
   }
 

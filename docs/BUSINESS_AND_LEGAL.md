@@ -1,6 +1,6 @@
 # Business and legal invariants
 
-Last reviewed: 2026-09-25
+Last reviewed: 2026-11-30
 
 This is internal engineering guidance, not legal advice. Legal/business documentation is not a substitute for the source-of-truth legal configuration and must be updated whenever approved legal facts change.
 
@@ -40,6 +40,10 @@ Use only approved professional descriptions and separate a professional role fro
 - Current public company context identifies him as Chief Operating Officer of Premium Yachts Spain.
 
 The IIMS qualification and its supporting certificate belong to Aleksandrs personally. The full credential evidence is presented on the localized About pages, while relevant survey-service pages may use the compact [`SurveyorCredentials`](../src/components/SurveyorCredentials.astro) presentation. Never describe the trading brand or legal operator as IIMS-certified, and never imply IIMS endorsement of the business or a guaranteed survey outcome.
+
+The Business schema uses the neutral `siteConfig.businessDescription`; the
+personal `professionalDescription` remains separate. Do not reuse a person's
+qualification as the company's own certification or licensed role.
 
 Do not describe him as statutory administrator or legal representative unless verified and approved. Do not describe IIMS as a Spanish regulator or imply that IIMS certification makes every survey legally mandatory.
 
@@ -83,6 +87,19 @@ General enquiries and unsuccessful quotations are configured for 12 months. Clie
 The Contact privacy checkbox acknowledges that the visitor has read the Privacy Policy and understands enquiry handling. It is not blanket consent for every processing activity.
 
 ## Service and reporting claims
+
+The owner confirmed in Sprint 05.1 that **yacht surveying is offered up to
+40 m** and **professional yacht delivery up to 24 m**, both inclusive. These
+commercial limits are centralized in [service-limits.ts](../src/data/service-limits.ts).
+No additional company-specific restrictions were specified. The surveying limit
+applies to pre-purchase, insurance-condition and valuation/damage survey requests,
+not to general enquiries or standalone Buyer Representation.
+
+Acceptance of an assignment requires review of applicable licensing, vessel
+requirements, crew qualifications, professional competence, operating conditions,
+availability and agreed scope. This confirmation is not an independent legal or
+licensing assessment, nor authorization for every vessel within these lengths.
+See the [release checklist](SERVICE_LIMITS_RELEASE_REVIEW.md) for remaining gates.
 
 - “Reports normally issued within 48 hours” is qualified by completion and, on some pages, applicability or assignment scope. Do not turn it into a guarantee.
 - Standard-English reporting and optional paid translation are owner-approved operating context but are not centralized in executable configuration; verify before changing or expanding the public claim.

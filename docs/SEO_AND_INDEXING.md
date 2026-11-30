@@ -1,6 +1,6 @@
 # SEO and indexing
 
-Last reviewed: 2026-10-27
+Last reviewed: 2026-11-30
 
 ## Canonical origin and URLs
 
@@ -64,6 +64,10 @@ Keep JSON-LD facts aligned with visible content and confirmed data. Never add `v
 Localized pages use their locale's Open Graph code and list genuine alternate locales. Survey Tips set `og:type=article` and article publication/modified time, section and author metadata. Social images use canonical absolute URLs and localized alt text.
 
 ## Search Console workflow
+
+See [SEO Growth Baseline](SEO_GROWTH_BASELINE.md) for provenance, metric definitions
+and monthly reporting, and [Analytics](ANALYTICS.md) for consented traffic/enquiries.
+Search clicks, accepted submissions, qualified enquiries and paid work are distinct.
 
 Owner-supplied operational context confirms the sitemap index is already registered in Google Search Console. After an important new page or Survey Tip is deployed:
 

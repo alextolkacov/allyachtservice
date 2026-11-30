@@ -1,6 +1,7 @@
 ---
 import LocalizedServiceSections from '../../components/LocalizedServiceSections.astro';
 import SurveyorCredentials from '../../components/SurveyorCredentials.astro';
+import SurveyRelationshipNote from '../../components/SurveyRelationshipNote.astro';
 import { spanishPrePurchaseSurveyPage } from '../../data/es/pre-purchase-survey';
 import ServiceLayout from '../../layouts/ServiceLayout.astro';
 import { createLocalizedServicePageSchemas } from '../../utils/localizedSeo';
@@ -42,6 +43,7 @@ const schemas = createLocalizedServicePageSchemas({
     sections={spanishPrePurchaseSurveyPage.sections.slice(0, 1)}
   />
   <SurveyorCredentials locale="es" />
+  <SurveyRelationshipNote locale="es" />
   <LocalizedServiceSections
     sections={spanishPrePurchaseSurveyPage.sections.slice(1)}
   />

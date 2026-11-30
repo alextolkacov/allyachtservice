@@ -188,7 +188,7 @@ const whyChoose = [
 export const spanishBuyerRepresentationPage = {
   title: 'Representación para compradores de yates | All Yacht Service',
   description:
-    'Asistencia técnica independiente para compradores de yates antes, durante y después de la compra en España y el Mediterráneo.',
+    'Asistencia técnica al comprador de yates en España desde Altea, Alicante. Comprenda los hallazgos de la inspección y planifique los siguientes pasos.',
   schemaDescription:
     'Asistencia técnica independiente para compradores de yates antes, durante y después de la compra en España y el Mediterráneo.',
   pathname: '/es/buyer-representation',
@@ -234,7 +234,7 @@ export const spanishBuyerRepresentationPage = {
         {
           type: 'paragraph',
           content:
-            'All Yacht Service ofrece asistencia técnica independiente antes, durante y después de la compra de veleros, yates a motor y catamaranes.',
+            'All Yacht Service ofrece asistencia técnica independiente desde Altea, Alicante, antes, durante y después de la compra de veleros, yates a motor y catamaranes.',
         },
         {
           type: 'paragraph',
@@ -334,6 +334,17 @@ export const spanishBuyerRepresentationPage = {
         },
         { type: 'paragraph', content: 'La asistencia puede incluir:' },
         { type: 'list', style: 'check', items: surveySupportItems },
+        {
+          type: 'paragraph',
+          content: [
+            'Si necesita una primera referencia de honorarios para la inspección, utilice la ',
+            {
+              text: 'calculadora del coste de una inspección precompra',
+              href: '/es/pre-purchase-survey-calculator',
+            },
+            '. La estimación no es vinculante ni incluye automáticamente la asistencia continuada al comprador.',
+          ],
+        },
         {
           type: 'paragraph',
           style: 'note',
@@ -482,6 +493,17 @@ export const spanishBuyerRepresentationPage = {
         {
           type: 'paragraph',
           content: `All Yacht Service y Premium Yachts Spain son marcas comerciales y áreas de servicio separadas operadas por ${legalConfig.legalOperatorName}. Cuando un yate tenga una relación comercial con cualquiera de ellas u otra parte asociada, dicha relación se comunicará antes de aceptar el encargo. Las conclusiones técnicas mantendrán su independencia profesional; el cliente podrá designar a otro inspector naval y el encargo podrá rechazarse si la relación no puede comunicarse o gestionarse adecuadamente.`,
+        },
+        {
+          type: 'paragraph',
+          content: [
+            'Para consultar los listados externos y la información sobre la relación comercial, visite ',
+            {
+              text: 'yates en venta y asistencia al comprador',
+              href: '/es/yachts-for-sale',
+            },
+            '.',
+          ],
         },
       ],
     },

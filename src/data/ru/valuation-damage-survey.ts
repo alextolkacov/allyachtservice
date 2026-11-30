@@ -1,3 +1,4 @@
+import { serviceLimits } from '../service-limits';
 import { valuationDamageSurveyPage } from '../valuation-damage-survey';
 import { siteConfig } from '../site';
 import { createContactHref } from '../../utils/contact';
@@ -10,8 +11,7 @@ const sections: readonly LocalizedSection[] = [
     blocks: [
       {
         type: 'paragraph',
-        content:
-          'All Yacht Service предоставляет независимые заключения о стоимости яхт и документированные оценки наблюдаемого ущерба в Испании и Средиземноморье.',
+        content: `All Yacht Service предоставляет независимые заключения о стоимости яхт и документированные оценки наблюдаемого ущерба в Испании и Средиземноморье для судов длиной до ${serviceLimits.surveyMaxLengthMetres} метров с учётом их характеристик, требований к оценке и согласованного объёма работ.`,
       },
       {
         type: 'paragraph',

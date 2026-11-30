@@ -1,3 +1,15 @@
+import { serviceMaximumLength } from '../../src/data/service-limits';
+import { contactEligibilityCopy } from '../../src/i18n/contact';
+import {
+  createSurveyEstimateSummary,
+  validateStoredSurveyEstimate,
+} from '../../src/lib/calculators/prePurchaseSurveyEstimate';
+import { deliveryLengthBandForLoa } from '../../src/lib/calculators/yachtDelivery';
+import {
+  createDeliveryEstimateSummary,
+  validateDeliveryEstimatePayload,
+} from '../../src/lib/calculators/yachtDeliveryEstimate';
+
 export const CONTACT_FORM_LIMITS = {
   requestBytes: 4_500_000,
   attachmentCount: 3,
@@ -245,9 +257,8 @@ export async function validateContactForm(
   const estimateReference = normalizeSingleLine(
     getText(formData, 'estimateReference'),
   ).slice(0, 100);
-  const calculatorSummary = normalizeMultiline(
-    getText(formData, 'calculatorSummary'),
-  ).slice(0, 4000);
+  const calculatorPayload = getText(formData, 'calculatorPayload');
+  let calculatorSummary = '';
   const localeRaw = normalizeSingleLine(getText(formData, 'locale'));
   const locale: SubmissionLocale =
     localeRaw === 'es' ? 'es' : localeRaw === 'ru' ? 'ru' : 'en';
@@ -296,15 +307,72 @@ export async function validateContactForm(
     errors.vesselType = 'Select a valid vessel type.';
   }
 
-  if (vesselLength) {
-    const numericLength = Number(vesselLength);
-    if (
-      !Number.isFinite(numericLength) ||
-      numericLength < 1 ||
-      numericLength > 99
-    ) {
+  const numericLength = vesselLength ? Number(vesselLength) : undefined;
+  const serviceMaximum = serviceMaximumLength(service);
+  const eligibilityCopy = contactEligibilityCopy[locale];
+  if (numericLength !== undefined) {
+    if (!Number.isFinite(numericLength) || numericLength < 1) {
+      errors.vesselLength = 'Enter a vessel length between 1 and 99 metres.';
+    } else if (serviceMaximum !== undefined && numericLength > serviceMaximum) {
+      errors.vesselLength =
+        service === 'yacht-delivery'
+          ? eligibilityCopy.deliveryLength
+          : eligibilityCopy.surveyLength;
+    } else if (numericLength > 99) {
       errors.vesselLength = 'Enter a vessel length between 1 and 99 metres.';
     }
+  }
+
+  // Estimate summaries are derived from validated inputs, never trusted from the POST.
+  if (
+    estimateReference ||
+    calculatorPayload ||
+    source === 'survey-calculator' ||
+    source === 'delivery-calculator' ||
+    getText(formData, 'calculatorSummary')
+  ) {
+    let parsed: unknown;
+    if (calculatorPayload.length <= 8000) {
+      try {
+        parsed = JSON.parse(calculatorPayload);
+      } catch {
+        // Malformed, absent and old free-text handoffs all fail validation.
+      }
+    }
+    if (service === 'pre-purchase-survey' && source === 'survey-calculator') {
+      const estimate = validateStoredSurveyEstimate(
+        parsed,
+        estimateReference,
+        now,
+      );
+      if (estimate.isValid && numericLength === estimate.payload.loaMetres) {
+        calculatorSummary = createSurveyEstimateSummary(estimate.payload).slice(
+          0,
+          4000,
+        );
+      }
+    } else if (
+      service === 'yacht-delivery' &&
+      source === 'delivery-calculator'
+    ) {
+      const estimate = validateDeliveryEstimatePayload(
+        parsed,
+        estimateReference,
+        now,
+      );
+      if (
+        estimate.isValid &&
+        (numericLength === undefined ||
+          deliveryLengthBandForLoa(numericLength) ===
+            estimate.payload.lengthBand)
+      ) {
+        calculatorSummary = createDeliveryEstimateSummary(
+          estimate.payload,
+        ).slice(0, 4000);
+      }
+    }
+    if (!calculatorSummary)
+      errors.calculatorEstimate = eligibilityCopy.estimate;
   }
 
   if (vesselLocation.length > 120) {

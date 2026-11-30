@@ -1,25 +1,106 @@
 # Analytics
 
-Last reviewed: 2026-11-29
+Last reviewed: 2026-11-30
 
-## Implementation
+## Initialization and consent
 
-The public GA4 Measurement ID is `G-3WDX4NP4TW`, defined once in [`src/data/analytics.ts`](../src/data/analytics.ts). The shared [`BaseLayout.astro`](../src/layouts/BaseLayout.astro) renders [`CookieConsent.astro`](../src/components/CookieConsent.astro) on every EN, ES and RU page. There is no separate GTM container, Ads tag or custom event tracking.
+The public Measurement ID `G-3WDX4NP4TW` lives in [analytics.ts](../src/data/analytics.ts).
+[CookieConsent](../src/components/CookieConsent.astro) remains the only loader on all
+EN/ES/RU pages. It queues arguments-object commands: denied Consent Mode v2 default,
+analytics-only grant, sanitized `set`, then `js`. It loads `gtm.js?id=G-…` once per
+document; there is no GTM container, explicit `config`, or manual `page_view`.
+This matches [Google's current snippet](https://developers.google.com/tag-platform/gtagjs).
+The automatic page view handles full-document navigation. No installation defect was
+established from the reported empty Realtime screen; replacing the tag would not
+diagnose property-side configuration.
 
-The site uses Google's current `gtm.js?id=G-3WDX4NP4TW` Google tag installation form with no `gtag('config')` call or separate GTM container. The Google snippet requires each data-layer command to be queued as the function's `arguments` object. A local browser check with the real loader and intercepted collection requests confirmed an automatic `page_view` after consent. The component queues a denied Consent Mode v2 default, then an analytics-only grant before loading the tag. `ad_storage`, `ad_user_data` and `ad_personalization` remain denied. In basic consent mode, no Google tag or measurement request is loaded before a grant. A rejected or absent choice never starts the tag.
+Basic consent mode blocks the script entirely before grant and after rejection.
+First-party preference `ays:analytics-consent:v1` stores granted/denied. Failure to
+save keeps measurement off. Footer settings permit withdrawal: disable the event
+sender, deny consent, clear accessible first-party GA cookies, then reload. Advertising
+storage, user data and personalization remain denied; Google signals and advertising
+personalization signals are also explicitly disabled. No Ads click IDs are forwarded.
+Forms/calculators do not depend on consent or wait for measurement. No past events
+are replayed after later consent. Withdrawal cannot erase data already received by Google.
 
-The only persistent preference is first-party `localStorage` key `ays:analytics-consent:v1`, with values `granted` or `denied`. If storage cannot be saved, analytics stays off. Returning visitors who granted consent start the tag once on each full page load. The footer Cookie settings button reopens the choice on every page. Withdrawal updates consent to denied, deletes accessible first-party GA cookies and reloads into the blocked state. This cannot retroactively erase data already received by Google or cookies inaccessible to site JavaScript.
+## Attribution and payload boundary
 
-Astro uses ordinary document navigation, so the tag's automatic page view handles each eligible page. No explicit `page_view` event or `config` command is sent. The tag receives the current page title and a page location/path without URL query parameters or fragments. Same-site referrers are reduced to origin and path; external referrers are omitted. This keeps calculator handoff and other potentially personal query values out of Analytics. GA4 itself emitted `user_engagement` on navigation in local testing; enhanced measurement and other automatic collection are controlled in the Google property. Contact and calculator `data-analytics-event` attributes remain inert; successful `generate_lead` or quotation events could be a later, separately reviewed phase.
+[Analytics helpers](../src/utils/analytics.ts) construct payloads rather than forwarding
+caller objects. Page paths/titles are static site content. Fragments and arbitrary query
+parameters are excluded. External HTTPS DNS referrers are reduced to origin only (no
+path, query, credentials or port), preserving search/social/referral classification
+without search terms or identifying paths. Invalid, non-HTTPS and IP referrers are dropped.
 
-## Verification and operations
+The five standard UTMs are accepted only once per key, lowercased, at most 64 characters,
+and only if present in the public `campaignValues` registry. Unregistered/free-text
+labels are deliberately dropped: syntax alone cannot distinguish a person's name from
+a campaign. Add a new non-personal campaign taxonomy and regression fixture before
+using it. Same-site transitions ignore campaign UTMs, including language navigation.
+GA4 handles session attribution; there is no custom attribution storage, acquisition
+event or UTM propagation. Attribution lost before consent is not reconstructed.
 
-1. Run `npm run check:analytics` and the validation suite in [Testing and Quality](TESTING_AND_QUALITY.md).
-2. On a local preview, clear site data and confirm no Google script, request or `_ga` cookie before a choice and after rejection.
-3. Accept analytics, then confirm a single `gtm.js?id=G-3WDX4NP4TW` load and one `page_view` hit for the current page. Check `/`, `/es`, `/ru`, representative service, Contact, Survey Tips hub and article routes. Repeat after navigation and reload.
-4. In the footer, reopen Cookie settings and reject analytics. Confirm first-party GA cookies are removed and later pages do not load the tag.
-5. With access to the actual GA4 property, use Google Tag Assistant and Analytics **Reports → Realtime** (and optionally **Admin → DebugView**) to confirm the destination and consented visits. A local build cannot prove property-side reception. Check that the Google tag destination is connected to the intended GA4 data stream and automatic page views are enabled in Google settings; avoid a second page-view tag or event there. Review enhanced measurement if the property should collect only page views.
+Never send names, email, phone, vessel identifiers, files, messages, calculator values,
+enquiry/reference IDs, raw form data or full query strings to GA4. Event parameters
+are controlled `service_type`, `lead_source` (contact-page, survey-calculator or
+delivery-calculator) and `page_language` (en/es/ru). `send_to` explicitly sets the destination.
 
-To disable analytics locally, remove the `CookieConsent` inclusion from `BaseLayout.astro` and rebuild. For a temporary immediate block without a release, disable the relevant Google tag/destination in Google's interface; this may not remove already served browser code or consent UI. Coordinate the public policy and consent copy before a production change.
+## Events and acknowledgement
 
-The English, Spanish and Russian cookie and privacy pages have been updated for this implementation. Their legal wording should receive owner review before deployment; the repository's prior legal-review date was not advanced by this engineering change.
+| Event                          | Trigger                                                                                                          | Excluded                                                                              |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `generate_lead`                | Successful HTTP response with ok, leadAccepted true, reference and submission ID after Gmail API accepts sending | Clicks, validation/CAPTCHA failures, timeout, failed send, honeypot, cached duplicate |
+| `survey_estimate_calculated`   | Valid survey estimate displayed after explicit calculation                                                       | Keystrokes, errors and quote clicks                                                   |
+| `delivery_estimate_calculated` | Valid delivery estimate displayed after explicit calculation                                                     | Keystrokes, invalid route and quote clicks                                            |
+
+The Contact Function adds `leadAccepted` only after `sendContactEmail` completes. This
+is provider acceptance, **not mailbox delivery**, a qualified prospect or paid work.
+All service selections share `/api/contact`. The browser has an in-flight lock and an
+in-memory set of acknowledged submission IDs, neither sent to Google. Server duplicate
+acknowledgements intentionally lack the tracking flag. A lost success response followed
+by a retry can undercount, but does not create a lead event from a duplicate acknowledgement.
+Existing server cache deduplication remains unchanged; it is not a transactional
+exactly-once guarantee across concurrent independent clients. Repeated explicit
+calculator submissions count actions, not unique people/leads. Old data-analytics-event
+attributes remain inert; no generic click/form tracking is installed.
+
+## Tests and provider verification
+
+Run `npm run check:analytics` (VM browser and response mocks; never sends email), plus
+[Testing and Quality](TESTING_AND_QUALITY.md). At 390/820/1440 verify no script/cookies
+without consent, one loader after acceptance, one auto page view per document,
+working forms/calculators with rejection, withdrawal and EN/ES/RU navigation. Use only
+synthetic public campaign labels. Local tests do not prove property reception.
+
+Keep four evidence levels separate: (1) queued browser command; (2) outgoing collection
+with tid G-3WDX4NP4TW, expected en and sanitized dl/dr; (3) endpoint HTTP 204; (4) event
+visible in the intended GA4 property. A 204 is not proof of property receipt. Blockers,
+filters, wrong property/stream, disconnected destination and testing without debug mode
+remain possible explanations, not established causes.
+
+Owner-supplied prior production observations: seven consented loads produced seven
+page-view requests and a 204; Realtime zero, no DebugView device. On 30 November the
+available Analytics browser session showed onboarding, not the business property.
+There is no GA4 connector. Property reception, filters and Enhanced Measurement are
+**unverified**. No property settings were changed.
+
+Owner actions before release/acceptance:
+
+1. Admin → Data streams: select the intended web stream; verify Measurement ID and
+   Google tag destinations. Record property/stream IDs privately.
+2. Inspect internal/developer traffic filters and Active/Testing state. Test a clean,
+   consented browser without extensions/blockers and match Realtime to the intended stream.
+3. Audit Enhanced Measurement and UI-managed tags. Disable automatic form interactions
+   and outbound clicks where WhatsApp/mailto URLs include enquiry text; review site
+   search/history collection for URL leakage. Avoid duplicate lead/page-view tags.
+   In-page sanitization does not validate remote configuration; this is a privacy release gate.
+4. Use Tag Assistant and synthetic data to inspect destination, consent and payload.
+   DebugView requires an explicitly debug-enabled test device; debug is not enabled globally.
+   Match the network event to the property, not just a 204. Do not send a real enquiry
+   or test email to the business inbox without approval.
+5. After an authorized success test, Admin → Data display → Events/Key events: mark
+   or create `generate_lead` as a Key Event. Do not count form starts/calculations as
+   enquiries. Event-scoped custom dimensions are optional for the three controlled parameters.
+6. Review EN/ES/RU privacy/cookie wording with the owner/legal adviser. Engineering
+   validation is not legal approval; operator details and legal approval dates are unchanged.
+
+See [SEO Growth Baseline](SEO_GROWTH_BASELINE.md) for reporting and provenance.

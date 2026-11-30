@@ -1,6 +1,6 @@
 # Project specification
 
-Last reviewed: 2026-09-25
+Last reviewed: 2026-11-30
 
 ## Product
 
@@ -52,6 +52,10 @@ The public website supports exactly English, Spanish and Russian:
 Every published translation must be a genuine page equivalent. See [Content and Localisation](CONTENT_AND_LOCALISATION.md).
 
 ## Service constraints and professional wording
+
+The [owner-approved commercial scope](BUSINESS_AND_LEGAL.md#service-and-reporting-claims)
+distinguishes surveying up to 40 m from delivery up to 24 m. Individual work
+remains subject to the qualification and operating conditions in that policy.
 
 - Survey and assessment reports are described in current service content as normally issued within 48 hours after completion, with qualifications such as “where applicable” or “where the assignment permits.” This is not an unconditional guarantee.
 - Owner-approved operating context says the standard report language is English and professional translation may be available for an additional fee. This is not currently implemented as a website control or centralized code value; confirm the wording before adding it to new public content.

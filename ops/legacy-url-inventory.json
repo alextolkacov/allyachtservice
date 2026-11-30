@@ -1,0 +1,2445 @@
+{
+  "checkedOn": "2026-11-30",
+  "scope": "Partial evidence-backed inventory, NOT Google's 42 historical 404 examples. 42 historical navigation URLs (including 2 current controls), plus 56 existing bulk-map candidates.",
+  "sources": {
+    "historicalNavigation": "https://www.allyachtservice.com/en/pre-purchase-yacht-survey",
+    "historicalSpanishPage": "https://www.allyachtservice.com/es/inspeccion-precompra",
+    "note": "Search fetches returned a cached legacy navigation; HTTP statuses are separate direct GET observations on the audit date. No cached result is treated as a current 200.",
+    "git": "a36598f removes FR/IT/GR placeholder homepages",
+    "gsc": "sc-domain:allyachtservice.com, finalized 2026-11-25 through 2026-11-27 only; named EN/ES legacy pages returned no rows. No coverage API is exposed.",
+    "missing": "The four owner-named XLSX files were not found in the project/Desktop/Documents/Downloads filename search."
+  },
+  "categories": {
+    "A": "Relevant legacy page with matching current page",
+    "B": "Relevant legacy page without matching current page",
+    "C": "Intentionally retired language landing",
+    "D": "Already correctly redirected",
+    "E": "Current canonical control",
+    "F": "Unknown/unverified; no speculative redirect"
+  },
+  "entries": [
+    {
+      "url": "https://www.allyachtservice.com/en",
+      "language": "en",
+      "topic": "Language landing",
+      "category": "F",
+      "http": {
+        "url": "https://www.allyachtservice.com/en",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": null,
+      "action": "Hold; landing-page equivalence not established",
+      "reason": "No blanket redirect or restored language.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 0"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Observed 404; no redirect implemented",
+      "targetHttp": null
+    },
+    {
+      "url": "https://www.allyachtservice.com/en/home",
+      "language": "en",
+      "topic": "Homepage",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/en/home",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies the same topic; preserve language using current canonical page.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 1"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/en/pre-purchase-yacht-survey",
+      "language": "en",
+      "topic": "Pre-purchase survey",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/en/pre-purchase-yacht-survey",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/pre-purchase-survey",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies the same topic; preserve language using current canonical page.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 2"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/pre-purchase-survey",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/pre-purchase-survey",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/en/insurance-yacht-survey",
+      "language": "en",
+      "topic": "Insurance condition survey",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/en/insurance-yacht-survey",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/insurance-survey",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies the same topic; preserve language using current canonical page.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 3"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/insurance-survey",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/insurance-survey",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/en/yacht-delivery-mediterranean",
+      "language": "en",
+      "topic": "Yacht delivery",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/en/yacht-delivery-mediterranean",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/yacht-delivery",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies the same topic; preserve language using current canonical page.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 4"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/yacht-delivery",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/yacht-delivery",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/en/buyer-representation-yachts",
+      "language": "en",
+      "topic": "Buyer representation",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/en/buyer-representation-yachts",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/buyer-representation",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies the same topic; preserve language using current canonical page.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 5"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/buyer-representation",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/buyer-representation",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/en/about",
+      "language": "en",
+      "topic": "About",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/en/about",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/about-us",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies the same topic; preserve language using current canonical page.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 6"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/about-us",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/about-us",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/es",
+      "language": "es",
+      "topic": "Language landing",
+      "category": "E",
+      "http": {
+        "url": "https://www.allyachtservice.com/es",
+        "status": 200,
+        "location": null,
+        "title": "Inspector de yates en España | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/es",
+        "robots": "index, follow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": null,
+      "action": "Keep current canonical page",
+      "reason": "No blanket redirect or restored language.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 7"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Live canonical control",
+      "targetHttp": null
+    },
+    {
+      "url": "https://www.allyachtservice.com/es/inicio",
+      "language": "es",
+      "topic": "Homepage",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/es/inicio",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/es",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies the same topic; preserve language using current canonical page.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 8"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/es",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/es",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/es/inspeccion-precompra",
+      "language": "es",
+      "topic": "Pre-purchase survey",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/es/inspeccion-precompra",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/es/pre-purchase-survey",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies the same topic; preserve language using current canonical page.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 9"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/es/pre-purchase-survey",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/es/pre-purchase-survey",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/es/inspeccion-aseguradoras",
+      "language": "es",
+      "topic": "Insurance condition survey",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/es/inspeccion-aseguradoras",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/es/insurance-survey",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies the same topic; preserve language using current canonical page.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 10"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/es/insurance-survey",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/es/insurance-survey",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/es/traslado-de-yates",
+      "language": "es",
+      "topic": "Yacht delivery",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/es/traslado-de-yates",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/es/yacht-delivery",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies the same topic; preserve language using current canonical page.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 11"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/es/yacht-delivery",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/es/yacht-delivery",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/es/representacion-del-comprador",
+      "language": "es",
+      "topic": "Buyer representation",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/es/representacion-del-comprador",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/es/buyer-representation",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies the same topic; preserve language using current canonical page.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 12"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/es/buyer-representation",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/es/buyer-representation",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/es/acerca-de",
+      "language": "es",
+      "topic": "About",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/es/acerca-de",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/es/about-us",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies the same topic; preserve language using current canonical page.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 13"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/es/about-us",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/es/about-us",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/fr",
+      "language": "fr",
+      "topic": "Language landing",
+      "category": "C",
+      "http": {
+        "url": "https://www.allyachtservice.com/fr",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": null,
+      "action": "Retain 404; retired language landing, no current translation",
+      "reason": "No blanket redirect or restored language.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 14",
+        "Git a36598f removed language placeholders"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Observed 404; no redirect implemented",
+      "targetHttp": null
+    },
+    {
+      "url": "https://www.allyachtservice.com/fr/accueil",
+      "language": "fr",
+      "topic": "Homepage",
+      "category": "C",
+      "http": {
+        "url": "https://www.allyachtservice.com/fr/accueil",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": null,
+      "action": "Retain 404; retired language landing, no current translation",
+      "reason": "No blanket redirect or restored language.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 15",
+        "Git a36598f removed language placeholders"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Observed 404; no redirect implemented",
+      "targetHttp": null
+    },
+    {
+      "url": "https://www.allyachtservice.com/fr/expertise-avant-achat",
+      "language": "fr",
+      "topic": "Pre-purchase survey",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/fr/expertise-avant-achat",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/pre-purchase-survey",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies this specific service; equivalent service still offered in English. No claim of a current translation.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 16"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/pre-purchase-survey",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/pre-purchase-survey",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/fr/expertise-d-assurance",
+      "language": "fr",
+      "topic": "Insurance condition survey",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/fr/expertise-d-assurance",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/insurance-survey",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies this specific service; equivalent service still offered in English. No claim of a current translation.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 17"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/insurance-survey",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/insurance-survey",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/fr/livraison-de-yacht",
+      "language": "fr",
+      "topic": "Yacht delivery",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/fr/livraison-de-yacht",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/yacht-delivery",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies this specific service; equivalent service still offered in English. No claim of a current translation.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 18"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/yacht-delivery",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/yacht-delivery",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/fr/representation-de-l-acheteur",
+      "language": "fr",
+      "topic": "Buyer representation",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/fr/representation-de-l-acheteur",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/buyer-representation",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies this specific service; equivalent service still offered in English. No claim of a current translation.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 19"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/buyer-representation",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/buyer-representation",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/fr/a-propos",
+      "language": "fr",
+      "topic": "About",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/fr/a-propos",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/about-us",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies this specific service; equivalent service still offered in English. No claim of a current translation.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 20"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/about-us",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/about-us",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/it",
+      "language": "it",
+      "topic": "Language landing",
+      "category": "C",
+      "http": {
+        "url": "https://www.allyachtservice.com/it",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": null,
+      "action": "Retain 404; retired language landing, no current translation",
+      "reason": "No blanket redirect or restored language.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 21",
+        "Git a36598f removed language placeholders"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Observed 404; no redirect implemented",
+      "targetHttp": null
+    },
+    {
+      "url": "https://www.allyachtservice.com/it/home",
+      "language": "it",
+      "topic": "Homepage",
+      "category": "C",
+      "http": {
+        "url": "https://www.allyachtservice.com/it/home",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": null,
+      "action": "Retain 404; retired language landing, no current translation",
+      "reason": "No blanket redirect or restored language.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 22",
+        "Git a36598f removed language placeholders"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Observed 404; no redirect implemented",
+      "targetHttp": null
+    },
+    {
+      "url": "https://www.allyachtservice.com/it/perizia-pre-acquisto",
+      "language": "it",
+      "topic": "Pre-purchase survey",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/it/perizia-pre-acquisto",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/pre-purchase-survey",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies this specific service; equivalent service still offered in English. No claim of a current translation.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 23"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/pre-purchase-survey",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/pre-purchase-survey",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/it/perizia-assicurativa",
+      "language": "it",
+      "topic": "Insurance condition survey",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/it/perizia-assicurativa",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/insurance-survey",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies this specific service; equivalent service still offered in English. No claim of a current translation.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 24"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/insurance-survey",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/insurance-survey",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/it/consegna-yacht",
+      "language": "it",
+      "topic": "Yacht delivery",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/it/consegna-yacht",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/yacht-delivery",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies this specific service; equivalent service still offered in English. No claim of a current translation.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 25"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/yacht-delivery",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/yacht-delivery",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/it/rappresentanza-dell-acquirente",
+      "language": "it",
+      "topic": "Buyer representation",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/it/rappresentanza-dell-acquirente",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/buyer-representation",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies this specific service; equivalent service still offered in English. No claim of a current translation.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 26"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/buyer-representation",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/buyer-representation",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/it/chi-siamo",
+      "language": "it",
+      "topic": "About",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/it/chi-siamo",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/about-us",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies this specific service; equivalent service still offered in English. No claim of a current translation.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 27"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/about-us",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/about-us",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/gr",
+      "language": "gr",
+      "topic": "Language landing",
+      "category": "C",
+      "http": {
+        "url": "https://www.allyachtservice.com/gr",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": null,
+      "action": "Retain 404; retired language landing, no current translation",
+      "reason": "No blanket redirect or restored language.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 28",
+        "Git a36598f removed language placeholders"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Observed 404; no redirect implemented",
+      "targetHttp": null
+    },
+    {
+      "url": "https://www.allyachtservice.com/gr/%CE%B1%CF%81%CF%87%CE%B9%CE%BA%CE%AE",
+      "language": "gr",
+      "topic": "Homepage",
+      "category": "C",
+      "http": {
+        "url": "https://www.allyachtservice.com/gr/%CE%B1%CF%81%CF%87%CE%B9%CE%BA%CE%AE",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": null,
+      "action": "Retain 404; retired language landing, no current translation",
+      "reason": "No blanket redirect or restored language.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 29",
+        "Git a36598f removed language placeholders"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Observed 404; no redirect implemented",
+      "targetHttp": null
+    },
+    {
+      "url": "https://www.allyachtservice.com/gr/%CE%AD%CE%BB%CE%B5%CE%B3%CF%87%CE%BF%CF%82-%CF%80%CF%81%CE%B9%CE%BD-%CF%84%CE%B7%CE%BD-%CE%B1%CE%B3%CE%BF%CF%81%CE%AC",
+      "language": "gr",
+      "topic": "Pre-purchase survey",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/gr/%CE%AD%CE%BB%CE%B5%CE%B3%CF%87%CE%BF%CF%82-%CF%80%CF%81%CE%B9%CE%BD-%CF%84%CE%B7%CE%BD-%CE%B1%CE%B3%CE%BF%CF%81%CE%AC",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/pre-purchase-survey",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies this specific service; equivalent service still offered in English. No claim of a current translation.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 30"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/pre-purchase-survey",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/pre-purchase-survey",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/gr/%CE%B1%CF%83%CF%86%CE%B1%CE%BB%CE%B9%CF%83%CF%84%CE%B9%CE%BA%CE%AE-%CE%B5%CF%80%CE%B9%CE%B8%CE%B5%CF%8E%CF%81%CE%B7%CF%83%CE%B7",
+      "language": "gr",
+      "topic": "Insurance condition survey",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/gr/%CE%B1%CF%83%CF%86%CE%B1%CE%BB%CE%B9%CF%83%CF%84%CE%B9%CE%BA%CE%AE-%CE%B5%CF%80%CE%B9%CE%B8%CE%B5%CF%8E%CF%81%CE%B7%CF%83%CE%B7",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/insurance-survey",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies this specific service; equivalent service still offered in English. No claim of a current translation.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 31"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/insurance-survey",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/insurance-survey",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/gr/%CF%80%CE%B1%CF%81%CE%AC%CE%B4%CE%BF%CF%83%CE%B7-%CF%83%CE%BA%CE%AC%CF%86%CE%BF%CF%85%CF%82",
+      "language": "gr",
+      "topic": "Yacht delivery",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/gr/%CF%80%CE%B1%CF%81%CE%AC%CE%B4%CE%BF%CF%83%CE%B7-%CF%83%CE%BA%CE%AC%CF%86%CE%BF%CF%85%CF%82",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/yacht-delivery",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies this specific service; equivalent service still offered in English. No claim of a current translation.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 32"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/yacht-delivery",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/yacht-delivery",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/gr/%CE%B1%CE%BD%CF%84%CE%B9%CF%80%CF%81%CE%BF%CF%83%CF%8E%CF%80%CE%B5%CF%85%CF%83%CE%B7-%CE%B1%CE%B3%CE%BF%CF%81%CE%B1%CF%83%CF%84%CE%AE",
+      "language": "gr",
+      "topic": "Buyer representation",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/gr/%CE%B1%CE%BD%CF%84%CE%B9%CF%80%CF%81%CE%BF%CF%83%CF%8E%CF%80%CE%B5%CF%85%CF%83%CE%B7-%CE%B1%CE%B3%CE%BF%CF%81%CE%B1%CF%83%CF%84%CE%AE",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/buyer-representation",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies this specific service; equivalent service still offered in English. No claim of a current translation.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 33"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/buyer-representation",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/buyer-representation",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/gr/%CF%83%CF%87%CE%B5%CF%84%CE%B9%CE%BA%CE%AC",
+      "language": "gr",
+      "topic": "About",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/gr/%CF%83%CF%87%CE%B5%CF%84%CE%B9%CE%BA%CE%AC",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/about-us",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies this specific service; equivalent service still offered in English. No claim of a current translation.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 34"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/about-us",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/about-us",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/ru",
+      "language": "ru",
+      "topic": "Language landing",
+      "category": "E",
+      "http": {
+        "url": "https://www.allyachtservice.com/ru",
+        "status": 200,
+        "location": null,
+        "title": "Яхтенный сюрвейер в Испании | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/ru",
+        "robots": "index, follow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": null,
+      "action": "Keep current canonical page",
+      "reason": "No blanket redirect or restored language.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 35"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Live canonical control",
+      "targetHttp": null
+    },
+    {
+      "url": "https://www.allyachtservice.com/ru/%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F-%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0",
+      "language": "ru",
+      "topic": "Homepage",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/ru/%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F-%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/ru",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies the same topic; preserve language using current canonical page.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 36"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/ru",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/ru",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/ru/%D0%BF%D1%80%D0%B5%D0%B4%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%BD%D1%8B%D0%B9-%D1%81%D1%8E%D1%80%D0%B2%D0%B5%D0%B9%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9-%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80",
+      "language": "ru",
+      "topic": "Pre-purchase survey",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/ru/%D0%BF%D1%80%D0%B5%D0%B4%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%BD%D1%8B%D0%B9-%D1%81%D1%8E%D1%80%D0%B2%D0%B5%D0%B9%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9-%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/ru/pre-purchase-survey",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies the same topic; preserve language using current canonical page.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 37"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/ru/pre-purchase-survey",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/ru/pre-purchase-survey",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/ru/%D1%81%D1%82%D1%80%D0%B0%D1%85%D0%BE%D0%B2%D0%BE%D0%B9-%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80",
+      "language": "ru",
+      "topic": "Insurance condition survey",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/ru/%D1%81%D1%82%D1%80%D0%B0%D1%85%D0%BE%D0%B2%D0%BE%D0%B9-%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/ru/insurance-survey",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies the same topic; preserve language using current canonical page.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 38"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/ru/insurance-survey",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/ru/insurance-survey",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/ru/%D0%B4%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0-%D1%8F%D1%85%D1%82",
+      "language": "ru",
+      "topic": "Yacht delivery",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/ru/%D0%B4%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0-%D1%8F%D1%85%D1%82",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/ru/yacht-delivery",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies the same topic; preserve language using current canonical page.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 39"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/ru/yacht-delivery",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/ru/yacht-delivery",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/ru/%D0%BF%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D0%BE%D0%B2-%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%B0%D1%82%D0%B5%D0%BB%D1%8F",
+      "language": "ru",
+      "topic": "Buyer representation",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/ru/%D0%BF%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D0%BE%D0%B2-%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%B0%D1%82%D0%B5%D0%BB%D1%8F",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/ru/buyer-representation",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies the same topic; preserve language using current canonical page.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 40"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/ru/buyer-representation",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/ru/buyer-representation",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://www.allyachtservice.com/ru/%D0%BE-%D0%BD%D0%B0%D1%81",
+      "language": "ru",
+      "topic": "About",
+      "category": "A",
+      "http": {
+        "url": "https://www.allyachtservice.com/ru/%D0%BE-%D0%BD%D0%B0%D1%81",
+        "status": 404,
+        "location": null,
+        "title": "Page not found | All Yacht Service",
+        "canonical": "https://www.allyachtservice.com/404",
+        "robots": "noindex, nofollow"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "/ru/about-us",
+      "action": "Add exact native Pages 301 (and slash variant)",
+      "reason": "Historical navigation identifies the same topic; preserve language using current canonical page.",
+      "evidence": [
+        "Historical navigation of https://www.allyachtservice.com/en/pre-purchase-yacht-survey (search fetch cached six months before audit), link 41"
+      ],
+      "traffic": "No per-URL clicks/impressions established; GSC limited to 2026-11-25..27. Historical coverage examples unavailable.",
+      "verification": "Source live 404; target live 200; exact and slash rules passed native local Pages 301-to-200 tests with and without harmless query",
+      "targetHttp": {
+        "url": "https://www.allyachtservice.com/ru/about-us",
+        "status": 200,
+        "location": null,
+        "xRobots": null,
+        "canonical": "https://www.allyachtservice.com/ru/about-us",
+        "robots": "index, follow"
+      }
+    },
+    {
+      "url": "https://es.allyachtservice.com/",
+      "language": "es",
+      "topic": "Homepage",
+      "category": "D",
+      "http": {
+        "url": "https://es.allyachtservice.com/",
+        "status": 301,
+        "location": "https://www.allyachtservice.com/es",
+        "xRobots": null
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es",
+      "action": "Leave existing provider redirect unchanged",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Observed exact 301; target verified live 200"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/",
+      "language": "ru",
+      "topic": "Homepage",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/pre-purchase-survey",
+      "language": "es",
+      "topic": "pre-purchase-survey",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/pre-purchase-survey",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/pre-purchase-survey",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/pre-purchase-survey",
+      "language": "ru",
+      "topic": "pre-purchase-survey",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/pre-purchase-survey",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/pre-purchase-survey",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/pre-purchase-survey-calculator",
+      "language": "es",
+      "topic": "pre-purchase-survey-calculator",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/pre-purchase-survey-calculator",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/pre-purchase-survey-calculator",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/pre-purchase-survey-calculator",
+      "language": "ru",
+      "topic": "pre-purchase-survey-calculator",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/pre-purchase-survey-calculator",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/pre-purchase-survey-calculator",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/yacht-delivery-calculator",
+      "language": "es",
+      "topic": "yacht-delivery-calculator",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/yacht-delivery-calculator",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/yacht-delivery-calculator",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/yacht-delivery-calculator",
+      "language": "ru",
+      "topic": "yacht-delivery-calculator",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/yacht-delivery-calculator",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/yacht-delivery-calculator",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/insurance-survey",
+      "language": "es",
+      "topic": "insurance-survey",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/insurance-survey",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/insurance-survey",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/insurance-survey",
+      "language": "ru",
+      "topic": "insurance-survey",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/insurance-survey",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/insurance-survey",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/valuation-damage-survey",
+      "language": "es",
+      "topic": "valuation-damage-survey",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/valuation-damage-survey",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/valuation-damage-survey",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/valuation-damage-survey",
+      "language": "ru",
+      "topic": "valuation-damage-survey",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/valuation-damage-survey",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/valuation-damage-survey",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/buyer-representation",
+      "language": "es",
+      "topic": "buyer-representation",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/buyer-representation",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/buyer-representation",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/buyer-representation",
+      "language": "ru",
+      "topic": "buyer-representation",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/buyer-representation",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/buyer-representation",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/about-us",
+      "language": "es",
+      "topic": "about-us",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/about-us",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/about-us",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/about-us",
+      "language": "ru",
+      "topic": "about-us",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/about-us",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/about-us",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/contact",
+      "language": "es",
+      "topic": "contact",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/contact",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/contact",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/contact",
+      "language": "ru",
+      "topic": "contact",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/contact",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/contact",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/yacht-delivery",
+      "language": "es",
+      "topic": "yacht-delivery",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/yacht-delivery",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/yacht-delivery",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/yacht-delivery",
+      "language": "ru",
+      "topic": "yacht-delivery",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/yacht-delivery",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/yacht-delivery",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/yachts-for-sale",
+      "language": "es",
+      "topic": "yachts-for-sale",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/yachts-for-sale",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/yachts-for-sale",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/yachts-for-sale",
+      "language": "ru",
+      "topic": "yachts-for-sale",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/yachts-for-sale",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/yachts-for-sale",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/yacht-survey-tips",
+      "language": "es",
+      "topic": "yacht-survey-tips",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/yacht-survey-tips",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/yacht-survey-tips",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/yacht-survey-tips",
+      "language": "ru",
+      "topic": "yacht-survey-tips",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/yacht-survey-tips",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/yacht-survey-tips",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/yacht-survey-tips/keel-to-hull-joint",
+      "language": "es",
+      "topic": "yacht-survey-tips/keel-to-hull-joint",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/yacht-survey-tips/keel-to-hull-joint",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/yacht-survey-tips/keel-to-hull-joint",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/yacht-survey-tips/keel-to-hull-joint",
+      "language": "ru",
+      "topic": "yacht-survey-tips/keel-to-hull-joint",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/yacht-survey-tips/keel-to-hull-joint",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/yacht-survey-tips/keel-to-hull-joint",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/yacht-survey-tips/documents-before-yacht-survey",
+      "language": "es",
+      "topic": "yacht-survey-tips/documents-before-yacht-survey",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/yacht-survey-tips/documents-before-yacht-survey",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/yacht-survey-tips/documents-before-yacht-survey",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/yacht-survey-tips/documents-before-yacht-survey",
+      "language": "ru",
+      "topic": "yacht-survey-tips/documents-before-yacht-survey",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/yacht-survey-tips/documents-before-yacht-survey",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/yacht-survey-tips/documents-before-yacht-survey",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/yacht-survey-tips/yacht-engine-mounts",
+      "language": "es",
+      "topic": "yacht-survey-tips/yacht-engine-mounts",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/yacht-survey-tips/yacht-engine-mounts",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/yacht-survey-tips/yacht-engine-mounts",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/yacht-survey-tips/yacht-engine-mounts",
+      "language": "ru",
+      "topic": "yacht-survey-tips/yacht-engine-mounts",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/yacht-survey-tips/yacht-engine-mounts",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/yacht-survey-tips/yacht-engine-mounts",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/yacht-survey-tips/antifouling-tells-a-story",
+      "language": "es",
+      "topic": "yacht-survey-tips/antifouling-tells-a-story",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/yacht-survey-tips/antifouling-tells-a-story",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/yacht-survey-tips/antifouling-tells-a-story",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/yacht-survey-tips/antifouling-tells-a-story",
+      "language": "ru",
+      "topic": "yacht-survey-tips/antifouling-tells-a-story",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/yacht-survey-tips/antifouling-tells-a-story",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/yacht-survey-tips/antifouling-tells-a-story",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/yacht-survey-tips/check-yacht-bilge",
+      "language": "es",
+      "topic": "yacht-survey-tips/check-yacht-bilge",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/yacht-survey-tips/check-yacht-bilge",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/yacht-survey-tips/check-yacht-bilge",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/yacht-survey-tips/check-yacht-bilge",
+      "language": "ru",
+      "topic": "yacht-survey-tips/check-yacht-bilge",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/yacht-survey-tips/check-yacht-bilge",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/yacht-survey-tips/check-yacht-bilge",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/yacht-survey-tips/standing-rigging-warning-signs",
+      "language": "es",
+      "topic": "yacht-survey-tips/standing-rigging-warning-signs",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/yacht-survey-tips/standing-rigging-warning-signs",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/yacht-survey-tips/standing-rigging-warning-signs",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/yacht-survey-tips/standing-rigging-warning-signs",
+      "language": "ru",
+      "topic": "yacht-survey-tips/standing-rigging-warning-signs",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/yacht-survey-tips/standing-rigging-warning-signs",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/yacht-survey-tips/standing-rigging-warning-signs",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/yacht-survey-tips/yacht-electrical-corrosion",
+      "language": "es",
+      "topic": "yacht-survey-tips/yacht-electrical-corrosion",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/yacht-survey-tips/yacht-electrical-corrosion",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/yacht-survey-tips/yacht-electrical-corrosion",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/yacht-survey-tips/yacht-electrical-corrosion",
+      "language": "ru",
+      "topic": "yacht-survey-tips/yacht-electrical-corrosion",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/yacht-survey-tips/yacht-electrical-corrosion",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/yacht-survey-tips/yacht-electrical-corrosion",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/yacht-survey-tips/check-yacht-steering",
+      "language": "es",
+      "topic": "yacht-survey-tips/check-yacht-steering",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/yacht-survey-tips/check-yacht-steering",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/yacht-survey-tips/check-yacht-steering",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/yacht-survey-tips/check-yacht-steering",
+      "language": "ru",
+      "topic": "yacht-survey-tips/check-yacht-steering",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/yacht-survey-tips/check-yacht-steering",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/yacht-survey-tips/check-yacht-steering",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/yacht-survey-tips/check-yacht-seacocks",
+      "language": "es",
+      "topic": "yacht-survey-tips/check-yacht-seacocks",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/yacht-survey-tips/check-yacht-seacocks",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/yacht-survey-tips/check-yacht-seacocks",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/yacht-survey-tips/check-yacht-seacocks",
+      "language": "ru",
+      "topic": "yacht-survey-tips/check-yacht-seacocks",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/yacht-survey-tips/check-yacht-seacocks",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/yacht-survey-tips/check-yacht-seacocks",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/yacht-survey-tips/deck-moisture-soft-spots",
+      "language": "es",
+      "topic": "yacht-survey-tips/deck-moisture-soft-spots",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/yacht-survey-tips/deck-moisture-soft-spots",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/yacht-survey-tips/deck-moisture-soft-spots",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/yacht-survey-tips/deck-moisture-soft-spots",
+      "language": "ru",
+      "topic": "yacht-survey-tips/deck-moisture-soft-spots",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/yacht-survey-tips/deck-moisture-soft-spots",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/yacht-survey-tips/deck-moisture-soft-spots",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/yacht-survey-tips/shiny-hull",
+      "language": "es",
+      "topic": "yacht-survey-tips/shiny-hull",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/yacht-survey-tips/shiny-hull",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/yacht-survey-tips/shiny-hull",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/yacht-survey-tips/shiny-hull",
+      "language": "ru",
+      "topic": "yacht-survey-tips/shiny-hull",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/yacht-survey-tips/shiny-hull",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/yacht-survey-tips/shiny-hull",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/privacy-policy",
+      "language": "es",
+      "topic": "privacy-policy",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/privacy-policy",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/privacy-policy",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/privacy-policy",
+      "language": "ru",
+      "topic": "privacy-policy",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/privacy-policy",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/privacy-policy",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/cookie-policy",
+      "language": "es",
+      "topic": "cookie-policy",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/cookie-policy",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/cookie-policy",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/cookie-policy",
+      "language": "ru",
+      "topic": "cookie-policy",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/cookie-policy",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/cookie-policy",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/legal-notice",
+      "language": "es",
+      "topic": "legal-notice",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/legal-notice",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/legal-notice",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/legal-notice",
+      "language": "ru",
+      "topic": "legal-notice",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/legal-notice",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/legal-notice",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/terms-and-conditions",
+      "language": "es",
+      "topic": "terms-and-conditions",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/terms-and-conditions",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/terms-and-conditions",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://ru.allyachtservice.com/terms-and-conditions",
+      "language": "ru",
+      "topic": "terms-and-conditions",
+      "category": "F",
+      "http": {
+        "url": "https://ru.allyachtservice.com/terms-and-conditions",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/ru/terms-and-conditions",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    },
+    {
+      "url": "https://es.allyachtservice.com/inspecciones-previas-a-la-compra",
+      "language": "es",
+      "topic": "inspecciones-previas-a-la-compra",
+      "category": "D",
+      "http": {
+        "url": "https://es.allyachtservice.com/inspecciones-previas-a-la-compra",
+        "status": 301,
+        "location": "https://www.allyachtservice.com/es/pre-purchase-survey",
+        "xRobots": null
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/pre-purchase-survey",
+      "action": "Leave existing provider redirect unchanged",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Observed exact 301; target verified live 200"
+    },
+    {
+      "url": "https://es.allyachtservice.com/inspecciones-previas-a-la-compra/",
+      "language": "es",
+      "topic": "inspecciones-previas-a-la-compra/",
+      "category": "F",
+      "http": {
+        "url": "https://es.allyachtservice.com/inspecciones-previas-a-la-compra/",
+        "status": null,
+        "error": "TimeoutError"
+      },
+      "statusCheckedOn": "2026-11-30",
+      "target": "https://www.allyachtservice.com/es/pre-purchase-survey",
+      "action": "Keep existing reviewed CSV unchanged; owner must verify legacy-host HTTPS and provider activation",
+      "reason": "Existing Bulk Redirect CSV is a proposed cross-host map, not proof each legacy source existed or that the provider rule is active.",
+      "evidence": [
+        "ops/legacy-language-redirects.csv",
+        "Direct HTTP GET audit; 9-second timeout per URL"
+      ],
+      "traffic": "Unknown; original historical coverage/performance URL examples missing.",
+      "verification": "Timed out; not classified as 404, DNS failure or inactive rule"
+    }
+  ]
+}

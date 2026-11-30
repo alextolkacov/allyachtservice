@@ -1,3 +1,4 @@
+import { serviceLimits } from '../service-limits';
 import { prePurchaseSurveyPage } from '../pre-purchase-survey';
 import { siteConfig } from '../site';
 import { createContactHref } from '../../utils/contact';
@@ -100,12 +101,12 @@ const processSteps = [
   {
     title: 'Consulta inicial y alcance',
     description:
-      'Revisamos el tipo, la eslora, la antigüedad, la construcción y la ubicación del yate, así como los requisitos previstos para la inspección. También pueden comentarse la documentación disponible y cualquier preocupación conocida antes de preparar el presupuesto.',
+      'Envíenos los datos del yate, su ubicación, las fechas preferidas y cualquier preocupación conocida. Revisamos la información disponible y acordamos el alcance y el presupuesto antes de la visita.',
   },
   {
     title: 'Preparación de la inspección',
     description:
-      'El acceso se coordina con el propietario, el bróker, el puerto deportivo o el varadero. Cuando sea posible, la inspección puede incluir una revisión a flote, la varada y una prueba de mar.',
+      'El acceso se coordina con el propietario, el bróker, el puerto deportivo o el varadero. Se acuerdan la varada, la prueba de mar, los permisos y el patrón cuando formen parte del encargo.',
   },
   {
     title: 'Inspección detallada',
@@ -120,7 +121,7 @@ const processSteps = [
   {
     title: 'Informe y recomendaciones',
     description:
-      'El cliente recibe un informe de inspección claro con fotografías, hallazgos, prioridades de defectos y recomendaciones prácticas.',
+      'El cliente que encarga la inspección recibe un informe con fotografías, hallazgos, limitaciones y recomendaciones prácticas. Los resultados relevantes pueden comentarse cuando esté incluido en el alcance acordado.',
   },
 ] as const;
 
@@ -147,14 +148,14 @@ const whyChoose = [
 export const spanishPrePurchaseSurveyPage = {
   title: 'Inspección precompra de yates en España | All Yacht Service',
   description:
-    'Inspección precompra independiente para yates a vela, yates a motor y catamaranes en España y el Mediterráneo.',
+    'Inspección precompra de embarcaciones en España desde Altea, Alicante. Conozca el estado observado del yate y solicite un presupuesto con alcance acordado.',
   schemaDescription:
     'Inspección precompra independiente y evaluación del estado de yates en España y el Mediterráneo.',
   pathname: '/es/pre-purchase-survey',
   eyebrow: 'Inspección naval independiente',
   heading: 'Inspección precompra de yates en España',
   summary:
-    'Inspección independiente de veleros, yates a motor y catamaranes de hasta 40 metros antes de la compra.',
+    'Evaluación del estado accesible del yate antes de comprar, con un alcance de inspección acordado y un informe escrito con fotografías.',
   heroImage: {
     ...prePurchaseSurveyPage.heroImage,
     alt: 'Yate sometido a una inspección precompra independiente',
@@ -168,7 +169,7 @@ export const spanishPrePurchaseSurveyPage = {
     },
   ],
   primaryCta: {
-    label: 'Solicitar presupuesto de inspección',
+    label: 'Solicitar presupuesto de inspección precompra',
     href: createContactHref({
       locale: 'es',
       service: 'pre-purchase-survey',
@@ -188,12 +189,11 @@ export const spanishPrePurchaseSurveyPage = {
         {
           type: 'paragraph',
           content:
-            'La compra de un yate supone un compromiso económico importante. Una inspección precompra profesional ofrece una evaluación independiente del estado de la embarcación antes de que el comprador formalice la operación.',
+            'La compra de un yate supone un compromiso económico importante. Una inspección precompra profesional evalúa de forma independiente su estado accesible dentro de un alcance acordado, antes de formalizar la operación. Desde Marina Greenwich, en Altea, Alicante, atendemos a compradores en la Costa Blanca y otros puntos de España; los encargos en el Mediterráneo se organizan previa coordinación.',
         },
         {
           type: 'paragraph',
-          content:
-            'All Yacht Service realiza inspecciones precompra de veleros, yates a motor y catamaranes de hasta 40 metros. La inspección busca identificar defectos visibles, cuestiones de seguridad, necesidades de mantenimiento y zonas que puedan requerir una investigación especializada adicional.',
+          content: `All Yacht Service realiza inspecciones precompra de veleros, yates a motor y catamaranes de hasta ${serviceLimits.surveyMaxLengthMetres} metros de eslora, según la embarcación, los requisitos de inspección y el alcance acordado. La inspección busca identificar defectos visibles, cuestiones de seguridad, necesidades de mantenimiento y zonas que puedan requerir una investigación especializada adicional.`,
         },
         {
           type: 'paragraph',
@@ -228,7 +228,7 @@ export const spanishPrePurchaseSurveyPage = {
           type: 'paragraph',
           style: 'note',
           content:
-            'La inspección es no destructiva y se limita a las zonas y equipos accesibles con seguridad en el momento de la visita. Cuando se recomiende una investigación mecánica, eléctrica, del aparejo o de laboratorio especializada, quedará indicada en el informe.',
+            'La inspección es no destructiva y se limita a las zonas y equipos accesibles con seguridad en el momento de la visita. Las observaciones visuales y las comprobaciones operativas acordadas no equivalen a un diagnóstico especializado. La inspección estándar no incluye desmontajes, examen interno del motor ni ensayos destructivos; cualquier trabajo especializado aparte debe acordarse. Si se recomienda una investigación mecánica, eléctrica, del aparejo o de laboratorio, quedará indicada en el informe.',
         },
       ],
     },
@@ -290,8 +290,14 @@ export const spanishPrePurchaseSurveyPage = {
         },
         {
           type: 'paragraph',
-          content:
-            'La varada permite inspeccionar el casco sumergido, la quilla, el timón, las hélices, los ejes, los saildrives y los accesorios bajo la línea de flotación.',
+          content: [
+            'La varada permite inspeccionar el casco sumergido, la quilla, el timón, las hélices, los ejes, los saildrives y los accesorios bajo la línea de flotación. La guía sobre ',
+            {
+              text: 'inspección de la hélice y el eje',
+              href: '/es/yacht-survey-tips/propeller-shaft-inspection',
+            },
+            ' explica por qué las observaciones en tierra y durante la navegación aportan información diferente.',
+          ],
         },
         {
           type: 'paragraph',
@@ -300,8 +306,41 @@ export const spanishPrePurchaseSurveyPage = {
         },
         {
           type: 'paragraph',
+          content: [
+            'La prueba requiere permiso del propietario, preparativos acordados y un patrón competente que gobierne la embarcación. El tiempo, el estado del yate y la seguridad pueden limitar las comprobaciones. Un resultado satisfactorio no garantiza la fiabilidad futura. Consulte cómo ',
+            {
+              text: 'planificar una prueba de mar antes de comprar',
+              href: '/es/yacht-survey-tips/plan-pre-purchase-yacht-sea-trial',
+            },
+            '.',
+          ],
+        },
+        {
+          type: 'paragraph',
           content:
             'Los costes de varada, puerto deportivo, combustible y operación de la embarcación se organizan normalmente por separado y no están incluidos automáticamente en los honorarios de inspección, salvo que el presupuesto indique expresamente lo contrario.',
+        },
+      ],
+    },
+    {
+      id: 'documentacion-inspeccion',
+      heading: 'Registros técnicos antes de la inspección',
+      blocks: [
+        {
+          type: 'paragraph',
+          content:
+            'Los registros de mantenimiento del motor y los equipos, las facturas de reparación, las inspecciones anteriores y el historial de servicio disponibles ayudan a interpretar los hallazgos. Solicítelos al propietario o al bróker antes de la visita e indíquenos las lagunas o reparaciones comunicadas.',
+        },
+        {
+          type: 'paragraph',
+          content: [
+            'Esta revisión no verifica jurídicamente la propiedad, el título, el registro ni la situación del IVA. Los documentos tampoco acreditan el estado actual. La guía de ',
+            {
+              text: 'documentos que solicitar antes de inspeccionar un yate',
+              href: '/es/yacht-survey-tips/documents-before-yacht-survey',
+            },
+            ' le ayudará a prepararse.',
+          ],
         },
       ],
     },
@@ -312,7 +351,7 @@ export const spanishPrePurchaseSurveyPage = {
         {
           type: 'paragraph',
           content:
-            'El informe de inspección explica el estado observado de la embarcación con un lenguaje claro y práctico. Los hallazgos se apoyan en fotografías y se priorizan para que el comprador pueda distinguir entre problemas importantes de seguridad, necesidades relevantes de mantenimiento y observaciones menos urgentes.',
+            'El informe de inspección explica el estado observado de la embarcación con un lenguaje claro y práctico. Los hallazgos se apoyan en fotografías y se priorizan para distinguir problemas importantes de seguridad, necesidades de mantenimiento y observaciones menos urgentes. También recoge el alcance acordado, las condiciones de inspección, las limitaciones de acceso o de pruebas y las zonas que requieren mayor investigación.',
         },
         {
           type: 'paragraph',
@@ -322,7 +361,7 @@ export const spanishPrePurchaseSurveyPage = {
         {
           type: 'paragraph',
           content:
-            'El informe se prepara para el cliente que encarga el trabajo y no debe presentarse como garantía del estado futuro ni de ausencia de defectos.',
+            'El informe se prepara para el cliente que encarga el trabajo y no debe presentarse como garantía del estado futuro ni de ausencia de defectos. No se garantiza su aceptación por una aseguradora ni la concesión de cobertura.',
         },
       ],
     },
@@ -422,10 +461,10 @@ export const spanishPrePurchaseSurveyPage = {
   ],
   finalCta: {
     heading: '¿Está pensando en comprar un yate?',
-    body: 'Indíquenos el tipo, la eslora, la antigüedad y la ubicación actual del yate, así como la fecha de inspección preferida. Revisaremos los requisitos y prepararemos un presupuesto a medida.',
+    body: 'Envíenos el anuncio o modelo del yate, la eslora, la antigüedad, su ubicación actual y las fechas preferidas. Indique si necesita varada o prueba de mar y cualquier preocupación conocida. Revisaremos la disponibilidad y el alcance antes de preparar un presupuesto a medida.',
     links: [
       {
-        label: 'Solicitar presupuesto de inspección',
+        label: 'Solicitar presupuesto de inspección precompra',
         href: createContactHref({
           locale: 'es',
           service: 'pre-purchase-survey',

@@ -80,6 +80,10 @@ For any page, preserve the approved business, legal and professional wording in 
 
 ## Dated status and what remains unknown
 
+For the later Sprint 05.1 local handoff, see the [service limits and release
+review](SERVICE_LIMITS_RELEASE_REVIEW.md). The snapshot below is historical;
+use current Git status to determine which sprints are present on your Mac.
+
 Verified on **2026-11-13, before this documentation edit**: local `main` was clean at `405174f` (`Add Sea Trial article to Survey Tips`), and local `origin/main` pointed to the same commit. The site includes EN/ES/RU service and company pages, calculators, Contact Function, legal pages and localized Survey Tips; inspect code for the exact current inventory. This documentation-only handoff is deliberately left **uncommitted** for owner review, so a subsequent `git status` will show documentation changes until the owner handles them.
 
 Public HTTP checks on 2026-11-13 returned 200 for the canonical homepage, the 10 November sea-trial article and `sitemap-index.xml`; the article showed the expected title/date and `index, follow`. The `pages.dev` hostname ended at `www.allyachtservice.com`. One historical Spanish pre-purchase URL returned a 301 to its `/es` equivalent with the query string preserved. This verifies those specific responses, **not** the Cloudflare deployment commit, every redirect, production environment values, Search Console state or Contact delivery. The exact Pages deployment/secret state and the full legacy-host migration remain unverified; a Russian legacy-host request timed out during this audit. Recheck provider configuration and representative routes before any release. See [Legacy Language Redirects](LEGACY_LANGUAGE_REDIRECTS.md).

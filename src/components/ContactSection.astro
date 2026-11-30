@@ -4,6 +4,7 @@ import type { Locale } from '../data/languages';
 import { russianFooter, spanishFooter } from '../i18n/footer';
 import { getSharedUi } from '../i18n/ui';
 import SocialLinks from './SocialLinks.astro';
+import { createContactHref } from '../utils/contact';
 
 interface Props {
   locale?: Locale;
@@ -18,8 +19,8 @@ const copy =
     ? {
         eyebrow: 'Contacto',
         location:
-          'Con base en Marina Greenwich, Altea, y disponible en toda España y el Mediterráneo.',
-        enquiry: 'Enviar una consulta',
+          'Con base en Marina Greenwich, Altea. Inspecciones en España y encargos en el Mediterráneo previa coordinación.',
+        enquiry: 'Solicitar presupuesto de inspección precompra',
         office: 'Oficina',
         direct: 'Contacto directo',
         phone: 'Teléfono',
@@ -30,8 +31,8 @@ const copy =
       ? {
           eyebrow: 'Контакты',
           location:
-            'Офис расположен в Marina Greenwich, Альтеа. Услуги доступны по всей Испании и Средиземноморью.',
-          enquiry: 'Отправить запрос',
+            'Офис расположен в Marina Greenwich, Альтеа. Осмотры в Испании и задания в Средиземноморье по согласованию.',
+          enquiry: 'Запросить стоимость предпокупочного осмотра',
           office: 'Офис',
           direct: 'Прямой контакт',
           phone: 'Телефон',
@@ -41,8 +42,8 @@ const copy =
       : {
           eyebrow: 'Contact',
           location:
-            'Based at Marina Greenwich in Altea and available throughout Spain and the Mediterranean.',
-          enquiry: 'Send an Enquiry',
+            'Based at Marina Greenwich in Altea. Surveys across Spain and Mediterranean assignments by arrangement.',
+          enquiry: 'Request a Pre-Purchase Survey Quote',
           office: 'Office',
           direct: 'Direct contact',
           phone: 'Phone',
@@ -64,12 +65,11 @@ const officeVisits = isSpanish
   : isRussian
     ? russianFooter.appointments
     : siteConfig.officeVisits;
-const contactHref =
-  locale === 'es'
-    ? '/es/contact'
-    : locale === 'ru'
-      ? '/ru/contact'
-      : '/contact';
+const contactHref = createContactHref({
+  service: 'pre-purchase-survey',
+  source: 'home-contact',
+  locale,
+});
 ---
 
 <section id="contact" class="contact-section" aria-labelledby="contact-heading">

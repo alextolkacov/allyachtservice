@@ -1,3 +1,4 @@
+import { serviceLimits } from '../service-limits';
 import { yachtDeliveryPage } from '../yacht-delivery';
 import { siteConfig } from '../site';
 import { createContactHref } from '../../utils/contact';
@@ -48,16 +49,16 @@ const whyChoose = [
 ] as const;
 
 export const spanishYachtDeliveryPage = {
-  title: 'Entrega profesional de yates en el Mediterráneo | All Yacht Service',
+  title: 'Traslado de yates en España | All Yacht Service',
   description:
-    'Servicio profesional de entrega de yates en España y el Mediterráneo, con planificación, preparación y asistencia técnica.',
+    'Traslado de yates por mar en España y el Mediterráneo, con base en Altea. Planificación de ruta y tripulación según el yate. Solicite presupuesto.',
   schemaDescription:
     'Servicio profesional de entrega y traslado de yates en España y el Mediterráneo.',
   pathname: '/es/yacht-delivery',
   eyebrow: 'Entrega y traslado de yates',
   heading: 'Entrega profesional de yates en España y el Mediterráneo',
   summary:
-    'Traslados cuidadosamente planificados para veleros, yates a motor y catamaranes de hasta 40 metros.',
+    'Traslados planificados para veleros, yates a motor y catamaranes, según la embarcación, la ruta y las condiciones operativas.',
   heroImage: {
     ...yachtDeliveryPage.heroImage,
     alt: 'Velero navegando durante una entrega profesional de yates',
@@ -138,8 +139,7 @@ export const spanishYachtDeliveryPage = {
       blocks: [
         {
           type: 'paragraph',
-          content:
-            'El servicio está disponible para veleros, yates a motor y catamaranes de hasta 40 metros.',
+          content: `El traslado profesional se ofrece para veleros, yates a motor y catamaranes de hasta ${serviceLimits.deliveryMaxLengthMetres} metros de eslora, sujeto a las titulaciones aplicables, la cualificación de la tripulación, los requisitos de la embarcación y las condiciones operativas.`,
         },
         {
           type: 'paragraph',

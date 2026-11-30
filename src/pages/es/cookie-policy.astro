@@ -136,7 +136,10 @@ const ui = getSharedUi('es');
               >Google Analytics (<code>_ga</code> e identificadores relacionados)</th
             >
             <td>Google</td>
-            <td>Mide las visitas tras aceptar la analítica.</td>
+            <td
+              >Mide visitas, cálculos completados y consultas aceptadas tras
+              aceptar la analítica.</td
+            >
             <td>Cookies analíticas opcionales y solicitudes a Google</td>
             <td
               >Las establece Google; su duración depende de la configuración
@@ -217,12 +220,15 @@ const ui = getSharedUi('es');
       añade etiquetas de conversión o remarketing de Google Ads.
     </p>
     <p>
-      Se envían el título y la ruta de la página, sin parámetros de consulta ni
-      fragmentos. El contenido del formulario de contacto no se envía a
-      Analytics. Google puede tratar datos técnicos de la visita según sus
-      condiciones. Puede cambiar su elección mediante Configuración de cookies
-      en el pie de página. La retirada detiene el seguimiento futuro y elimina
-      las cookies propias de Analytics a las que puede acceder el sitio.
+      Se envían el título y la ruta, el dominio de referencia sin rutas ni
+      consultas, y etiquetas de campaña aprobadas de una lista UTM restringida.
+      Se excluyen los demás parámetros y fragmentos. También se miden cálculos
+      completados y consultas aceptadas usando solo categoría de servicio,
+      origen del formulario e idioma. El contenido del formulario de contacto no
+      se envía a Analytics. Google puede tratar datos técnicos de la visita
+      según sus condiciones. Puede cambiar su elección mediante Configuración de
+      cookies en el pie de página. La retirada detiene el seguimiento futuro y
+      elimina las cookies propias de Analytics a las que puede acceder el sitio.
     </p>
   </section>
 

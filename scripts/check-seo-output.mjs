@@ -204,3 +204,5 @@ for (const row of redirects) {
 log(
   `SEO output verified: ${pages.size} HTML pages, ${listed.length} sitemap URLs, ${redirects.length} prepared redirects.`,
 );
+
+await import('./check-technical-seo.mjs');

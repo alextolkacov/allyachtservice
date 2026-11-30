@@ -107,8 +107,6 @@ export function validateStoredSurveyEstimate(
     typeof value.createdAt !== 'string' ||
     typeof value.loaMetres !== 'number' ||
     !Number.isFinite(value.loaMetres) ||
-    value.loaMetres < 5 ||
-    value.loaMetres > 40 ||
     typeof value.vesselType !== 'string' ||
     !vesselTypes.has(value.vesselType as VesselType) ||
     typeof value.packageType !== 'string' ||

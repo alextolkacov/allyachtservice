@@ -1,4 +1,5 @@
 ---
+import { serviceLimits } from '../data/service-limits';
 import { aboutUsPage } from '../data/about-us';
 import { legalConfig } from '../data/legal';
 import { siteConfig } from '../data/site';
@@ -73,8 +74,12 @@ const personSchema: StructuredData = {
       practical assistance.
     </p>
     <p>
-      Services are available for sailing yachts, motor yachts and catamarans up
-      to 24 metres.
+      Yacht surveying is available for vessels up to {
+        serviceLimits.surveyMaxLengthMetres
+      } metres, subject to the vessel, inspection requirements and agreed scope. Professional
+      yacht delivery is limited to {serviceLimits.deliveryMaxLengthMetres} metres
+      and subject to applicable licensing, crew qualifications, vessel requirements
+      and operating conditions.
     </p>
     <p>
       The objective is to help clients understand a vessel’s observed condition,

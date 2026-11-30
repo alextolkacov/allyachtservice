@@ -26,6 +26,10 @@ interface Props {
 const { currentLocale, routeId } = Astro.props;
 const text = footerCopy[currentLocale];
 const ui = getSharedUi(currentLocale);
+// Keep the existing dedicated Survey Tips link and its article-active state.
+const footerNavigation = primaryNavigation.filter(
+  (item) => item.id !== 'yachtSurveyTips',
+);
 const localizedFooter =
   currentLocale === 'es'
     ? spanishFooter
@@ -94,7 +98,7 @@ const localizedFooter =
       <h2>{text.navigation}</h2>
       <ul class="footer-link-list footer-navigation" role="list">
         {
-          primaryNavigation.map((item) => {
+          footerNavigation.map((item) => {
             const linkLanguage = getNavigationLinkLanguage(item, currentLocale);
             const isCurrent = 'routeId' in item && item.routeId === routeId;
             const isFallback = isEnglishFallback(currentLocale, linkLanguage);

@@ -55,8 +55,7 @@ const turnstileIsConfigured = turnstileSiteKey.length > 0;
     <input type="hidden" name="formStartedAt" value="" />
     <input type="hidden" name="source" value="contact-page" />
     <input type="hidden" name="pageUrl" value="" />
-    <input type="hidden" name="estimateReference" value="" />
-    <input type="hidden" name="calculatorSummary" value="" />
+
     <input type="hidden" name="locale" value={contactLocale} />
 
     <section
@@ -584,19 +583,20 @@ const turnstileIsConfigured = turnstileSiteKey.length > 0;
 }
 
 <script>
+  import { serviceMaximumLength } from '../data/service-limits';
+  import { trackAcceptedEnquiry } from '../utils/analytics';
   import { surveyLabels } from '../lib/calculators/prePurchaseSurvey';
   import {
-    createSurveyEstimateSummary,
     SURVEY_ESTIMATE_STORAGE_KEY,
     validateStoredSurveyEstimate,
     type StoredSurveyEstimate,
   } from '../lib/calculators/prePurchaseSurveyEstimate';
   import {
     deliveryLabels,
+    deliveryLengthBandForLoa,
     formatRouteCorridor,
   } from '../lib/calculators/yachtDelivery';
   import {
-    createDeliveryEstimateSummary,
     DELIVERY_ESTIMATE_STORAGE_KEY,
     validateDeliveryEstimatePayload,
     type StoredDeliveryEstimate,
@@ -604,6 +604,7 @@ const turnstileIsConfigured = turnstileSiteKey.length > 0;
   import {
     contactCalculatorCopy,
     contactClientCopy,
+    contactEligibilityCopy,
     contactFormCopy,
     serverErrorMessageKeys,
     type ContactLocale,
@@ -611,6 +612,7 @@ const turnstileIsConfigured = turnstileSiteKey.length > 0;
 
   interface ContactApiResponse {
     ok: boolean;
+    leadAccepted?: boolean;
     message: string;
     reference?: string;
     errors?: Record<string, string>;
@@ -648,6 +650,10 @@ const turnstileIsConfigured = turnstileSiteKey.length > 0;
       '[data-attachment-selection]',
     );
     const serviceField = form.elements.namedItem('service');
+    const vesselLengthField = form.querySelector<HTMLInputElement>(
+      '#contact-vessel-length',
+    );
+    const eligibilityCopy = contactEligibilityCopy[contactLocale];
     const surveyEstimatePanel = form.querySelector<HTMLElement>(
       '[data-survey-estimate-summary]',
     );
@@ -787,32 +793,19 @@ const turnstileIsConfigured = turnstileSiteKey.length > 0;
         query.get('source') === 'delivery-calculator';
       if (isCalculatorRequest) {
         setHiddenValue('source', 'contact-page');
-        setHiddenValue('estimateReference', '');
-        setHiddenValue('calculatorSummary', '');
         return;
       }
 
       const source =
         query.get('source') ??
         (typeof stored.source === 'string' ? stored.source : '');
-      setHiddenValue('source', source.slice(0, 100) || 'contact-page');
+      const isReservedSource =
+        source === 'survey-calculator' || source === 'delivery-calculator';
       setHiddenValue(
-        'estimateReference',
-        (
-          query.get('estimateReference') ??
-          (typeof stored.estimateReference === 'string'
-            ? stored.estimateReference
-            : '')
-        ).slice(0, 100),
-      );
-      setHiddenValue(
-        'calculatorSummary',
-        (
-          query.get('calculatorSummary') ??
-          (typeof stored.calculatorSummary === 'string'
-            ? stored.calculatorSummary
-            : '')
-        ).slice(0, 4000),
+        'source',
+        isReservedSource
+          ? 'contact-page'
+          : source.slice(0, 100) || 'contact-page',
       );
     };
 
@@ -849,8 +842,6 @@ const turnstileIsConfigured = turnstileSiteKey.length > 0;
 
     const resetEstimateMetadataIfEmpty = () => {
       if (activeSurveyEstimate || activeDeliveryEstimate) return;
-      setHiddenValue('estimateReference', '');
-      setHiddenValue('calculatorSummary', '');
       setHiddenValue('source', 'contact-page');
     };
 
@@ -897,9 +888,13 @@ const turnstileIsConfigured = turnstileSiteKey.length > 0;
     };
 
     const applySurveyEstimate = () => {
-      hideSurveyEstimate();
       const estimate = readSurveyEstimate();
-      if (!estimate || !surveyEstimatePanel) {
+      if (
+        !estimate ||
+        !surveyEstimatePanel ||
+        (vesselLengthField?.value &&
+          vesselLengthField.valueAsNumber !== estimate.loaMetres)
+      ) {
         updateCalculatorSuggestions();
         return;
       }
@@ -913,11 +908,6 @@ const turnstileIsConfigured = turnstileSiteKey.length > 0;
       setFieldValue('vesselLength', String(estimate.loaMetres));
       setFieldValue('vesselLocation', estimate.location);
       setHiddenValue('source', estimate.source);
-      setHiddenValue('estimateReference', estimate.reference);
-      setHiddenValue(
-        'calculatorSummary',
-        createSurveyEstimateSummary(estimate).slice(0, 4000),
-      );
 
       setSurveyEstimateText(
         '[data-contact-estimate-reference]',
@@ -1026,9 +1016,14 @@ const turnstileIsConfigured = turnstileSiteKey.length > 0;
     };
 
     const applyDeliveryEstimate = () => {
-      hideDeliveryEstimate();
       const estimate = readDeliveryEstimate();
-      if (!estimate || !deliveryEstimatePanel) {
+      if (
+        !estimate ||
+        !deliveryEstimatePanel ||
+        (vesselLengthField?.value &&
+          deliveryLengthBandForLoa(vesselLengthField.valueAsNumber) !==
+            estimate.lengthBand)
+      ) {
         updateCalculatorSuggestions();
         return;
       }
@@ -1041,11 +1036,6 @@ const turnstileIsConfigured = turnstileSiteKey.length > 0;
       );
       setFieldValue('vesselLocation', estimate.departurePortName);
       setHiddenValue('source', estimate.source);
-      setHiddenValue('estimateReference', estimate.reference);
-      setHiddenValue(
-        'calculatorSummary',
-        createDeliveryEstimateSummary(estimate).slice(0, 4000),
-      );
 
       setDeliveryEstimateText(
         '[data-contact-delivery-reference]',
@@ -1151,6 +1141,12 @@ const turnstileIsConfigured = turnstileSiteKey.length > 0;
     };
 
     const translateServerError = (field: string, messageText: string) => {
+      if (
+        field === 'vesselLength' &&
+        (messageText === eligibilityCopy.surveyLength ||
+          messageText === eligibilityCopy.deliveryLength)
+      )
+        return messageText;
       if (contactLocale === 'en') return messageText;
       const key =
         serverErrorMessageKeys[
@@ -1163,6 +1159,45 @@ const turnstileIsConfigured = turnstileSiteKey.length > 0;
       return fieldError ?? clientCopy.errors.generic;
     };
 
+    const getVesselLengthError = () => {
+      if (!vesselLengthField) return '';
+      const length = vesselLengthField.valueAsNumber;
+      const supplied = vesselLengthField.value !== '';
+      const service =
+        serviceField instanceof HTMLSelectElement ? serviceField.value : '';
+      const maximum = serviceMaximumLength(service);
+      if (supplied && maximum !== undefined && length > maximum) {
+        return service === 'yacht-delivery'
+          ? eligibilityCopy.deliveryLength
+          : eligibilityCopy.surveyLength;
+      }
+      if (
+        vesselLengthField.validity.badInput ||
+        (supplied && !vesselLengthField.validity.valid)
+      ) {
+        return clientCopy.errors.vesselLength;
+      }
+      if (
+        (activeSurveyEstimate && length !== activeSurveyEstimate.loaMetres) ||
+        (activeDeliveryEstimate &&
+          supplied &&
+          deliveryLengthBandForLoa(length) !==
+            activeDeliveryEstimate.lengthBand)
+      ) {
+        return eligibilityCopy.estimate;
+      }
+      return '';
+    };
+
+    const updateVesselLengthFeedback = () => {
+      if (!vesselLengthField) return;
+      const error = getVesselLengthError();
+      const node = form.querySelector('[data-field-error="vesselLength"]');
+      if (node) node.textContent = error;
+      if (error) vesselLengthField.setAttribute('aria-invalid', 'true');
+      else vesselLengthField.removeAttribute('aria-invalid');
+    };
+
     const validateVisibleFields = (): Record<string, string> => {
       const errors: Record<string, string> = {};
       const name = form.elements.namedItem('name');
@@ -1170,7 +1205,6 @@ const turnstileIsConfigured = turnstileSiteKey.length > 0;
       const phone = form.elements.namedItem('phone');
       const service = form.elements.namedItem('service');
       const vesselType = form.elements.namedItem('vesselType');
-      const vesselLength = form.elements.namedItem('vesselLength');
       const vesselLocation = form.elements.namedItem('vesselLocation');
       const preferredDate = form.elements.namedItem('preferredDate');
       const consent = form.elements.namedItem('consent');
@@ -1213,15 +1247,8 @@ const turnstileIsConfigured = turnstileSiteKey.length > 0;
       ) {
         errors.vesselType = clientCopy.errors.vesselType;
       }
-      if (
-        vesselLength instanceof HTMLInputElement &&
-        vesselLength.value.length > 0 &&
-        (!vesselLength.validity.valid ||
-          Number(vesselLength.value) < 1 ||
-          Number(vesselLength.value) > 99)
-      ) {
-        errors.vesselLength = clientCopy.errors.vesselLength;
-      }
+      const lengthError = getVesselLengthError();
+      if (lengthError) errors.vesselLength = lengthError;
       if (
         vesselLocation instanceof HTMLInputElement &&
         vesselLocation.value.length > 120
@@ -1336,11 +1363,13 @@ const turnstileIsConfigured = turnstileSiteKey.length > 0;
         } else {
           updateCalculatorSuggestions();
         }
+        updateVesselLengthFeedback();
       });
     }
     removeSurveyEstimateButton?.addEventListener('click', () => {
       removeSessionValue(SURVEY_ESTIMATE_STORAGE_KEY);
       hideSurveyEstimate();
+      updateVesselLengthFeedback();
       surveyCalculatorSuggestion
         ?.querySelector<HTMLAnchorElement>('a')
         ?.focus();
@@ -1348,6 +1377,7 @@ const turnstileIsConfigured = turnstileSiteKey.length > 0;
     removeDeliveryEstimateButton?.addEventListener('click', () => {
       removeSessionValue(DELIVERY_ESTIMATE_STORAGE_KEY);
       hideDeliveryEstimate();
+      updateVesselLengthFeedback();
       deliveryCalculatorSuggestion
         ?.querySelector<HTMLAnchorElement>('a')
         ?.focus();
@@ -1358,10 +1388,15 @@ const turnstileIsConfigured = turnstileSiteKey.length > 0;
     applyPrefill();
     applySurveyEstimate();
     applyDeliveryEstimate();
+    updateVesselLengthFeedback();
+    vesselLengthField?.addEventListener('input', updateVesselLengthFeedback);
+    vesselLengthField?.addEventListener('change', updateVesselLengthFeedback);
     updateMessageCount();
 
+    let submissionInFlight = false;
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if (submissionInFlight) return;
       clearErrors();
 
       const attachmentError = validateAttachments();
@@ -1377,6 +1412,11 @@ const turnstileIsConfigured = turnstileSiteKey.length > 0;
       }
 
       const formData = new FormData(form);
+      const activeEstimate = activeSurveyEstimate ?? activeDeliveryEstimate;
+      if (activeEstimate) {
+        formData.set('estimateReference', activeEstimate.reference);
+        formData.set('calculatorPayload', JSON.stringify(activeEstimate));
+      }
       const turnstileToken = formData.get('cf-turnstile-response');
       if (typeof turnstileToken !== 'string' || turnstileToken.length === 0) {
         showErrors({
@@ -1385,6 +1425,7 @@ const turnstileIsConfigured = turnstileSiteKey.length > 0;
         return;
       }
 
+      submissionInFlight = true;
       if (submitButton) submitButton.disabled = true;
       if (submitLabel) {
         submitLabel.textContent = contactFormCopy[contactLocale].submitting;
@@ -1399,6 +1440,18 @@ const turnstileIsConfigured = turnstileSiteKey.length > 0;
           },
         });
         const payload = (await response.json()) as ContactApiResponse;
+        trackAcceptedEnquiry(
+          response.ok,
+          payload,
+          String(formData.get('submissionId') ?? ''),
+          contactLocale,
+          String(formData.get('service') || 'general-enquiry'),
+          activeSurveyEstimate
+            ? 'survey-calculator'
+            : activeDeliveryEstimate
+              ? 'delivery-calculator'
+              : 'contact-page',
+        );
 
         if (!response.ok || !payload.ok) {
           const translatedErrors = Object.fromEntries(
@@ -1408,7 +1461,13 @@ const turnstileIsConfigured = turnstileSiteKey.length > 0;
             ]),
           );
           showErrors(translatedErrors);
-          if (contactLocale !== 'en') {
+          if (payload.errors?.calculatorEstimate) {
+            setStatus(
+              'error',
+              clientCopy.errorHeading,
+              eligibilityCopy.estimate,
+            );
+          } else if (contactLocale !== 'en') {
             setStatus(
               'error',
               clientCopy.errorHeading,
@@ -1465,6 +1524,7 @@ const turnstileIsConfigured = turnstileSiteKey.length > 0;
           status.focus();
         }
       } finally {
+        submissionInFlight = false;
         if (submitButton) submitButton.disabled = false;
         if (submitLabel) {
           submitLabel.textContent = contactFormCopy[contactLocale].submit;

@@ -1,3 +1,4 @@
+import { serviceLimits } from '../data/service-limits';
 import type { SurveyValidationCode } from '../lib/calculators/prePurchaseSurvey';
 
 export type CalculatorLocale = 'en' | 'es' | 'ru';
@@ -17,9 +18,8 @@ export const surveyCalculatorCopy = {
     fields: {
       loa: 'Yacht length overall, metres',
       loaPlaceholder: 'Example: 12.5',
-      loaHelp:
-        'Automatic estimates are available for yachts from 5 to 40 metres.',
-      individualQuote: 'Request an individual quotation',
+      loaHelp: `Automatic estimates are available for yachts from 5 to ${serviceLimits.surveyMaxLengthMetres} metres.`,
+      scopeEnquiry: 'Ask about service scope',
       vesselType: 'Vessel type',
       vesselTypeHelp:
         'For catamarans, multihulls and unusual vessel configurations, the result provides only an initial indication. The final quotation will be confirmed after reviewing the vessel.',
@@ -109,8 +109,7 @@ export const surveyCalculatorCopy = {
           'Please enter the yacht LOA in metres. The minimum LOA for this calculator is 5 metres.',
         'below-minimum-loa':
           'The calculator is available for yachts from 5 metres. Please contact us for an individual quotation for a smaller vessel.',
-        'above-maximum-loa':
-          'For vessels over 40 metres, please contact All Yacht Service for an individual quotation.',
+        'above-maximum-loa': `Yacht surveying is offered up to ${serviceLimits.surveyMaxLengthMetres} metres. For clarification, send a general enquiry.`,
         'invalid-vessel-type': 'Select a valid vessel type.',
         'invalid-package': 'Select a valid survey package.',
         'invalid-hull-inspection':
@@ -131,9 +130,8 @@ export const surveyCalculatorCopy = {
     fields: {
       loa: 'Eslora total del yate, en metros',
       loaPlaceholder: 'Ejemplo: 12,5',
-      loaHelp:
-        'Las estimaciones automáticas están disponibles para yates de entre 5 y 40 metros.',
-      individualQuote: 'Solicitar un presupuesto individual',
+      loaHelp: `Las estimaciones automáticas están disponibles para yates de entre 5 y ${serviceLimits.surveyMaxLengthMetres} metros.`,
+      scopeEnquiry: 'Consultar el alcance del servicio',
       vesselType: 'Tipo de yate',
       vesselTypeHelp:
         'Para catamaranes, multicascos y configuraciones poco habituales, el resultado ofrece únicamente una indicación inicial. El presupuesto final se confirmará después de revisar el yate.',
@@ -225,8 +223,7 @@ export const surveyCalculatorCopy = {
           'Introduzca una eslora válida. La eslora mínima admitida por esta calculadora es de 5 metros.',
         'below-minimum-loa':
           'La eslora mínima admitida es de 5 metros. Solicite un presupuesto individual para una embarcación de menor eslora.',
-        'above-maximum-loa':
-          'La calculadora admite yates de hasta 40 metros. Para yates de mayor eslora, solicite un presupuesto individual a All Yacht Service.',
+        'above-maximum-loa': `Las inspecciones se ofrecen para embarcaciones de hasta ${serviceLimits.surveyMaxLengthMetres} metros de eslora. Si necesita aclararlo, envíe una consulta general.`,
         'invalid-vessel-type': 'Seleccione un tipo de yate válido.',
         'invalid-package': 'Seleccione un alcance de inspección válido.',
         'invalid-hull-inspection':
@@ -247,9 +244,8 @@ export const surveyCalculatorCopy = {
     fields: {
       loa: 'Габаритная длина яхты, метры',
       loaPlaceholder: 'Например: 12,5',
-      loaHelp:
-        'Автоматический расчёт доступен для яхт длиной от 5 до 40 метров.',
-      individualQuote: 'Запросить индивидуальное предложение',
+      loaHelp: `Автоматический расчёт доступен для яхт длиной от 5 до ${serviceLimits.surveyMaxLengthMetres} метров.`,
+      scopeEnquiry: 'Уточнить объём услуг',
       vesselType: 'Тип яхты',
       vesselTypeHelp:
         'Для катамаранов, многокорпусных и других яхт с нестандартной конфигурацией результат служит только первоначальным ориентиром. Окончательная стоимость подтверждается после рассмотрения данных яхты.',
@@ -339,8 +335,7 @@ export const surveyCalculatorCopy = {
           'Укажите корректную длину яхты. Минимальная поддерживаемая длина — 5 метров.',
         'below-minimum-loa':
           'Минимальная поддерживаемая длина яхты — 5 метров. Для яхты меньшей длины запросите индивидуальное предложение.',
-        'above-maximum-loa':
-          'Калькулятор предназначен для яхт длиной до 40 метров. Для яхты большей длины запросите индивидуальное предложение All Yacht Service.',
+        'above-maximum-loa': `Осмотры предлагаются для яхт длиной до ${serviceLimits.surveyMaxLengthMetres} метров. Для уточнения можно отправить общий запрос.`,
         'invalid-vessel-type': 'Выберите корректный тип яхты.',
         'invalid-package': 'Выберите корректный объём осмотра.',
         'invalid-hull-inspection':
@@ -383,8 +378,7 @@ export const deliveryCalculatorCopy = {
     fields: {
       yachtType: 'Yacht type',
       lengthBand: 'Yacht length band',
-      lengthHelp:
-        'The final quotation will be based on the yacht’s exact dimensions, displacement, systems and condition.',
+      lengthHelp: `Delivery is limited to ${serviceLimits.deliveryMaxLengthMetres} m. The final quotation depends on the yacht’s exact dimensions, displacement, systems and condition.`,
       complexity: 'Delivery complexity',
       complexityHelp:
         'The selected category provides an initial estimate only. The final delivery classification will be confirmed after route and vessel review.',
@@ -400,8 +394,7 @@ export const deliveryCalculatorCopy = {
       lengthBand: {
         small: 'Up to 12 m',
         medium: 'Over 12 m to 18 m',
-        large: 'Over 18 m to 24 m',
-        xlarge: 'Over 24 m',
+        large: `Over 18 m to ${serviceLimits.deliveryMaxLengthMetres} m`,
       },
       complexity: {
         standard: 'Standard Mediterranean Delivery',
@@ -508,8 +501,7 @@ export const deliveryCalculatorCopy = {
     fields: {
       yachtType: 'Tipo de yate',
       lengthBand: 'Intervalo de eslora del yate',
-      lengthHelp:
-        'El presupuesto final se basará en las dimensiones exactas, el desplazamiento, los sistemas y el estado del yate.',
+      lengthHelp: `El traslado se limita a ${serviceLimits.deliveryMaxLengthMetres} m de eslora. El presupuesto final depende de las dimensiones exactas, el desplazamiento, los sistemas y el estado del yate.`,
       complexity: 'Complejidad de la entrega',
       complexityHelp:
         'La categoría seleccionada ofrece únicamente una estimación inicial. La clasificación definitiva de la entrega se confirmará después de revisar la ruta y el yate.',
@@ -525,8 +517,7 @@ export const deliveryCalculatorCopy = {
       lengthBand: {
         small: 'Hasta 12 m',
         medium: 'Más de 12 m y hasta 18 m',
-        large: 'Más de 18 m y hasta 24 m',
-        xlarge: 'Más de 24 m',
+        large: `Más de 18 m y hasta ${serviceLimits.deliveryMaxLengthMetres} m`,
       },
       complexity: {
         standard: 'Entrega estándar en el Mediterráneo',
@@ -629,8 +620,7 @@ export const deliveryCalculatorCopy = {
     fields: {
       yachtType: 'Тип яхты',
       lengthBand: 'Диапазон длины яхты',
-      lengthHelp:
-        'Окончательное предложение будет основано на точных размерах, водоизмещении, системах и состоянии яхты.',
+      lengthHelp: `Предельная длина яхты для перегона — ${serviceLimits.deliveryMaxLengthMetres} м. Окончательная стоимость зависит от точных размеров, водоизмещения, систем и состояния яхты.`,
       complexity: 'Сложность перегона',
       complexityHelp:
         'Выбранная категория даёт только первоначальный ориентир. Окончательная классификация перегона подтверждается после рассмотрения маршрута и яхты.',
@@ -646,8 +636,7 @@ export const deliveryCalculatorCopy = {
       lengthBand: {
         small: 'До 12 м',
         medium: 'Более 12 м, до 18 м',
-        large: 'Более 18 м, до 24 м',
-        xlarge: 'Более 24 м',
+        large: `Более 18 м, до ${serviceLimits.deliveryMaxLengthMetres} м`,
       },
       complexity: {
         standard: 'Стандартный перегон по Средиземноморью',

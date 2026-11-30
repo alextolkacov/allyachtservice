@@ -226,7 +226,7 @@ export interface NavigationItem {
     | 'buyerRepresentation'
     | 'aboutUs'
     | 'yachtDelivery'
-    | 'yachtsForSale'
+    | 'yachtSurveyTips'
     | 'contact';
   routeId?: RouteId;
   href?: string;
@@ -289,12 +289,12 @@ export const primaryNavigation = [
     },
   },
   {
-    id: 'yachtsForSale',
-    routeId: 'yachtsForSale',
+    id: 'yachtSurveyTips',
+    routeId: 'yachtSurveyTips',
     labels: {
-      en: 'Yachts for Sale',
-      es: 'Yates en venta',
-      ru: 'Яхты на продажу',
+      en: 'Survey Tips',
+      es: 'Consejos de inspección',
+      ru: 'Советы по осмотру',
     },
   },
   {
@@ -332,7 +332,7 @@ export const serviceNavigation = primaryNavigation.filter((item) =>
 export const desktopStandaloneNavigation = primaryNavigation.filter(
   (item) =>
     item.id === 'home' ||
-    item.id === 'yachtsForSale' ||
+    item.id === 'yachtSurveyTips' ||
     item.id === 'aboutUs' ||
     item.id === 'contact',
 );

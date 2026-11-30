@@ -1,4 +1,5 @@
 ---
+import { serviceLimits } from '../data/service-limits';
 import { valuationDamageSurveyPage } from '../data/valuation-damage-survey';
 import SurveyorCredentials from '../components/SurveyorCredentials.astro';
 import ServiceLayout from '../layouts/ServiceLayout.astro';
@@ -62,7 +63,8 @@ const serviceSchemas: StructuredData[] =
     <p>
       All Yacht Service provides independent yacht valuation and
       damage-assessment services for sailing yachts, motor yachts and catamarans
-      up to 40 metres.
+      up to {serviceLimits.surveyMaxLengthMetres} metres, subject to the vessel, assessment
+      requirements and agreed scope.
     </p>
     <p>
       A valuation provides a professional opinion of a yacht’s value at a stated

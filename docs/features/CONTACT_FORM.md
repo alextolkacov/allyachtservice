@@ -1,6 +1,6 @@
 # Contact form
 
-Last reviewed: 2026-09-02
+Last reviewed: 2026-11-30
 
 ## Purpose and scope
 
@@ -45,11 +45,11 @@ Service values remain canonical across locales:
 - `valuation-damage-survey`
 - `general-enquiry`
 
-Do not translate these codes. Localized labels are presentation only. The form also submits `locale`, source/page context and, when valid, a calculator reference and summary. Visitor text remains as submitted.
+Do not translate these codes. Localized labels are presentation only. The form also submits `locale`, source/page context and, when valid, a calculator reference and structured payload. Visitor text remains as submitted.
 
 ## Validation and privacy
 
-Browser validation provides localized feedback; the server repeats authoritative checks. Required elements include a valid name/email, a 20–5,000-character message, form-session timing, Turnstile token and Privacy Policy acknowledgement. Optional phone, vessel, date and location fields are bounded and normalized.
+Browser validation provides localized feedback; the server repeats authoritative checks. Required elements include a valid name/email, a 20–5,000-character message, form-session timing, Turnstile token and Privacy Policy acknowledgement. Optional phone, vessel, date and location fields are bounded and normalized. A supplied length is checked against the [published service maximum](../BUSINESS_AND_LEGAL.md#service-and-reporting-claims) for the selected survey or delivery service in the browser and on the server. Length may be omitted for a direct enquiry. Buyer Representation and General Enquiry retain the existing contact field bounds without an additional service cap.
 
 The acknowledgement means the visitor has read the localized Privacy Policy and understands enquiry handling. It is not universal consent. A Contact or policy change must keep EN/ES/RU links and wording aligned with actual processing.
 
@@ -85,7 +85,12 @@ Browser-facing errors distinguish invalid input, verification, rate limit and te
 
 ## Calculator handoff
 
-A calculator stores a versioned estimate in `sessionStorage`, then links to the localized Contact route with a service/source/reference query. Contact reads only the matching storage key, validates age, shape and reference, recomputes the canonical result and then creates a localized display summary. Invalid or expired data is removed and never trusted as a quotation.
+The shared success handler also emits consent-gated `generate_lead` only when the
+Function returns `leadAccepted: true` after Gmail API acceptance. Honeypot and cached
+duplicate acknowledgements omit it. See [Analytics](../ANALYTICS.md) for parameters,
+deduplication limitations and the distinction between acceptance and delivery.
+
+A calculator stores a versioned estimate in `sessionStorage`, then links to the localized Contact route with a service/source/reference query. Contact reads only the matching storage key, validates age, shape and reference, recomputes the canonical result and then creates a localized display summary. Invalid or expired stored estimates are discarded. An estimate cannot be attached through URL parameters alone. The server validates the submitted reference, service/source, age and canonical calculation inputs/results and generates the email summary itself. For surveys, the supplied length must match the attached estimate; for delivery, any supplied exact length must match the estimate's eligible band. A stale or invalid attachment must be removed/recalculated before sending. This verifies calculator consistency, not dimensions or operational eligibility in the real world.
 
 The legacy `ays:contact-prefill` key is read/remove compatibility input only; current code does not write it.
 

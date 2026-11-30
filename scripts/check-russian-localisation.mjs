@@ -182,7 +182,7 @@ const translatedServiceRoutes = [
     ru: '/ru/pre-purchase-survey',
     title: 'Предпокупочный осмотр яхт в Испании | All Yacht Service',
     description:
-      'Независимый предпокупочный сюрвейерский осмотр парусных яхт, моторных яхт и катамаранов в Испании и Средиземноморье.',
+      'Предпокупочный осмотр яхты в Испании: оценка доступных конструкций и систем, отчёт с фотографиями. База в Альтеа, Аликанте. Запросите стоимость.',
     heading: 'Предпокупочный сюрвейерский осмотр яхт в Испании',
   },
   {
@@ -884,9 +884,9 @@ assert(
   'Russian Survey Tips links or shared article-card labels are incomplete.',
 );
 assert(
-  russianHomeSource.includes("href: '/ru/yachts-for-sale'") &&
+  !russianHomeSource.includes("href: '/ru/yachts-for-sale'") &&
     contactCopySource.includes("href: '/ru/yachts-for-sale'"),
-  'Russian homepage or Contact guidance does not link to /ru/yachts-for-sale.',
+  'Russian sales promotion must remain in contextual Contact guidance, not homepage cards.',
 );
 assert(
   headerSource.includes("event.key === 'ArrowDown'") &&
@@ -1153,11 +1153,11 @@ if (existsSync(distDirectory)) {
     '/ru/contact metadata is incomplete or incorrect.',
   );
   assert(
-    russianHome.includes('href="/ru/yachts-for-sale"') &&
+    !russianHome.includes('href="/ru/yachts-for-sale"') &&
       russianContact.includes('href="/ru/yachts-for-sale"') &&
       !russianHome.includes('Яхты на продажу — на английском') &&
       !russianContact.includes('Яхты на продажу — на английском'),
-    'Russian homepage or Contact still exposes the English Yachts for Sale fallback.',
+    'Russian homepage promotes sales or Contact lost its localized sales link.',
   );
   assert(
     (russianContact.match(/<h1(?:\s|>)/gu) ?? []).length === 1 &&
@@ -1608,9 +1608,12 @@ if (existsSync(distDirectory)) {
       `${route.ru} must contain exactly one H1.`,
     );
     assert(
-      (html.match(/href="\/ru\/yachts-for-sale"/gu) ?? []).length >= 4 &&
+      html.includes('href="/ru/yachts-for-sale"') &&
+        !/<a class="desktop-navigation-link" href="\/ru\/yachts-for-sale"/u.test(
+          html,
+        ) &&
         !visible.includes('Яхты на продажу — на английском'),
-      `${route.ru} shared header, mobile navigation, footer or breadcrumbs still use an English fallback.`,
+      `${route.ru} lost its sales breadcrumb, promotes sales in the header or uses an English fallback.`,
     );
     assert(
       schemas.some(

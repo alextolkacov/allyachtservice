@@ -8,6 +8,7 @@ import { verifyTurnstile } from '../_lib/turnstile';
 
 interface ContactApiResponse {
   ok: boolean;
+  leadAccepted?: boolean;
   message: string;
   reference?: string;
   errors?: Record<string, string>;
@@ -300,6 +301,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
 
   return jsonResponse({
     ok: true,
+    leadAccepted: true,
     message:
       'Thank you. Your enquiry has been sent and we will reply as soon as possible.',
     reference: submission.reference,

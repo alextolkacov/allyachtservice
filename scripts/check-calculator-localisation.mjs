@@ -115,6 +115,25 @@ try {
     );
   }
 
+  for (const loaMetres of [39, 39.9, 40]) {
+    assert(
+      survey.calculateSurveyEstimate({ ...surveyCases[0].input, loaMetres })
+        .estimatedPriceEur > 0,
+    );
+  }
+  for (const loaMetres of [
+    40.1,
+    41,
+    -1,
+    undefined,
+    NaN,
+    Infinity,
+    '40 metres',
+  ]) {
+    assert.throws(() =>
+      survey.calculateSurveyEstimate({ ...surveyCases[0].input, loaMetres }),
+    );
+  }
   assert.equal(
     survey.validateSurveyInput({
       ...surveyCases[0].input,
@@ -168,19 +187,6 @@ try {
       },
       distance: 2443,
       fee: 18600,
-      usesPonza: false,
-    },
-    {
-      input: {
-        departurePortKey: 'altea',
-        destinationPortKey: 'athens',
-        yachtType: 'motor',
-        lengthBand: 'xlarge',
-        complexity: 'complex',
-        urgency: 'urgent',
-      },
-      distance: 1361,
-      fee: 20750,
       usesPonza: false,
     },
     {
@@ -275,7 +281,21 @@ try {
     false,
   );
 
-  const deliveryInput = deliveryCases[4].input;
+  // Delivery pricing takes a band, not an exact-length input.
+  for (const loa of [23, 23.9, 24])
+    assert.equal(delivery.deliveryLengthBandForLoa(loa), 'large');
+  for (const loa of [24.1, 40, 0, -1, undefined, NaN, Infinity, '24']) {
+    assert.equal(delivery.deliveryLengthBandForLoa(loa), undefined);
+  }
+  for (const lengthBand of ['xlarge', '24.1', '', undefined, Infinity]) {
+    const input = { ...deliveryCases[2].input, lengthBand };
+    assert.throws(() => delivery.calculateDeliveryEstimate(input));
+    assert.throws(() =>
+      delivery.calculateDeliveryStartingFee({ ...input, distanceNm: 100 }),
+    );
+  }
+
+  const deliveryInput = deliveryCases[2].input;
   const deliveryResult = delivery.calculateDeliveryEstimate(deliveryInput);
   const deliveryReference = 'AYS-DELIVERY-20260728-AB12';
   const deliveryPayload = {
@@ -307,6 +327,8 @@ try {
     true,
   );
   for (const modified of [
+    { ...deliveryPayload, lengthBand: 'xlarge' },
+    { ...deliveryPayload, lengthBand: '24.1' },
     {
       ...deliveryPayload,
       distanceNm: deliveryPayload.distanceNm + 1,
@@ -357,6 +379,146 @@ try {
   assert.equal(surveyPayloads.SURVEY_ESTIMATE_PAYLOAD_VERSION, 1);
   assert.equal(deliveryPayloads.DELIVERY_ESTIMATE_PAYLOAD_VERSION, 1);
 
+  const { serviceLimits } = await server.ssrLoadModule(
+    '/src/data/service-limits.ts',
+  );
+  const { validateContactForm } = await server.ssrLoadModule(
+    '/functions/_lib/contact-form.ts',
+  );
+  const { contactEligibilityCopy } = await server.ssrLoadModule(
+    '/src/i18n/contact.ts',
+  );
+  const now = createdAt.getTime();
+  function enquiry(overrides) {
+    const form = new globalThis.FormData();
+    for (const [key, value] of Object.entries({
+      name: 'Synthetic QA',
+      email: 'qa@example.invalid',
+      message: 'Synthetic validation fixture; never delivered.',
+      consent: 'yes',
+      'cf-turnstile-response': 'test-only',
+      formStartedAt: String(now - 3000),
+      ...overrides,
+    }))
+      form.set(key, value);
+    return validateContactForm(form, now);
+  }
+  for (const locale of ['en', 'es', 'ru']) {
+    for (const service of [
+      'pre-purchase-survey',
+      'insurance-survey',
+      'valuation-damage-survey',
+      'yacht-delivery',
+    ]) {
+      const isDelivery = service === 'yacht-delivery';
+      const max = isDelivery
+        ? serviceLimits.deliveryMaxLengthMetres
+        : serviceLimits.surveyMaxLengthMetres;
+      for (const vesselLength of [
+        '',
+        String(max - 1),
+        String(max - 0.1),
+        String(max),
+      ]) {
+        assert((await enquiry({ service, locale, vesselLength })).submission);
+      }
+      for (const vesselLength of [String(max + 0.1), '41', '100']) {
+        const response = await enquiry({ service, locale, vesselLength });
+        assert.equal(response.submission, undefined);
+        assert.equal(
+          response.errors.vesselLength,
+          isDelivery
+            ? contactEligibilityCopy[locale].deliveryLength
+            : contactEligibilityCopy[locale].surveyLength,
+        );
+      }
+      for (const vesselLength of [
+        '-1',
+        '0',
+        'Infinity',
+        'NaN',
+        'not a length',
+      ]) {
+        assert(
+          (await enquiry({ service, locale, vesselLength })).errors
+            .vesselLength,
+        );
+      }
+    }
+    for (const service of ['general-enquiry', 'buyer-representation']) {
+      assert(
+        (await enquiry({ service, locale, vesselLength: '75' })).submission,
+      );
+    }
+    for (const payload of [surveyPayload, deliveryPayload]) {
+      const vesselLength =
+        payload.service === 'pre-purchase-survey'
+          ? String(payload.loaMetres)
+          : '24';
+      const fields = {
+        locale,
+        service: payload.service,
+        source: payload.source,
+        estimateReference: payload.reference,
+        vesselLength,
+      };
+      const valid = await enquiry({
+        ...fields,
+        calculatorPayload: JSON.stringify(payload),
+        calculatorSummary: 'untrusted forged total',
+      });
+      assert(valid.submission?.calculatorSummary.includes(payload.reference));
+      assert(
+        !valid.submission.calculatorSummary.includes('untrusted forged total'),
+      );
+      assert.equal(valid.submission.source, payload.source);
+      for (const altered of [
+        { ...fields, calculatorSummary: 'unverified summary' },
+        {
+          ...fields,
+          calculatorPayload: JSON.stringify(payload),
+          vesselLength: '40.1',
+        },
+        {
+          ...fields,
+          calculatorPayload: JSON.stringify(payload),
+          vesselLength: '5',
+        },
+        {
+          ...fields,
+          calculatorPayload: JSON.stringify(payload),
+          source: 'contact-page',
+        },
+        {
+          ...fields,
+          calculatorPayload: JSON.stringify(payload),
+          estimateReference: 'forged',
+        },
+        {
+          ...fields,
+          calculatorPayload: JSON.stringify({
+            ...payload,
+            ...(payload.service === 'yacht-delivery'
+              ? { lengthBand: 'xlarge' }
+              : { loaMetres: 40.1 }),
+          }),
+        },
+      ]) {
+        const rejected = await enquiry(altered);
+        assert.equal(rejected.submission, undefined);
+        assert.equal(
+          rejected.errors.calculatorEstimate,
+          contactEligibilityCopy[locale].estimate,
+        );
+      }
+    }
+    assert.equal(
+      (await enquiry({ locale, service: 'yacht-delivery', vesselLength: '40' }))
+        .submission,
+      undefined,
+    );
+  }
+
   const localizedSources = [
     'src/data/es/pre-purchase-survey-calculator.ts',
     'src/data/es/yacht-delivery-calculator.ts',
@@ -389,7 +551,7 @@ try {
   assert(deliveryComponent.includes('DELIVERY_ESTIMATE_STORAGE_KEY'));
 
   process.stdout.write(
-    'Calculator localisation regression passed: 4 survey cases, 5 delivery routes, EN/ES/RU canonical equality, graph invariants, and payload tamper/expiry/reference checks.\n',
+    'Calculator localisation regression passed: retained price/route fixtures, numeric and band boundaries, EN/ES/RU equality, graph invariants, payload tamper/expiry/reference checks, and authoritative Contact validation.\n',
   );
 } finally {
   await server.close();

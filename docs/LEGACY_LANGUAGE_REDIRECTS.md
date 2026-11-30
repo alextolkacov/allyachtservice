@@ -1,6 +1,15 @@
 # Legacy language-subdomain redirects
 
-Last reviewed: 2026-11-13
+Last reviewed: 2026-11-30
+
+## Sprint 02: same-host legacy paths
+
+The [technical SEO register](SEO_TECHNICAL_ISSUES.md) and
+[URL inventory](../ops/legacy-url-inventory.json) record the 30 November audit,
+including exact same-host moves in [native Pages rules](../public/_redirects),
+intentional 404s, historical evidence and provider timeouts. This extends native
+Cloudflare routing; it does not activate or replace the cross-host CSV below.
+The 2026-11-13 observations below remain dated history, not proof of every current rule.
 
 ## Status and scope
 

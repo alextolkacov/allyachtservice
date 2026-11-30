@@ -1,11 +1,25 @@
 import type { HomeService } from '../home';
+import { legalConfig } from '../legal';
+import { createContactHref } from '../../utils/contact';
 
 export const spanishHomeHero = {
   heading: 'Inspector naval independiente de yates en España',
   supportingText:
-    'Inspecciones independientes de yates con experiencia técnica, criterio imparcial e informes claros',
+    'Inspecciones precompra para conocer el estado observado del yate y los riesgos de compra, dentro de un alcance acordado',
   serviceLine:
-    'Peritajes de precompra, para seguros y de valoración, traslado de yates y representación de compradores en toda España y el Mediterráneo.',
+    'Con base en Altea, Alicante. Inspecciones de yates en España y encargos en el Mediterráneo previa coordinación.',
+  primaryCta: {
+    label: 'Solicitar presupuesto de inspección precompra',
+    href: createContactHref({
+      service: 'pre-purchase-survey',
+      source: 'home-hero',
+      locale: 'es',
+    }),
+  },
+  secondaryCta: {
+    label: 'Ver inspecciones precompra',
+    href: '/es/pre-purchase-survey',
+  },
   image: {
     src: '/images/hero-sailing-yacht.webp',
     alt: 'Velero navegando en el mar',
@@ -17,16 +31,16 @@ export const spanishHomeHero = {
 export const spanishHomeIntroduction = {
   eyebrow: 'Inspección de yates en España',
   heading: 'Inspector naval independiente en la Costa Blanca, España',
-  body: 'All Yacht Service realiza inspecciones técnicas independientes de yates desde Altea, Alicante, en toda España y el Mediterráneo. Las inspecciones precompra, de condición para seguros y de valoración o daños ayudan a compradores y propietarios a conocer el estado de la embarcación.',
+  body: 'All Yacht Service realiza inspecciones técnicas de yates desde Marina Greenwich / Puerto Campomanes, en Altea, Alicante. Las inspecciones precompra y de estado para seguros, las valoraciones y las evaluaciones de daños ayudan a compradores y propietarios a tomar decisiones dentro de un alcance acordado. Trabajamos en la Costa Blanca y España; los encargos en otros destinos del Mediterráneo se coordinan previamente.',
   trustLine:
-    'Servicios prestados por un inspector naval de yates y embarcaciones menores certificado por IIMS y capitán titulado.',
+    'Inspecciones realizadas por Aleksandrs Tolkacovs, inspector naval de yates y embarcaciones menores certificado por IIMS y capitán titulado.',
 } as const;
 
 export const spanishHomeServices = [
   {
     title: 'Inspección precompra',
     description:
-      'Inspección independiente del casco, la estructura, los sistemas, la maquinaria y los equipos de seguridad antes de comprar.',
+      'Evaluación del casco, la estructura, los sistemas, la maquinaria y los equipos de seguridad accesibles antes de comprar, dentro del alcance acordado.',
     href: '/es/pre-purchase-survey',
     image: {
       src: '/images/pre-purchase-survey.webp',
@@ -38,7 +52,7 @@ export const spanishHomeServices = [
   {
     title: 'Inspección de condición para seguro',
     description:
-      'Evaluación del estado e informe profesional para solicitudes y renovaciones de seguro.',
+      'Evaluación del estado e informe para solicitudes y renovaciones de seguro; la aceptación y la cobertura las decide la aseguradora.',
     href: '/es/insurance-survey',
     image: {
       src: '/images/insurance-condition-survey.webp',
@@ -62,7 +76,7 @@ export const spanishHomeServices = [
   {
     title: 'Entrega profesional de yates',
     description:
-      'Entrega profesional de veleros, yates a motor y catamaranes en España y el Mediterráneo.',
+      'Traslados con planificación de travesía y coordinación de tripulación, sujetos al estado del yate, la ruta y los requisitos operativos acordados.',
     href: '/es/yacht-delivery',
     image: {
       src: '/images/yacht-delivery.webp',
@@ -74,25 +88,13 @@ export const spanishHomeServices = [
   {
     title: 'Representación del comprador',
     description:
-      'Asistencia técnica independiente antes, durante y después de la compra de un yate.',
+      'Asistencia técnica centrada en el comprador antes, durante y después de la compra, distinta del corretaje y del asesoramiento jurídico.',
     href: '/es/buyer-representation',
     image: {
       src: '/images/buyer-representation.webp',
       alt: 'Comprador revisando documentación con asistencia independiente',
       width: 1280,
       height: 719,
-    },
-  },
-  {
-    title: 'Yates en venta',
-    description:
-      'Consulte los listados actuales y organice una inspección independiente o asistencia técnica antes de la compra.',
-    href: '/es/yachts-for-sale',
-    image: {
-      src: '/images/yachts-for-sale-marina.jpg',
-      alt: 'Yates amarrados en un puerto deportivo del Mediterráneo',
-      width: 2048,
-      height: 1536,
     },
   },
   {
@@ -153,13 +155,13 @@ export const spanishWhyChooseUs = {
     'Asesoramiento técnico independiente, experiencia náutica práctica e informes claros para propietarios y compradores de yates.',
   points: [
     'Enfoque independiente centrado en el comprador',
-    'Inspector naval de yates y embarcaciones menores certificado por IIMS',
+    'Aleksandrs Tolkacovs — inspector naval de yates y embarcaciones menores certificado por IIMS',
     'Yacht & Small Craft Professional Qualification',
     'Capitán titulado con experiencia en entrega de yates y regatas',
     'Más de 20 años de experiencia en ingeniería, control de calidad y gestión',
     'Informes de inspección claros, detallados y prácticos',
     'Con base en Marina Greenwich, Altea',
-    'Servicios en toda España y el Mediterráneo',
+    'Inspecciones en España; encargos en el Mediterráneo previa coordinación',
     'Inspecciones y entregas de yates en otros lugares de Europa e internacionalmente, previa consulta',
   ],
   image: {
@@ -177,7 +179,12 @@ export const spanishHomeAbout = {
     'All Yacht Service está dirigido por Aleksandrs Tolkacovs, inspector naval de yates y embarcaciones menores certificado por IIMS y capitán titulado, con experiencia práctica en la operación de veleros y yates a motor en el Mediterráneo, el mar Báltico, el canal de la Mancha y el golfo de Vizcaya.',
     'Los servicios cuentan con el respaldo de más de 20 años de experiencia en ingeniería, control de calidad y gestión.',
     'Los clientes reciben informes claros, prácticos e imparciales, concebidos para ayudarles a tomar decisiones más seguras y mejor fundamentadas.',
+    `All Yacht Service y Premium Yachts Spain son marcas comerciales y áreas de servicio separadas operadas por ${legalConfig.legalOperatorName} La imparcialidad técnica no implica una titularidad empresarial distinta; las relaciones comerciales pertinentes se comunican antes de aceptar el encargo.`,
   ],
+  link: {
+    label: 'Conocer al inspector y consultar sus cualificaciones',
+    href: '/es/about-us',
+  },
   image: {
     src: '/images/about-all-yacht-service.webp',
     alt: 'Coordinación de asistencia técnica profesional',
