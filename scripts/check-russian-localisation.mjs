@@ -177,6 +177,15 @@ assert(
 );
 const translatedServiceRoutes = [
   {
+    en: '/yacht-surveyor-alicante',
+    es: '/es/yacht-surveyor-alicante',
+    ru: '/ru/yacht-surveyor-alicante',
+    title: 'Яхтенный сюрвейер в Аликанте и на Коста-Бланке | All Yacht Service',
+    description:
+      'Независимый предпокупочный осмотр яхт в Аликанте и на Коста-Бланке. Поможем согласовать доступ к яхте, осмотр на берегу и ходовые испытания. Офис в Альтеа.',
+    heading: 'Яхтенный сюрвейер в Аликанте и на Коста-Бланке',
+  },
+  {
     en: '/pre-purchase-survey',
     es: '/es/pre-purchase-survey',
     ru: '/ru/pre-purchase-survey',
@@ -662,6 +671,11 @@ const translatedSurveyTipsRoutes = [
     height: 1402,
   },
 ];
+const buyerGuidePaths = [
+  '/pre-purchase-yacht-survey-guide',
+  '/es/pre-purchase-yacht-survey-guide',
+  '/ru/pre-purchase-yacht-survey-guide',
+];
 for (const route of translatedSurveyTipsRoutes) {
   assert(
     navigationSource.includes(`ru: '${route.ru}'`),
@@ -995,6 +1009,7 @@ if (existsSync(distDirectory)) {
       route.es,
       route.ru,
     ]),
+    ...buyerGuidePaths,
     translatedYachtsForSaleRoute.en,
     translatedYachtsForSaleRoute.es,
     translatedYachtsForSaleRoute.ru,
@@ -1750,7 +1765,7 @@ if (existsSync(distDirectory)) {
   const russianSurveyTipsHub = getBuiltPage('/ru/yacht-survey-tips');
   const latestSection =
     russianSurveyTipsHub.match(
-      /survey-tips-latest-section[\s\S]*?survey-tips-categories-section/u,
+      /survey-tips-latest-section[\s\S]*?survey-tips-trust-section/u,
     )?.[0] ?? '';
   const hatchTitle = 'Люки и иллюминаторы: проследите путь воды';
   const winchTitle = 'Проверка яхтенных лебёдок: смотрите глубже барабана';
@@ -1789,8 +1804,8 @@ if (existsSync(distDirectory)) {
       russianSurveyTipsHub.indexOf('survey-tips-introduction') <
         russianSurveyTipsHub.indexOf('survey-tips-latest-section') &&
       russianSurveyTipsHub.indexOf('survey-tips-latest-section') <
-        russianSurveyTipsHub.indexOf('survey-tips-categories-section'),
-    'The Russian Latest Articles section must follow the introduction and precede Knowledge Areas.',
+        russianSurveyTipsHub.indexOf('survey-tips-trust-section'),
+    'The Russian Latest Articles section must follow the introduction and precede the professional perspective.',
   );
   assert(
     latestSection.indexOf(liferaftTitle) >= 0 &&
@@ -2082,6 +2097,7 @@ if (existsSync(distDirectory)) {
       route.es,
       route.ru,
     ]),
+    ...buyerGuidePaths,
     translatedYachtsForSaleRoute.en,
     translatedYachtsForSaleRoute.es,
     translatedYachtsForSaleRoute.ru,

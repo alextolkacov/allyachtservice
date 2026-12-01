@@ -229,20 +229,6 @@ export const spanishPropellerShaftInspectionArticle = {
       href: '/es/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Soportes del motor: piezas pequeñas, consecuencias costosas',
-      href: '/es/yacht-survey-tips/yacht-engine-mounts',
-    },
-    {
-      label: 'Antes de la inspección, pida los documentos',
-      href: '/es/yacht-survey-tips/documents-before-yacht-survey',
-    },
-    {
-      label: 'Todos los consejos sobre inspección de yates',
-      href: '/es/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: '¿Piensa comprar un yate en España o el Mediterráneo?',
     body: 'All Yacht Service realiza inspecciones precompra independientes. Los componentes accesibles de la propulsión pueden examinarse durante la varada y la prueba de mar cuando estén incluidas en el alcance acordado; las dudas pueden requerir una revisión especializada.',

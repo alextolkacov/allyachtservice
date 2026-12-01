@@ -166,20 +166,6 @@ export const russianAntifoulingTellsAStoryArticle = {
       href: '/ru/valuation-damage-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Блестящий корпус? Присмотритесь внимательнее',
-      href: '/ru/yacht-survey-tips/shiny-hull',
-    },
-    {
-      label: 'Не игнорируйте кингстоны',
-      href: '/ru/yacht-survey-tips/check-yacht-seacocks',
-    },
-    {
-      label: 'Все советы по сюрвейерскому осмотру яхт',
-      href: '/ru/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: 'Покупаете подержанную яхту в Испании?',
     body: 'All Yacht Service проводит независимые предпокупочные сюрвейерские осмотры на Коста-Бланке и по всей Испании. Возможны задания в Средиземноморье; при необходимости применяются дополнительные расходы на выезд. Отчёты обычно предоставляются на английском языке в течение 48 часов, профессиональный перевод доступен за дополнительную плату.',

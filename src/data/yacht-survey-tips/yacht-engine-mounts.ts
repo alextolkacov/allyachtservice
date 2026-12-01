@@ -144,17 +144,6 @@ export const yachtEngineMountsArticle = {
       href: '/insurance-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Check the Bilge Before You Trust the Boat',
-      href: '/yacht-survey-tips/check-yacht-bilge',
-    },
-    {
-      label: 'Electrical Corrosion on Yachts',
-      href: '/yacht-survey-tips/yacht-electrical-corrosion',
-    },
-    { label: 'All Yacht Survey Tips', href: '/yacht-survey-tips' },
-  ],
   finalCta: {
     heading: 'Buying a Used Yacht?',
     body: 'An independent pre-purchase survey can record accessible engine-mount and propulsion observations within the agreed scope, explain limitations and recommend specialist investigation where appropriate.',

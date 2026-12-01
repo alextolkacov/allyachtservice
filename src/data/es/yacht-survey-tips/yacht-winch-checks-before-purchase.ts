@@ -189,16 +189,6 @@ export const spanishYachtWinchChecksBeforePurchaseArticle = {
       href: '/es/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Señales de alerta en el aparejo fijo',
-      href: '/es/yacht-survey-tips/standing-rigging-warning-signs',
-    },
-    {
-      label: 'Todos los consejos para la inspección de yates',
-      href: '/es/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: '¿Está pensando en comprar un yate en España o el Mediterráneo?',
     body: 'All Yacht Service realiza inspecciones precompra independientes. El acceso al equipo de maniobra de velas y una demostración segura pueden incluirse en el alcance acordado.',

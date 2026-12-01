@@ -181,22 +181,6 @@ export const spanishKeelToHullJointArticle = {
       href: '/es/valuation-damage-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label:
-        '¿Se puede confiar en un casco brillante? Qué debe comprobar un comprador',
-      href: '/es/yacht-survey-tips/shiny-hull',
-    },
-    {
-      label:
-        'Antes de una inspección de yates: ¿qué documentos debe solicitar el comprador?',
-      href: '/es/yacht-survey-tips/documents-before-yacht-survey',
-    },
-    {
-      label: 'Todos los consejos sobre inspección de yates',
-      href: '/es/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: '¿Está comprando un velero?',
     body: 'Si el yate está disponible para una varada, una inspección precompra independiente puede documentar las observaciones accesibles de la quilla, el casco y la estructura interior dentro del alcance acordado y recomendar una investigación adicional cuando proceda.',

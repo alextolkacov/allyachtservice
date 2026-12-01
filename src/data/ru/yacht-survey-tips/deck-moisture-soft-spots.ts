@@ -297,16 +297,6 @@ export const russianDeckMoistureSoftSpotsArticle = {
       href: '/ru/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Можно ли доверять блестящему корпусу? Что проверить покупателю',
-      href: '/ru/yacht-survey-tips/shiny-hull',
-    },
-    {
-      label: 'Все советы по сюрвейерскому осмотру яхт',
-      href: '/ru/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: 'Покупаете яхту с возможными признаками влаги в палубе?',
     body: 'В рамках согласованного предпокупочного осмотра All Yacht Service может проверить доступные конструкции палубы, фитинги и связанные с ними участки. Отправьте сведения о яхте и её местонахождении, чтобы обсудить осмотр.',

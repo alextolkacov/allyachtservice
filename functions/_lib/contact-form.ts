@@ -1,5 +1,10 @@
 import { serviceMaximumLength } from '../../src/data/service-limits';
+import { siteConfig } from '../../src/data/site';
 import { contactEligibilityCopy } from '../../src/i18n/contact';
+import {
+  createContactHref,
+  directContactSource,
+} from '../../src/utils/contact';
 import {
   createSurveyEstimateSummary,
   validateStoredSurveyEstimate,
@@ -249,11 +254,14 @@ export async function validateContactForm(
   const preferredDate = normalizeSingleLine(getText(formData, 'preferredDate'));
   const message = normalizeMultiline(getText(formData, 'message'));
   const consent = getText(formData, 'consent');
-  const source = normalizeSingleLine(getText(formData, 'source')).slice(0, 100);
-  const pageUrl = normalizeSingleLine(getText(formData, 'pageUrl')).slice(
-    0,
-    500,
-  );
+  const rawSource = getText(formData, 'source');
+  const source =
+    formData.getAll('source').length === 1 &&
+    (rawSource === 'survey-calculator' || rawSource === 'delivery-calculator')
+      ? rawSource
+      : formData.getAll('source').length === 1
+        ? directContactSource(rawSource)
+        : 'contact-page';
   const estimateReference = normalizeSingleLine(
     getText(formData, 'estimateReference'),
   ).slice(0, 100);
@@ -262,6 +270,7 @@ export async function validateContactForm(
   const localeRaw = normalizeSingleLine(getText(formData, 'locale'));
   const locale: SubmissionLocale =
     localeRaw === 'es' ? 'es' : localeRaw === 'ru' ? 'ru' : 'en';
+  const pageUrl = new URL(createContactHref({ locale }), siteConfig.url).href;
   const turnstileToken = getText(formData, 'cf-turnstile-response');
   const startedAt = Number(getText(formData, 'formStartedAt'));
   const suppliedSubmissionId = normalizeSingleLine(

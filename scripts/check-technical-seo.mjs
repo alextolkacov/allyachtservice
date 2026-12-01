@@ -13,6 +13,12 @@ const origin = 'https://www.allyachtservice.com';
 const preview = process.argv.includes('--preview');
 const decode = (s) =>
   s.replaceAll('&amp;', '&').replaceAll('&#39;', "'").replaceAll('&quot;', '"');
+const parseSchemas = (html) =>
+  [
+    ...html.matchAll(
+      /<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gu,
+    ),
+  ].map((match) => JSON.parse(match[1]));
 function files(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory()
@@ -145,11 +151,7 @@ for (const [path, { html }] of pages) {
       );
     links++;
   }
-  const schemas = [
-    ...html.matchAll(
-      /<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gu,
-    ),
-  ].map((m) => JSON.parse(m[1]));
+  const schemas = parseSchemas(html);
   const business = schemas.filter((s) => s['@type'] === 'ProfessionalService');
   assert.equal(
     business.length,
@@ -228,6 +230,80 @@ assert.equal(
   pages.size - 1,
   'Sitemap must include every current public page, excluding 404',
 );
+
+const alicanteSlug = '/yacht-surveyor-alicante';
+const alicanteLocales = [
+  ['en', ''],
+  ['es', '/es'],
+  ['ru', '/ru'],
+];
+for (const [locale, prefix] of alicanteLocales) {
+  const path = prefix + alicanteSlug;
+  const page = pages.get(path);
+  assert.ok(page, `Missing Alicante survey page for ${locale}`);
+  assert.ok(graph.get(prefix || '/')?.has(path), `${path}: no homepage link`);
+  assert.ok(sitemapUrls.includes(origin + path), `${path}: not in sitemap`);
+  const { html } = page;
+  for (const [language, equivalentPrefix] of [
+    ...alicanteLocales,
+    ['x-default', ''],
+  ]) {
+    assert.ok(
+      html.includes(
+        `hreflang="${language}" href="${origin + equivalentPrefix + alicanteSlug}"`,
+      ),
+      `${path}: missing ${language} equivalent`,
+    );
+    if (language !== 'x-default')
+      assert.ok(
+        graph.get(path)?.has(equivalentPrefix + alicanteSlug),
+        `${path}: missing ${language} switcher link`,
+      );
+  }
+  for (const target of [
+    '/pre-purchase-survey',
+    '/pre-purchase-survey-calculator',
+    '/insurance-survey',
+    '/valuation-damage-survey',
+    '/about-us',
+    '/yacht-survey-tips/plan-pre-purchase-yacht-sea-trial',
+  ]) {
+    assert.ok(
+      graph.get(path)?.has(prefix + target),
+      `${path}: no ${target} link`,
+    );
+  }
+  const contactLinks = [...html.matchAll(/href="([^"]+)"/gu)]
+    .map(([, href]) => new URL(decode(href), origin))
+    .filter((url) => url.pathname === `${prefix}/contact` && url.search);
+  assert.ok(contactLinks.length >= 2, `${path}: missing quotation CTAs`);
+  for (const url of contactLinks)
+    assert.equal(url.search, '?service=pre-purchase-survey');
+  assert.doesNotMatch(html, /class="service-hero-image"/u);
+  const pageSchemas = parseSchemas(html);
+  const pageSchema = pageSchemas.find(
+    (schema) => schema['@type'] === 'WebPage',
+  );
+  const service = pageSchemas.find((schema) => schema['@type'] === 'Service');
+  const breadcrumbs = pageSchemas.find(
+    (schema) => schema['@type'] === 'BreadcrumbList',
+  );
+  assert.equal(pageSchema.inLanguage, locale);
+  assert.equal(pageSchema.about['@id'], origin + '/#business');
+  assert.equal(
+    pageSchema.mentions['@id'],
+    origin + '/about-us#aleksandrs-tolkacovs',
+  );
+  assert.equal(pageSchema.mainEntity['@id'], service['@id']);
+  assert.deepEqual(
+    service.areaServed.map(({ name }) => name),
+    ['Alicante', 'Costa Blanca'],
+  );
+  assert.deepEqual(
+    breadcrumbs.itemListElement.map(({ item }) => item),
+    [origin + (prefix || '/'), origin + path],
+  );
+}
 const robots = readFileSync(resolve(dist, 'robots.txt'), 'utf8');
 assert.match(
   robots,
@@ -245,6 +321,17 @@ if (baseIndex !== -1) {
     ['127.0.0.1', 'localhost'].includes(base.hostname),
     'Runtime test must be local',
   );
+  for (const [, prefix] of alicanteLocales) {
+    const path = prefix + alicanteSlug;
+    const response = await fetch(new URL(path, base), { redirect: 'manual' });
+    assert.equal(response.status, 200, `${path}: runtime status`);
+    assert.ok(
+      (await response.text()).includes(
+        `rel="canonical" href="${origin + path}"`,
+      ),
+      `${path}: runtime canonical`,
+    );
+  }
   for (const [source, target] of redirects) {
     for (const suffix of ['', '?seo_probe=1']) {
       const response = await fetch(new URL(source + suffix, base), {

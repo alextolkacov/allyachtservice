@@ -258,9 +258,18 @@ for (const locale of ['en', 'es', 'ru']) {
       'pre-purchase-survey',
       'contact-page',
     );
+  const quote = () =>
+    visit.analytics.trackMeasurement(
+      'quote_request_clicked',
+      locale,
+      'yacht-delivery',
+      'delivery-calculator',
+    );
   lead('before-consent');
+  quote();
   visit.click('reject');
   lead('rejected');
+  quote();
   assert.equal(visit.window.dataLayer, undefined);
   visit.click('accept');
   lead('success');
@@ -294,11 +303,34 @@ for (const locale of ['en', 'es', 'ru']) {
     'customer@example.com',
     'private-message',
   );
+  quote();
+  for (const [service, source] of [
+    ['yacht-delivery', 'survey-calculator'],
+    ['yacht-delivery', 'contact-page'],
+    ['synthetic@example.invalid', 'delivery-calculator'],
+    ['yacht-delivery', 'https://example.invalid/?location=synthetic'],
+  ])
+    visit.analytics.trackMeasurement(
+      'quote_request_clicked',
+      locale,
+      service,
+      source,
+    );
   let events = visit.window.dataLayer
     .map((e) => [...e])
     .filter((e) => e[0] === 'event');
   assert.equal(events.filter((e) => e[1] === 'generate_lead').length, 1);
-  assert.equal(events.length, 3);
+  assert.equal(events.length, 4);
+  assert.deepEqual(
+    { ...events.find((event) => event[1] === 'quote_request_clicked')[2] },
+    {
+      page_language: locale,
+      service_type: 'yacht-delivery',
+      lead_source: 'delivery-calculator',
+      send_to: 'G-3WDX4NP4TW',
+    },
+  );
+  assert.doesNotMatch(JSON.stringify(events), /synthetic|location=|wa\.me/u);
   assert.equal(events[0][2].send_to, 'G-3WDX4NP4TW');
   assert.equal(events[0][2].page_language, locale);
   assert.deepEqual(Object.keys(events[0][2]).sort(), [
@@ -309,9 +341,10 @@ for (const locale of ['en', 'es', 'ru']) {
   ]);
   visit.click('reject');
   lead('after-withdrawal');
+  quote();
   assert.equal(
     visit.window.dataLayer.filter((e) => e[0] === 'event').length,
-    3,
+    4,
   );
 }
 
@@ -392,9 +425,18 @@ for (const [name, event] of [
     source.search(new RegExp(`trackMeasurement\\(\\s*'${event}'`, 'u')) >
       source.indexOf('result.hidden = false'),
   );
+  assert.equal(
+    (source.match(/trackMeasurement\(\s*'quote_request_clicked'/gu) ?? [])
+      .length,
+    1,
+  );
+  assert.match(
+    source,
+    /link\.addEventListener\('click', \(\) => \{\s*if \(hasSavedEstimate\)/u,
+  );
 }
 console.log(
-  'Attribution and consent-gated EN/ES/RU lead/calculator events passed (mocked; no emails or Google events sent).',
+  'Attribution and consent-gated EN/ES/RU lead/calculator/quote-intent events passed (mocked; no emails or Google events sent).',
 );
 
 // Execute the real Function with mocked validation, Turnstile, cache and Gmail.

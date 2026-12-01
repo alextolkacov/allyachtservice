@@ -351,7 +351,21 @@ export const spanishPrePurchaseSurveyPage = {
         {
           type: 'paragraph',
           content:
-            'El informe de inspección explica el estado observado de la embarcación con un lenguaje claro y práctico. Los hallazgos se apoyan en fotografías y se priorizan para distinguir problemas importantes de seguridad, necesidades de mantenimiento y observaciones menos urgentes. También recoge el alcance acordado, las condiciones de inspección, las limitaciones de acceso o de pruebas y las zonas que requieren mayor investigación.',
+            'El informe escrito deja constancia de lo observado y de lo que no pudo determinarse durante la inspección.',
+        },
+        {
+          type: 'list',
+          style: 'check',
+          items: [
+            'Alcance y acceso: trabajos acordados, condiciones de inspección y zonas o equipos a los que no se pudo acceder o que no se pudieron comprobar.',
+            'Hallazgos y fotografías: documentación pertinente del estado observado y, cuando proceda, de las comprobaciones acordadas y sus límites.',
+            'Prioridades y próximos pasos: cuestiones importantes de seguridad, necesidades de mantenimiento, observaciones menos urgentes y comprobaciones de especialistas que se recomienden.',
+          ],
+        },
+        {
+          type: 'paragraph',
+          content:
+            'Las observaciones y las lecturas instrumentales, si las hay, se interpretan teniendo en cuenta la construcción, las condiciones de inspección, el acceso y los límites del método.',
         },
         {
           type: 'paragraph',

@@ -197,16 +197,6 @@ export const spanishYachtAnchoringGearBeforePurchaseArticle = {
       href: '/es/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Documentos que pedir antes de inspeccionar un yate',
-      href: '/es/yacht-survey-tips/documents-before-yacht-survey',
-    },
-    {
-      label: 'Todos los consejos para la inspección de yates',
-      href: '/es/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: '¿Está pensando en comprar un yate en España o el Mediterráneo?',
     body: 'All Yacht Service realiza inspecciones precompra independientes. El acceso al equipo de fondeo y una demostración segura pueden incluirse en el alcance acordado.',

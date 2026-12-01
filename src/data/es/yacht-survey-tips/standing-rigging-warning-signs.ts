@@ -150,20 +150,6 @@ export const spanishStandingRiggingWarningSignsArticle = {
       href: '/es/insurance-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Corrosión en los sistemas eléctricos del yate',
-      href: '/es/yacht-survey-tips/yacht-electrical-corrosion',
-    },
-    {
-      label: 'Compruebe el sistema de gobierno antes de confiar en él',
-      href: '/es/yacht-survey-tips/check-yacht-steering',
-    },
-    {
-      label: 'Todos los consejos para la inspección de yates',
-      href: '/es/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: '¿Está comprando un velero usado?',
     body: 'Una inspección precompra independiente puede evaluar el aparejo y la estructura asociada que sean accesibles dentro del estado general del yate, identificar limitaciones y recomendar una investigación especializada cuando resulte apropiado.',

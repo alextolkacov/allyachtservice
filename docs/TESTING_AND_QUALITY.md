@@ -1,6 +1,6 @@
 # Testing and quality
 
-Last reviewed: 2026-11-30
+Last reviewed: 2026-12-01
 
 Always inspect [`package.json`](../package.json) before running checks; scripts are executable truth and may evolve faster than this summary.
 
@@ -27,6 +27,8 @@ Always inspect [`package.json`](../package.json) before running checks; scripts 
 The localization scripts currently include some dated exact route and article assertions. They are valuable regressions, but when a deliberate route/article addition changes them, update the assertions in the same reviewed change rather than weakening them.
 
 ## Build modes
+
+`npm run check:survey-tips` checks the built weekly route inventory, crawlable and ordered EN/ES/RU archive cards, valid taxonomy and relationship parity, infographic copies, author formatting and buyer-guide links/schema/sitemap. After either build mode, run it alongside localization checks; existing locale-specific fixtures also protect substantive content, historical dates and attribution. Test selection, focus and full image visibility in a browser and verify the unfiltered archive remains usable with JavaScript off.
 
 `check:analytics` exercises absent/rejected/granted/withdrawn consent, EN/ES/RU,
 UTM/referrer sanitization, accepted/failed/honeypot/duplicate enquiries and calculator

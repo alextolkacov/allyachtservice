@@ -186,13 +186,6 @@ export const russianYachtWinchChecksBeforePurchaseArticle = {
       href: '/ru/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Признаки проблем стоячего такелажа',
-      href: '/ru/yacht-survey-tips/standing-rigging-warning-signs',
-    },
-    { label: 'Все советы по осмотру яхт', href: '/ru/yacht-survey-tips' },
-  ],
   finalCta: {
     heading: 'Планируете купить яхту в Испании или Средиземноморье?',
     body: 'All Yacht Service проводит независимые предпокупочные осмотры. Доступ к оборудованию для управления парусами и безопасную демонстрацию можно включить в согласованный объём работ.',

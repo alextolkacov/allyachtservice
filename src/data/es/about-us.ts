@@ -7,16 +7,6 @@ import type { LocalizedSection } from './types';
 
 const qualifications = [
   {
-    title: 'Certificación IIMS',
-    description:
-      'Inspector naval de yates y embarcaciones menores certificado por IIMS.',
-  },
-  {
-    title: 'Yacht & Small Craft Professional Qualification',
-    description:
-      'Formación profesional centrada en la inspección de yates y embarcaciones menores.',
-  },
-  {
     title: 'Capitán titulado',
     description:
       'Titulado para operar veleros y yates a motor dentro del alcance confirmado de su licencia.',
@@ -123,11 +113,6 @@ const coverage = [
 
 const whyChoose = [
   'Enfoque independiente y centrado en el cliente',
-  'Inspector naval de yates y embarcaciones menores certificado por IIMS',
-  'Yacht & Small Craft Professional Qualification',
-  'Capitán titulado',
-  'Experiencia en entrega de yates y regatas',
-  'Más de 20 años de experiencia en ingeniería, control de calidad y gestión',
   'Informes claros, detallados y prácticos',
   'Alcance y limitaciones transparentes',
   'Divulgación de relaciones comerciales pertinentes antes de la cita',
@@ -207,7 +192,7 @@ export const spanishAboutUsPage = {
           type: 'profile',
           paragraphs: [
             'All Yacht Service está dirigido por Aleksandrs Tolkacovs, Inspector naval de yates y embarcaciones menores certificado por IIMS y capitán titulado.',
-            'Su trayectoria profesional combina la operación práctica de yates con más de 20 años de experiencia en ingeniería, control de calidad y gestión.',
+            'Su trayectoria técnica abarca más de 20 años en ingeniería, control de calidad y gestión.',
             'Esta combinación respalda un enfoque estructurado de las inspecciones, la evaluación de defectos, los informes, el análisis de riesgos y la comunicación con compradores, propietarios, brókeres, aseguradoras, varaderos y especialistas técnicos.',
             'Aleksandrs cuenta con experiencia práctica operando veleros y yates a motor en:',
           ],
@@ -222,13 +207,15 @@ export const spanishAboutUsPage = {
           image: {
             ...aboutUsPage.profileImage,
             alt: 'Consulta profesional y acuerdo entre dos personas',
+            caption:
+              'Imagen ilustrativa. No es un retrato ni documenta un encargo de un cliente.',
           },
         },
       ],
     },
     {
       id: 'cualificaciones',
-      heading: 'Cualificaciones y trayectoria profesional',
+      heading: 'Trayectoria técnica y náutica',
       blocks: [{ type: 'cards', items: qualifications }],
     },
     {
@@ -262,6 +249,15 @@ export const spanishAboutUsPage = {
           style: 'note',
           content:
             'La inspección suele ser no destructiva y se limita a las zonas, sistemas y equipos accesibles con seguridad en el momento de la visita. Ninguna inspección puede garantizar que se identifiquen todos los defectos existentes.',
+        },
+        {
+          type: 'paragraph',
+          content: [
+            {
+              text: 'Consulte qué recoge un informe de inspección precompra',
+              href: '/es/pre-purchase-survey#informe-inspeccion',
+            },
+          ],
         },
       ],
     },

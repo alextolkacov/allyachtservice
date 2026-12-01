@@ -2,6 +2,7 @@
 import { aboutUsPage } from '../data/about-us';
 import type { Locale } from '../data/languages';
 import type { RouteId } from '../data/navigation';
+import { getSurveyTipCategory } from '../data/survey-tip-taxonomy';
 import type { SurveyTipArticlePageData } from '../data/yacht-survey-tips/types';
 import { siteConfig } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -11,6 +12,7 @@ import {
   type StructuredData,
 } from '../utils/seo';
 import Breadcrumbs from './Breadcrumbs.astro';
+import RelatedSurveyTips from './RelatedSurveyTips.astro';
 
 interface Props {
   article: SurveyTipArticlePageData;
@@ -19,6 +21,8 @@ interface Props {
 }
 
 const { article, locale, routeId } = Astro.props;
+const category =
+  article.category ?? getSurveyTipCategory(article.slug, locale).label;
 const pageUrl = toAbsoluteUrl(article.pathname);
 const pageId = `${pageUrl}#page`;
 const articleId = `${pageUrl}#article`;
@@ -53,7 +57,7 @@ const articleSchema: StructuredData = {
   },
   datePublished: article.publicationDateTime,
   dateModified: article.modifiedDateTime,
-  articleSection: article.category,
+  articleSection: category,
   timeRequired: article.timeRequired,
   image: imageUrl,
   inLanguage: locale,
@@ -81,7 +85,7 @@ const articleSchema: StructuredData = {
   openGraphType="article"
   articlePublishedTime={article.publicationDateTime}
   articleModifiedTime={article.modifiedDateTime}
-  articleSection={article.category}
+  articleSection={category}
   articleAuthor={article.author.name}
 >
   <article class="survey-guide">
@@ -93,7 +97,7 @@ const articleSchema: StructuredData = {
         />
         <div class="survey-guide-header-grid">
           <div class="survey-guide-heading">
-            <p class="eyebrow">{article.category}</p>
+            <p class="eyebrow">{category}</p>
             <h1>{article.title}</h1>
             <p class="survey-guide-standfirst">{article.standfirst}</p>
             <dl class="survey-guide-meta">
@@ -270,29 +274,11 @@ const articleSchema: StructuredData = {
       </div>
     </section>
 
-    <section
-      class="survey-guide-more-tips"
-      aria-labelledby={`${article.slug}-more-tips`}
-    >
-      <div class="site-container survey-guide-more-tips-inner">
-        <div>
-          <p class="eyebrow">{article.category}</p>
-          <h2 id={`${article.slug}-more-tips`}>{article.labels.moreTips}</h2>
-          <p>{article.labels.moreTipsBody}</p>
-        </div>
-        <ul class="survey-guide-related-link-list" role="list">
-          {
-            article.relatedArticles.map((relatedArticle) => (
-              <li>
-                <a class="button button-navy" href={relatedArticle.href}>
-                  {relatedArticle.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
+    <RelatedSurveyTips
+      {locale}
+      slug={article.slug}
+      description={article.labels.moreTipsBody}
+    />
 
     <section
       class="survey-guide-final-cta"

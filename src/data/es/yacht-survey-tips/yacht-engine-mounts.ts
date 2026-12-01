@@ -148,20 +148,6 @@ export const spanishYachtEngineMountsArticle = {
       href: '/es/insurance-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Revise la sentina antes de confiar en el barco',
-      href: '/es/yacht-survey-tips/check-yacht-bilge',
-    },
-    {
-      label: 'Corrosión en los sistemas eléctricos del yate',
-      href: '/es/yacht-survey-tips/yacht-electrical-corrosion',
-    },
-    {
-      label: 'Todos los consejos sobre inspección de yates',
-      href: '/es/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: '¿Está comprando un yate usado?',
     body: 'Una inspección precompra independiente puede documentar las observaciones sobre soportes del motor y propulsión accesibles dentro del alcance acordado, explicar las limitaciones y recomendar una revisión especializada cuando proceda.',

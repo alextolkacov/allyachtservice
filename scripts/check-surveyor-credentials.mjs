@@ -16,6 +16,7 @@ const sha256 = (path) =>
 
 const component = read('src/components/SurveyorCredentials.astro');
 const credentialData = read('src/data/surveyor-credentials.ts');
+const graduateRegister = 'https://www.iims.org.uk/graduate-roll-of-honour/';
 
 assert(
   sha256('public/images/credentials/iims-logo.png') ===
@@ -122,6 +123,11 @@ if (existsSync(resolve(projectRoot, 'dist'))) {
         ),
       `${path} is missing its localized full credential section.`,
     );
+    assert(
+      html.includes(`href="${graduateRegister}"`) &&
+        /<figcaption[^>]*>[^<]+<\/figcaption>/u.test(html),
+      `${path} is missing the issuer verification or the illustrative-image caption.`,
+    );
     const schemas = [
       ...html.matchAll(
         /<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gu,
@@ -144,6 +150,76 @@ if (existsSync(resolve(projectRoot, 'dist'))) {
           'https://www.allyachtservice.com/about-us#aleksandrs-tolkacovs',
       `${path} has unstable or duplicated Person/Business structured data.`,
     );
+  }
+
+  for (const [prefix, profile, report, scope, photographs, followUp] of [
+    [
+      '',
+      'aleksandrs-tolkacovs',
+      'survey-report-heading',
+      'Scope and access:',
+      'Findings and photographs:',
+      'Priorities and next steps:',
+    ],
+    [
+      '/es',
+      'perfil-profesional',
+      'informe-inspeccion',
+      'Alcance y acceso:',
+      'Hallazgos y fotografías:',
+      'Prioridades y próximos pasos:',
+    ],
+    [
+      '/ru',
+      'aleksandrs-tolkacovs',
+      'otchet',
+      'Объём и доступ:',
+      'Наблюдения и фотографии:',
+      'Приоритеты и дальнейшие действия:',
+    ],
+  ]) {
+    const about = read(`dist${prefix}/about-us.html`);
+    const prePurchase = read(`dist${prefix}/pre-purchase-survey.html`);
+    const profileHref = `${prefix}/about-us#${profile}`;
+    assert(
+      about.includes(`id="${profile}"`),
+      `${profileHref} lacks a destination.`,
+    );
+    assert(
+      about.includes(`href="${prefix}/pre-purchase-survey#${report}"`) &&
+        prePurchase.includes(`id="${report}"`) &&
+        [scope, photographs, followUp].every((label) =>
+          prePurchase.includes(label),
+        ),
+      `${prefix || '/'} is missing the local pre-purchase report overview or its About link.`,
+    );
+
+    for (const path of [
+      prefix ? `dist${prefix}.html` : 'dist/index.html',
+      `dist${prefix}/buyer-representation.html`,
+      `dist${prefix}/yacht-delivery.html`,
+    ]) {
+      assert(
+        read(path).includes(`href="${profileHref}"`),
+        `${path} is missing its localized profile link.`,
+      );
+    }
+
+    for (const path of [
+      'pre-purchase-survey',
+      'insurance-survey',
+      'valuation-damage-survey',
+    ]) {
+      const service = read(`dist${prefix}/${path}.html`);
+      assert(
+        service.includes(
+          `href="${prefix}/about-us#professional-qualifications"`,
+        ) &&
+          !service.includes(graduateRegister) &&
+          !/<dialog\b[^>]*\bdata-certificate-dialog\b/u.test(service),
+        `${prefix}/${path} should link to the full proof instead of duplicating it.`,
+      );
+    }
   }
 }
 

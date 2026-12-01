@@ -204,17 +204,6 @@ export const yachtGeneratorChecksBeforePurchaseArticle = {
       href: '/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Engine Mounts: Small Parts, Expensive Consequences',
-      href: '/yacht-survey-tips/yacht-engine-mounts',
-    },
-    {
-      label: 'Before the Survey, Ask for the Documents',
-      href: '/yacht-survey-tips/documents-before-yacht-survey',
-    },
-    { label: 'All Yacht Survey Tips', href: '/yacht-survey-tips' },
-  ],
   finalCta: {
     heading: 'Planning to Buy a Yacht in Spain or the Mediterranean?',
     body: 'All Yacht Service provides independent pre-purchase yacht surveys. The agreed scope may include accessible generator components, records and a safe operational demonstration; concerns may warrant specialist follow-up.',

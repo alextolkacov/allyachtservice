@@ -1,6 +1,6 @@
 # SEO and indexing
 
-Last reviewed: 2026-11-30
+Last reviewed: 2026-12-01
 
 ## Canonical origin and URLs
 
@@ -29,6 +29,8 @@ The sitemap serializer preserves the English `x-default` equivalent and does not
 Legacy Spanish/Russian subdomain consolidation is specified in [Legacy Language Redirects](LEGACY_LANGUAGE_REDIRECTS.md). The reviewed CSV is a provider import artifact; it is not an Astro/Pages redirect file and does not affect the generated sitemap.
 
 Route and sitemap counts are deliberately not architectural requirements; they change with content.
+
+See [Local Service Landing Pages — Sprint 08](SEO_LOCAL_LANDING_PAGES_SPRINT_08.md) for the Alicante/Costa Blanca route group, source evidence and the criteria for future geographic pages.
 
 ## Indexability modes
 

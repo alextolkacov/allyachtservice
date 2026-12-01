@@ -216,20 +216,6 @@ export const spanishPlanPrePurchaseYachtSeaTrialArticle = {
       href: '/es/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Compruebe el gobierno del yate antes de confiar en él',
-      href: '/es/yacht-survey-tips/check-yacht-steering',
-    },
-    {
-      label: 'Inspección de la hélice y el eje',
-      href: '/es/yacht-survey-tips/propeller-shaft-inspection',
-    },
-    {
-      label: 'Todos los consejos para la inspección de yates',
-      href: '/es/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: '¿Está pensando en comprar un yate en España o el Mediterráneo?',
     body: 'All Yacht Service realiza inspecciones precompra independientes. La prueba de mar puede incluirse en el alcance acordado cuando el acceso, la tripulación y las condiciones lo permitan.',

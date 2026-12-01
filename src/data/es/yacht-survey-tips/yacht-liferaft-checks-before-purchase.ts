@@ -195,20 +195,6 @@ export const spanishYachtLiferaftChecksBeforePurchaseArticle = {
       href: '/es/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Documentos que conviene pedir antes de una inspección',
-      href: '/es/yacht-survey-tips/documents-before-yacht-survey',
-    },
-    {
-      label: 'Cómo planificar una prueba de mar precompra',
-      href: '/es/yacht-survey-tips/plan-pre-purchase-yacht-sea-trial',
-    },
-    {
-      label: 'Todos los consejos para la inspección de yates',
-      href: '/es/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: '¿Está pensando en comprar un yate en España o el Mediterráneo?',
     body: 'All Yacht Service realiza inspecciones precompra independientes. Podemos acordar el acceso al equipo de seguridad y a sus registros como parte del alcance de la inspección.',

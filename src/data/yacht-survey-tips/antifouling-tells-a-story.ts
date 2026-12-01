@@ -163,20 +163,6 @@ export const antifoulingTellsAStoryArticle = {
       href: '/valuation-damage-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Shiny Hull? Look Closer',
-      href: '/yacht-survey-tips/shiny-hull',
-    },
-    {
-      label: 'Do Not Ignore Seacocks',
-      href: '/yacht-survey-tips/check-yacht-seacocks',
-    },
-    {
-      label: 'All Yacht Survey Tips',
-      href: '/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: 'Buying a Used Yacht in Spain?',
     body: 'All Yacht Service provides independent pre-purchase yacht surveys across the Costa Blanca and throughout Spain. Mediterranean assignments are available, with additional travel fees where applicable. Reports are normally delivered within 48 hours in English, with professional translations available for an additional fee.',

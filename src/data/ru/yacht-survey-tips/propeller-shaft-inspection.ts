@@ -226,20 +226,6 @@ export const russianPropellerShaftInspectionArticle = {
       href: '/ru/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Опоры двигателя: небольшие детали, дорогие последствия',
-      href: '/ru/yacht-survey-tips/yacht-engine-mounts',
-    },
-    {
-      label: 'Перед осмотром запросите документы',
-      href: '/ru/yacht-survey-tips/documents-before-yacht-survey',
-    },
-    {
-      label: 'Все советы по сюрвейерскому осмотру яхт',
-      href: '/ru/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: 'Планируете купить яхту в Испании или Средиземноморье?',
     body: 'All Yacht Service выполняет независимые предпокупочные осмотры. Доступные элементы движительного комплекса можно проверить после подъёма яхты и во время ходовых испытаний, если это входит в согласованный объём; при сомнениях может понадобиться специализированная проверка.',

@@ -1,6 +1,7 @@
 ---
 import type { SurveyTipsImage } from '../data/yacht-survey-tips/types';
 import type { Locale } from '../data/languages';
+import type { SurveyTipCategoryId } from '../data/survey-tip-taxonomy';
 
 interface Props {
   title: string;
@@ -12,6 +13,8 @@ interface Props {
   publicationDateTime?: string;
   readingTime?: string;
   locale?: Locale;
+  archiveTopic?: SurveyTipCategoryId;
+  archiveSlug?: string;
 }
 
 const {
@@ -24,6 +27,8 @@ const {
   publicationDateTime,
   readingTime,
   locale = 'en',
+  archiveTopic,
+  archiveSlug,
 } = Astro.props;
 const hasMetadata = publicationDate || readingTime;
 const readingTimeLabel = readingTime
@@ -49,7 +54,11 @@ const imageLinkLabel =
   locale === 'en' ? `Read ${title}` : `${readLabel}: ${title}`;
 ---
 
-<article class="survey-article-card">
+<article
+  class="survey-article-card"
+  data-survey-topic={archiveTopic}
+  data-survey-slug={archiveSlug}
+>
   <figure class="survey-article-figure">
     <a
       class="survey-article-image-link"

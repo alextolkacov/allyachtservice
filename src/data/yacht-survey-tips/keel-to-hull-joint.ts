@@ -173,17 +173,6 @@ export const keelToHullJointArticle = {
       href: '/valuation-damage-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Can You Trust a Shiny Hull? What Used-Yacht Buyers Should Check',
-      href: '/yacht-survey-tips/shiny-hull',
-    },
-    {
-      label: 'Before a Yacht Survey: Which Documents Should a Buyer Ask For?',
-      href: '/yacht-survey-tips/documents-before-yacht-survey',
-    },
-    { label: 'All Yacht Survey Tips', href: '/yacht-survey-tips' },
-  ],
   finalCta: {
     heading: 'Buying a Sailing Yacht?',
     body: 'If the yacht is available for haul-out, an independent pre-purchase survey can record accessible keel, hull and internal observations within the agreed scope and recommend further investigation where the evidence calls for it.',

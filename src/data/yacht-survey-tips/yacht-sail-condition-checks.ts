@@ -198,17 +198,6 @@ export const yachtSailConditionChecksArticle = {
       href: '/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Standing Rigging: What to Look for Before Buying',
-      href: '/yacht-survey-tips/standing-rigging-warning-signs',
-    },
-    {
-      label: 'Which Documents Should a Yacht Buyer Ask For?',
-      href: '/yacht-survey-tips/documents-before-yacht-survey',
-    },
-    { label: 'All Yacht Survey Tips', href: '/yacht-survey-tips' },
-  ],
   finalCta: {
     heading: 'Buying a Sailing Yacht?',
     body: 'All Yacht Service provides independent yacht surveying in the Costa Blanca and throughout Spain, with Mediterranean assignments available. A pre-purchase survey can document the sails presented, visible findings, available records and any need for specialist follow-up within the agreed scope.',

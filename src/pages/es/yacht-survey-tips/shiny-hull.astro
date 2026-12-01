@@ -1,4 +1,5 @@
 ---
+import RelatedSurveyTips from '../../../components/RelatedSurveyTips.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import { aboutUsPage } from '../../../data/about-us';
 import { spanishShinyHullArticle as article } from '../../../data/es/yacht-survey-tips/shiny-hull';
@@ -380,34 +381,11 @@ const articleSchema: StructuredData = {
       </div>
     </section>
 
-    <section
-      class="survey-guide-more-tips"
-      aria-labelledby="more-shiny-hull-tips"
-    >
-      <div class="site-container survey-guide-more-tips-inner">
-        <div>
-          <p class="eyebrow">{article.category}</p>
-          <h2 id="more-shiny-hull-tips">
-            Más consejos para la inspección de yates
-          </h2>
-          <p>
-            Continúe con una guía relacionada o consulte todo el centro de
-            conocimiento.
-          </p>
-        </div>
-        <ul class="survey-guide-related-link-list" role="list">
-          {
-            article.relatedArticles.map((relatedArticle) => (
-              <li>
-                <a class="button button-navy" href={relatedArticle.href}>
-                  {relatedArticle.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
+    <RelatedSurveyTips
+      locale="es"
+      slug={article.slug}
+      headingId="more-shiny-hull-tips"
+    />
 
     <section
       class="survey-guide-final-cta"

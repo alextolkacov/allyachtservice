@@ -139,20 +139,6 @@ export const spanishCheckYachtSeacocksArticle = {
       href: '/es/buyer-representation',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Compruebe el sistema de gobierno antes de confiar en él',
-      href: '/es/yacht-survey-tips/check-yacht-steering',
-    },
-    {
-      label: '¿Se puede confiar en un casco brillante?',
-      href: '/es/yacht-survey-tips/shiny-hull',
-    },
-    {
-      label: 'Todos los consejos para la inspección de yates',
-      href: '/es/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: '¿Está comprando un yate usado?',
     body: 'Una inspección precompra profesional puede ayudar a detectar defectos visibles en válvulas de fondo, mangueras, abrazaderas y otros sistemas accesibles antes de que se conviertan en sorpresas costosas.',

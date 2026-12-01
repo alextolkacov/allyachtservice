@@ -194,13 +194,6 @@ export const yachtAnchoringGearBeforePurchaseArticle = {
       href: '/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Documents to Request Before a Yacht Survey',
-      href: '/yacht-survey-tips/documents-before-yacht-survey',
-    },
-    { label: 'All Yacht Survey Tips', href: '/yacht-survey-tips' },
-  ],
   finalCta: {
     heading: 'Planning to Buy a Yacht in Spain or the Mediterranean?',
     body: 'All Yacht Service provides independent pre-purchase yacht surveys. Access to the anchoring gear and a safe demonstration can be included in the agreed survey scope.',

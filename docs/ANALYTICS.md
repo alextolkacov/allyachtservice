@@ -1,6 +1,6 @@
 # Analytics
 
-Last reviewed: 2026-11-30
+Last reviewed: 2026-12-01
 
 ## Initialization and consent
 
@@ -51,6 +51,7 @@ delivery-calculator) and `page_language` (en/es/ru). `send_to` explicitly sets t
 | `generate_lead`                | Successful HTTP response with ok, leadAccepted true, reference and submission ID after Gmail API accepts sending | Clicks, validation/CAPTCHA failures, timeout, failed send, honeypot, cached duplicate |
 | `survey_estimate_calculated`   | Valid survey estimate displayed after explicit calculation                                                       | Keystrokes, errors and quote clicks                                                   |
 | `delivery_estimate_calculated` | Valid delivery estimate displayed after explicit calculation                                                     | Keystrokes, invalid route and quote clicks                                            |
+| `quote_request_clicked`        | Click on a calculator's quotation link with a current saved estimate                                             | Direct Contact links, WhatsApp, unavailable storage and actual submissions            |
 
 The Contact Function adds `leadAccepted` only after `sendContactEmail` completes. This
 is provider acceptance, **not mailbox delivery**, a qualified prospect or paid work.
@@ -62,6 +63,13 @@ Existing server cache deduplication remains unchanged; it is not a transactional
 exactly-once guarantee across concurrent independent clients. Repeated explicit
 calculator submissions count actions, not unique people/leads. Old data-analytics-event
 attributes remain inert; no generic click/form tracking is installed.
+
+The Sprint 06 quote event measures intent, not an accepted enquiry or proof
+that Contact loaded. It is emitted only from either calculator's result CTA or
+its final CTA while a saved result is available, with the matching calculator
+source and service. It sends neither the estimate reference nor the destination
+URL. Keyboard activation uses the same click event. WhatsApp is not measured
+as a lead or as this quote event.
 
 ## Tests and provider verification
 
@@ -78,10 +86,14 @@ filters, wrong property/stream, disconnected destination and testing without deb
 remain possible explanations, not established causes.
 
 Owner-supplied prior production observations: seven consented loads produced seven
-page-view requests and a 204; Realtime zero, no DebugView device. On 30 November the
-available Analytics browser session showed onboarding, not the business property.
-There is no GA4 connector. Property reception, filters and Enhanced Measurement are
-**unverified**. No property settings were changed.
+page-view requests and a 204; Realtime zero, no DebugView device. In the Release 01
+handoff the owner reported disabling automatic form interactions and outbound
+clicks and retaining page views; the supplied screenshot also showed Site search
+off. Earlier checks had found automatic form/search events with synthetic query
+data under cached settings. A fresh-load pass alone does not close that gate.
+Sprint 06 did not obtain a verified normal-tag network retest or confirmation
+of reception in the intended GA4 property. Treat both as open until a dated
+network capture and property check confirm them. No provider settings were changed.
 
 Owner actions before release/acceptance:
 

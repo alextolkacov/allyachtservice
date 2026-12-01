@@ -3,7 +3,8 @@ import { contactServiceOptions } from './contact';
 export type MeasurementEvent =
   | 'generate_lead'
   | 'survey_estimate_calculated'
-  | 'delivery_estimate_calculated';
+  | 'delivery_estimate_calculated'
+  | 'quote_request_clicked';
 type Parameters = Record<string, string>;
 let sender:
   ((event: MeasurementEvent, parameters: Parameters) => void) | undefined;
@@ -33,7 +34,16 @@ export function trackMeasurement(
       'generate_lead',
       'survey_estimate_calculated',
       'delivery_estimate_calculated',
+      'quote_request_clicked',
     ].includes(event)
+  )
+    return;
+  if (
+    event === 'quote_request_clicked' &&
+    !(
+      (service === 'pre-purchase-survey' && source === 'survey-calculator') ||
+      (service === 'yacht-delivery' && source === 'delivery-calculator')
+    )
   )
     return;
   try {

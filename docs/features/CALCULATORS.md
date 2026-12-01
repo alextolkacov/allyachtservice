@@ -1,6 +1,6 @@
 # Calculators
 
-Last reviewed: 2026-11-30
+Last reviewed: 2026-12-01
 
 ## Product contract
 
@@ -55,7 +55,21 @@ Each valid estimate is stored in browser `sessionStorage` under a versioned key:
 
 Payload version is currently `1`. A stored estimate is accepted for at most 24 hours, must match the reference in the Contact URL, must contain only allowed bounded fields, and must not be future-dated beyond the allowed clock tolerance. Contact recomputes the result from canonical inputs and rejects any mismatch in totals, items, route or distance.
 
-The Contact handoff sends the canonical service code, source and estimate reference in the URL. The estimate itself stays in same-tab `sessionStorage` until Contact validates and renders a localized summary. No request is sent simply by using the calculator. On enquiry submission, Contact posts the structured estimate and the server independently validates and recomputes it; see [Contact](CONTACT_FORM.md#calculator-handoff). The v1 session shape and valid in-scope estimates are unchanged.
+The primary quotation action sits next to the indicative fee. The Contact query
+contains only canonical service and calculator source; the opaque reference is
+in the URL fragment. References are also accepted from older links, but never
+without a matching same-tab record. If browser storage is blocked, the
+calculator still works and the action opens Contact for the selected service
+without an attachment. Use Contact’s Revise estimate action to restore validated
+calculator inputs without recalculating or recording a new estimate until the
+visitor submits the calculator again.
+
+The result itself stays in `sessionStorage` until submit. Contact renders a
+localized summary and posts the structured estimate only when the visitor sends
+the enquiry. The server independently validates and recomputes it; see
+[Contact](CONTACT_FORM.md#calculator-handoff). The v1 session shape and
+eligible prices are unchanged. Calculator WhatsApp links open a localized
+generic service message; no route, reference, fee, or form details are included.
 
 ## Change rules
 

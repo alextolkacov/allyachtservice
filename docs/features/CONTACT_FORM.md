@@ -1,6 +1,6 @@
 # Contact form
 
-Last reviewed: 2026-11-30
+Last reviewed: 2026-12-01
 
 ## Purpose and scope
 
@@ -51,6 +51,15 @@ Do not translate these codes. Localized labels are presentation only. The form a
 
 Browser validation provides localized feedback; the server repeats authoritative checks. Required elements include a valid name/email, a 20–5,000-character message, form-session timing, Turnstile token and Privacy Policy acknowledgement. Optional phone, vessel, date and location fields are bounded and normalized. A supplied length is checked against the [published service maximum](../BUSINESS_AND_LEGAL.md#service-and-reporting-claims) for the selected survey or delivery service in the browser and on the server. Length may be omitted for a direct enquiry. Buyer Representation and General Enquiry retain the existing contact field bounds without an additional service cap.
 
+Vessel type, length, location and preferred date are grouped as optional details.
+An attached estimate hides values already supplied; delivery still allows an
+optional exact length and current location because a band and planned departure
+port do not establish either. No form field became newly required. Only known
+service/source values are accepted for URL preselection and routing attribution;
+free-text and vessel-prefill query values are ignored. Both server-generated
+email and metadata-only logs use controlled source labels. The email page is
+derived from the locale's canonical Contact path, not a supplied URL.
+
 The acknowledgement means the visitor has read the localized Privacy Policy and understands enquiry handling. It is not universal consent. A Contact or policy change must keep EN/ES/RU links and wording aligned with actual processing.
 
 ## Attachments
@@ -81,7 +90,14 @@ See [Security and Secrets](../SECURITY_AND_SECRETS.md).
 
 The Function uses stored Google OAuth credentials to obtain a short-lived access token and calls the Gmail send API. It creates multipart plain-text/HTML email and optional attachment parts. `From` is the configured website sender, `To` is the business mailbox, and `Reply-To` is the validated visitor name/email. Successful responses include the generated `AYS-...` reference.
 
-Browser-facing errors distinguish invalid input, verification, rate limit and temporary email failure without exposing provider details. Direct phone, WhatsApp and email remain visible alternatives.
+Browser-facing feedback distinguishes field errors, verification, rate limit,
+temporary failure and a connection interruption without exposing provider
+details. The in-flight lock and a live sending status prevent accidental repeat
+submission. A recoverable failure keeps entered data and the request identifier.
+Success displays the localized acknowledgement and existing reference without
+claiming a booking, confirmed fee, inbox delivery or response time. Duplicate
+acknowledgements do not ask for a retry. Direct phone, WhatsApp and email remain
+visible alternatives.
 
 ## Calculator handoff
 
@@ -90,7 +106,20 @@ Function returns `leadAccepted: true` after Gmail API acceptance. Honeypot and c
 duplicate acknowledgements omit it. See [Analytics](../ANALYTICS.md) for parameters,
 deduplication limitations and the distinction between acceptance and delivery.
 
-A calculator stores a versioned estimate in `sessionStorage`, then links to the localized Contact route with a service/source/reference query. Contact reads only the matching storage key, validates age, shape and reference, recomputes the canonical result and then creates a localized display summary. Invalid or expired stored estimates are discarded. An estimate cannot be attached through URL parameters alone. The server validates the submitted reference, service/source, age and canonical calculation inputs/results and generates the email summary itself. For surveys, the supplied length must match the attached estimate; for delivery, any supplied exact length must match the estimate's eligible band. A stale or invalid attachment must be removed/recalculated before sending. This verifies calculator consistency, not dimensions or operational eligibility in the real world.
+A calculator stores a versioned estimate in `sessionStorage`, then links to the
+localized Contact route with a service/source query and a reference in the
+fragment. The old reference query is read-only compatibility input. Contact
+checks the matching key, age, shape and reference and recomputes the result
+before displaying it. Missing, invalid or expired estimates provide a return
+link or allow a direct enquiry without an estimate. A mismatched link does not
+delete a newer saved estimate. Revise restores the inputs, not the enquiry
+draft. Remove detaches the estimate and lets the visitor edit the vessel fields.
+
+The server validates the submitted reference, service/source, age and canonical
+inputs/results, then generates the email summary itself. A survey length must
+match the estimate; an optional exact delivery length must match its eligible
+band. A rejected attachment must be removed or recalculated. This verifies
+calculator consistency, not real dimensions or operational eligibility.
 
 The legacy `ays:contact-prefill` key is read/remove compatibility input only; current code does not write it.
 

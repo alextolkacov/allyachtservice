@@ -155,11 +155,8 @@ export const spanishWhyChooseUs = {
     'Asesoramiento técnico independiente, experiencia náutica práctica e informes claros para propietarios y compradores de yates.',
   points: [
     'Enfoque independiente centrado en el comprador',
-    'Aleksandrs Tolkacovs — inspector naval de yates y embarcaciones menores certificado por IIMS',
-    'Yacht & Small Craft Professional Qualification',
-    'Capitán titulado con experiencia en entrega de yates y regatas',
-    'Más de 20 años de experiencia en ingeniería, control de calidad y gestión',
-    'Informes de inspección claros, detallados y prácticos',
+    'Alcance acordado antes de la inspección',
+    'Hallazgos documentados con fotografías, limitaciones y recomendaciones por orden de prioridad',
     'Con base en Marina Greenwich, Altea',
     'Inspecciones en España; encargos en el Mediterráneo previa coordinación',
     'Inspecciones y entregas de yates en otros lugares de Europa e internacionalmente, previa consulta',
@@ -178,12 +175,11 @@ export const spanishHomeAbout = {
   paragraphs: [
     'All Yacht Service está dirigido por Aleksandrs Tolkacovs, inspector naval de yates y embarcaciones menores certificado por IIMS y capitán titulado, con experiencia práctica en la operación de veleros y yates a motor en el Mediterráneo, el mar Báltico, el canal de la Mancha y el golfo de Vizcaya.',
     'Los servicios cuentan con el respaldo de más de 20 años de experiencia en ingeniería, control de calidad y gestión.',
-    'Los clientes reciben informes claros, prácticos e imparciales, concebidos para ayudarles a tomar decisiones más seguras y mejor fundamentadas.',
     `All Yacht Service y Premium Yachts Spain son marcas comerciales y áreas de servicio separadas operadas por ${legalConfig.legalOperatorName} La imparcialidad técnica no implica una titularidad empresarial distinta; las relaciones comerciales pertinentes se comunican antes de aceptar el encargo.`,
   ],
   link: {
     label: 'Conocer al inspector y consultar sus cualificaciones',
-    href: '/es/about-us',
+    href: '/es/about-us#perfil-profesional',
   },
   image: {
     src: '/images/about-all-yacht-service.webp',

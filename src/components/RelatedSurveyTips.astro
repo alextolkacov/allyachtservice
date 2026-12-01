@@ -1,0 +1,67 @@
+---
+import type { Locale } from '../data/languages';
+import { getRequiredRoutePath } from '../data/navigation';
+import { getSurveyTipRecommendations } from '../data/survey-tip-catalogue';
+import {
+  surveyTipArchiveCopy,
+  surveyTipTopics,
+} from '../data/survey-tip-taxonomy';
+
+interface Props {
+  locale: Locale;
+  slug: string;
+  description?: string;
+  headingId?: string;
+}
+
+const { locale, slug, description, headingId } = Astro.props;
+const { topic, links, buyerGuideHref } = getSurveyTipRecommendations(
+  locale,
+  slug,
+);
+const copy = surveyTipArchiveCopy[locale];
+const id = headingId ?? `${slug}-more-tips`;
+---
+
+<section class="survey-guide-more-tips" aria-labelledby={id}>
+  <div class="site-container survey-guide-more-tips-inner">
+    <div>
+      <p class="eyebrow">{surveyTipTopics[topic][locale].label}</p>
+      <h2 id={id}>{copy.related}</h2>
+      {description && <p>{description}</p>}
+      <p>
+        <a
+          class="text-arrow-link"
+          href={getRequiredRoutePath('yachtSurveyTips', locale)}
+        >
+          {copy.browse}
+          <span aria-hidden="true">→</span>
+        </a>
+      </p>
+    </div>
+    {
+      (links.length > 0 || buyerGuideHref) && (
+        <ul
+          class="survey-guide-related-link-list"
+          role="list"
+          data-related-survey-tips
+        >
+          {links.map(({ label, href }) => (
+            <li>
+              <a class="button button-navy" href={href}>
+                {label}
+              </a>
+            </li>
+          ))}
+          {buyerGuideHref && (
+            <li>
+              <a class="button button-outline-navy" href={buyerGuideHref}>
+                {copy.guideLink}
+              </a>
+            </li>
+          )}
+        </ul>
+      )
+    }
+  </div>
+</section>

@@ -25,7 +25,7 @@ Read completely:
 - [ADR-0006](../../../docs/adr/0006-localised-presentation-shared-domain-logic.md)
 - [ADR-0007](../../../docs/adr/0007-survey-tips-static-article-architecture.md)
 
-Then inspect the current local article data, routes, hub arrays, shared renderer/card, styles, assets, regression scripts and git status. Current code outranks snapshots in documentation.
+Then inspect the current local article data, route map, shared taxonomy, renderer/card, styles, assets, regression scripts and git status. Current code outranks snapshots in documentation.
 
 ## Workflow
 
@@ -35,7 +35,7 @@ Then inspect the current local article data, routes, hub arrays, shared renderer
 4. Create the English typed article/data and genuine professional Spanish and Russian equivalents.
 5. Create three explicit localized Astro routes.
 6. Add one EN/ES/RU route group to `translatedRoutes` only after all pages exist.
-7. Insert the article first in every localized archive array; keep all three orders equivalent.
+7. Add one slug and primary category to the shared [Survey Tip taxonomy](../../../src/data/survey-tip-taxonomy.ts). Curate two to four relevant published article slugs when useful; otherwise omit the related list for a newest-first same-topic fallback. The locale archives, filters and counts derive from the route map and article publication dates; do not edit the hubs or manually insert cards. Use the same publication date across all locales and omit article/card category labels on new articles; the shared taxonomy supplies them.
 8. Store the original infographic under the existing Survey Tips image directory. Preserve its full graphic, real dimensions and important embedded text. Do not crop it; retain `object-fit: contain`.
 9. Add localized titles, descriptions, captions and alt/social-image text. English text inside an original infographic is acceptable; surrounding localized content must explain it.
 10. Preserve the compact archive, mobile stack/desktop horizontal rows, no Featured Guide, shared author spacing, stable Business/Person IDs and shared schema renderer.
@@ -46,7 +46,7 @@ Never claim professional liability insurance or add unsupported marine-survey fa
 
 ## Validation
 
-Inspect current `package.json` and [Testing and Quality](../../../docs/TESTING_AND_QUALITY.md); run every applicable current format, Astro/TypeScript, Function type, lint, EN/ES/RU, image, schema, route/link, sitemap and both indexability build check. Verify visible author strings are exactly spaced while JSON-LD author names remain unchanged.
+Inspect current `package.json` and [Testing and Quality](../../../docs/TESTING_AND_QUALITY.md); run the Survey Tips check and every applicable format, Astro/TypeScript, Function type, lint, EN/ES/RU, image, schema, route/link, sitemap and both indexability build check. Test that the new card appears in the correct topic and at the position its date implies, is visible without JavaScript, and opens related localized pages. Keep exact article and rights fixtures where they protect deliberate editorial requirements; do not pin archive totals. Verify visible author strings are exactly spaced while JSON-LD author names remain unchanged.
 
 Do not commit, push, deploy or request indexing unless explicitly authorized.
 

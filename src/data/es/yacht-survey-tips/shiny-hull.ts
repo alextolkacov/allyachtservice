@@ -214,17 +214,6 @@ export const spanishShinyHullArticle = {
       href: '/es/insurance-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label:
-        'Humedad y zonas blandas en la cubierta: qué deben saber los compradores',
-      href: '/es/yacht-survey-tips/deck-moisture-soft-spots',
-    },
-    {
-      label: 'Todos los consejos para la inspección de yates',
-      href: '/es/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: '¿Está comprando un yate usado?',
     body: 'Una inspección precompra profesional puede ayudar a identificar indicios visibles de reparaciones anteriores, evaluar la estructura y los sistemas accesibles, revisar la documentación disponible y explicar cuándo puede ser necesaria una investigación adicional.',

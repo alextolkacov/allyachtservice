@@ -139,20 +139,6 @@ export const russianYachtElectricalCorrosionArticle = {
       href: '/ru/buyer-representation',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Не игнорируйте кингстоны яхты',
-      href: '/ru/yacht-survey-tips/check-yacht-seacocks',
-    },
-    {
-      label: 'Проверьте рулевое управление, прежде чем ему доверять',
-      href: '/ru/yacht-survey-tips/check-yacht-steering',
-    },
-    {
-      label: 'Все советы по сюрвейерскому осмотру яхт',
-      href: '/ru/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: 'Покупаете или страхуете яхту?',
     body: 'All Yacht Service проводит независимые предпокупочные осмотры и осмотры для страхования, помогая клиентам понять видимые признаки в доступных системах яхты до принятия важных решений.',

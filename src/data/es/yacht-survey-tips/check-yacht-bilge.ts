@@ -170,20 +170,6 @@ export const spanishCheckYachtBilgeArticle = {
       href: '/es/insurance-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'No ignore las válvulas de fondo',
-      href: '/es/yacht-survey-tips/check-yacht-seacocks',
-    },
-    {
-      label: 'Corrosión en los sistemas eléctricos del yate',
-      href: '/es/yacht-survey-tips/yacht-electrical-corrosion',
-    },
-    {
-      label: 'Todos los consejos para la inspección de yates',
-      href: '/es/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: '¿Está comprando un yate usado?',
     body: 'Una inspección precompra independiente puede evaluar las sentinas accesibles y los sistemas visibles asociados dentro del estado general del yate, documentar las limitaciones y recomendar más investigación cuando proceda.',

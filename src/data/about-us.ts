@@ -23,6 +23,8 @@ export const aboutUsPage = {
   profileImage: {
     src: '/images/why-choose-all-yacht-service.webp',
     alt: 'Professional consultation and agreement between two people',
+    caption:
+      'Illustrative image, not a portrait or a record of a client assignment.',
     width: 1280,
     height: 719,
   },
@@ -46,15 +48,6 @@ export const aboutUsPage = {
     'The Bay of Biscay',
   ],
   qualifications: [
-    {
-      title: 'IIMS Certification',
-      description: 'IIMS-Certified Yacht and Small Craft Marine Surveyor.',
-    },
-    {
-      title: 'Yacht & Small Craft Professional Qualification',
-      description:
-        'Professional training focused on yacht and small-craft surveying.',
-    },
     {
       title: 'Licensed Captain',
       description:
@@ -152,11 +145,6 @@ export const aboutUsPage = {
   ],
   whyChoose: [
     'Independent, client-focused approach',
-    'IIMS-Certified Yacht and Small Craft Marine Surveyor',
-    'Yacht & Small Craft Professional Qualification',
-    'Licensed captain',
-    'Yacht delivery and regatta experience',
-    'More than 20 years of engineering, quality-assurance and management experience',
     'Clear, detailed and practical reporting',
     'Transparent scope and limitations',
     'Relevant commercial relationships disclosed before appointment',

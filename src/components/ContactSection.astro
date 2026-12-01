@@ -1,6 +1,8 @@
 ---
 import { siteConfig } from '../data/site';
 import type { Locale } from '../data/languages';
+import { getRequiredRoutePath } from '../data/navigation';
+import { alicanteSurveyCopy } from '../data/yacht-surveyor-alicante';
 import { russianFooter, spanishFooter } from '../i18n/footer';
 import { getSharedUi } from '../i18n/ui';
 import SocialLinks from './SocialLinks.astro';
@@ -78,6 +80,14 @@ const contactHref = createContactHref({
       <p class="eyebrow eyebrow-light">{copy.eyebrow}</p>
       <h2 id="contact-heading">All Yacht Service</h2>
       <p>{copy.location}</p>
+      <p>
+        <a
+          class="underline underline-offset-4"
+          href={getRequiredRoutePath('yachtSurveyorAlicante', locale)}
+        >
+          {alicanteSurveyCopy[locale].discoveryLink}
+        </a>
+      </p>
       <a class="button button-light contact-section-button" href={contactHref}>
         {copy.enquiry}
       </a>

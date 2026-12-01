@@ -7,6 +7,7 @@ import type {
 import type { Locale } from '../data/languages';
 import { russianFooter, spanishFooter } from '../i18n/footer';
 import { getSharedUi } from '../i18n/ui';
+import AboutProfileImage from './AboutProfileImage.astro';
 import LocalizedRichText from './LocalizedRichText.astro';
 
 interface Props {
@@ -152,16 +153,7 @@ const localizedFooter = locale === 'ru' ? russianFooter : spanishFooter;
                   </ul>
                   <p>{block.closing}</p>
                 </div>
-                <figure class="about-profile-image">
-                  <img
-                    src={block.image.src}
-                    alt={block.image.alt}
-                    width={block.image.width}
-                    height={block.image.height}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </figure>
+                <AboutProfileImage {...block.image} />
               </div>
             );
           }

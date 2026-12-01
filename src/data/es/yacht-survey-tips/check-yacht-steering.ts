@@ -140,16 +140,6 @@ export const spanishCheckYachtSteeringArticle = {
       href: '/es/valuation-damage-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'No ignore las válvulas de fondo',
-      href: '/es/yacht-survey-tips/check-yacht-seacocks',
-    },
-    {
-      label: 'Todos los consejos para la inspección de yates',
-      href: '/es/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: '¿Está comprando un yate usado?',
     body: 'All Yacht Service realiza inspecciones precompra independientes y pruebas de mar para ayudar a los compradores a comprender el estado de una embarcación antes de tomar una decisión final. Se aceptan encargos en la Costa Blanca y toda España, así como en el Mediterráneo según el alcance y con posibles gastos de desplazamiento.',

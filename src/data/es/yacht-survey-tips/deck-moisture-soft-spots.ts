@@ -298,17 +298,6 @@ export const spanishDeckMoistureSoftSpotsArticle = {
       href: '/es/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label:
-        '¿Se puede confiar en un casco brillante? Qué debe comprobar un comprador',
-      href: '/es/yacht-survey-tips/shiny-hull',
-    },
-    {
-      label: 'Todos los consejos para la inspección de yates',
-      href: '/es/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: '¿Está comprando un yate con posibles indicios de humedad?',
     body: 'All Yacht Service puede inspeccionar la estructura accesible de la cubierta, los herrajes y las zonas relacionadas dentro del alcance acordado de una inspección precompra. Envíenos los datos y la ubicación del yate para comentar la inspección.',

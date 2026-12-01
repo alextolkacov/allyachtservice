@@ -1,26 +1,4 @@
-import type {
-  SurveyTipsCategory,
-  SurveyTipsImage,
-} from '../yacht-survey-tips/types';
-import { russianAntifoulingTellsAStoryArticle } from './yacht-survey-tips/antifouling-tells-a-story';
-import { russianCheckYachtBilgeArticle } from './yacht-survey-tips/check-yacht-bilge';
-import { russianCheckYachtSeacocksArticle } from './yacht-survey-tips/check-yacht-seacocks';
-import { russianCheckYachtSteeringArticle } from './yacht-survey-tips/check-yacht-steering';
-import { russianDeckMoistureSoftSpotsArticle } from './yacht-survey-tips/deck-moisture-soft-spots';
-import { russianDocumentsBeforeYachtSurveyArticle } from './yacht-survey-tips/documents-before-yacht-survey';
-import { russianKeelToHullJointArticle } from './yacht-survey-tips/keel-to-hull-joint';
-import { russianPlanPrePurchaseYachtSeaTrialArticle } from './yacht-survey-tips/plan-pre-purchase-yacht-sea-trial';
-import { russianYachtAnchoringGearBeforePurchaseArticle } from './yacht-survey-tips/yacht-anchoring-gear-before-purchase';
-import { russianYachtLiferaftChecksBeforePurchaseArticle } from './yacht-survey-tips/yacht-liferaft-checks-before-purchase';
-import { russianYachtWinchChecksBeforePurchaseArticle } from './yacht-survey-tips/yacht-winch-checks-before-purchase';
-import { russianPropellerShaftInspectionArticle } from './yacht-survey-tips/propeller-shaft-inspection';
-import { russianShinyHullArticle } from './yacht-survey-tips/shiny-hull';
-import { russianStandingRiggingWarningSignsArticle } from './yacht-survey-tips/standing-rigging-warning-signs';
-import { russianYachtElectricalCorrosionArticle } from './yacht-survey-tips/yacht-electrical-corrosion';
-import { russianYachtEngineMountsArticle } from './yacht-survey-tips/yacht-engine-mounts';
-import { russianYachtGeneratorChecksBeforePurchaseArticle } from './yacht-survey-tips/yacht-generator-checks-before-purchase';
-import { russianYachtHatchPortlightLeakChecksArticle } from './yacht-survey-tips/yacht-hatch-portlight-leak-checks';
-import { russianYachtSailConditionChecksArticle } from './yacht-survey-tips/yacht-sail-condition-checks';
+import type { SurveyTipsImage } from '../yacht-survey-tips/types';
 
 const surveyInspectionImage = {
   src: '/images/yacht-survey-tips-background.jpg',
@@ -53,75 +31,6 @@ export const russianYachtSurveyTipsPage = {
     label: 'Услуги сюрвейерского осмотра',
     href: '/ru/pre-purchase-survey',
   },
-  categories: [
-    {
-      title: 'Состояние конструкций',
-      description:
-        'Корпус, палуба, влага, состояние ламината, осмос и наблюдения за конструкциями.',
-      futureArticles: [
-        'Осмос стеклопластика',
-        'Основы осмотра корпуса',
-        'Состояние соединения киля с корпусом',
-      ],
-    },
-    {
-      title: 'Механизмы и системы',
-      description:
-        'Двигатели, электрооборудование, водяные системы и бортовое оборудование.',
-      futureArticles: [
-        'Проверка двигателя перед покупкой',
-        'Распространённые неисправности электрооборудования',
-      ],
-    },
-    {
-      title: 'Системы парусной яхты',
-      description: 'Мачты, такелаж, паруса и палубное оборудование.',
-      futureArticles: [
-        'Осмотр стоячего такелажа',
-        'Проверка мачты и гика',
-        'Оценка состояния парусов',
-      ],
-    },
-    {
-      title: 'Подводная часть и корпус',
-      description:
-        'Киль, руль, гребной винт, вал и оборудование ниже ватерлинии.',
-      futureArticles: [
-        'Осмотр яхты после подъёма',
-        'Состояние противообрастающего покрытия',
-      ],
-    },
-    {
-      title: 'Подготовка к осмотру',
-      description:
-        'Как владельцу или покупателю подготовить яхту к полноценному сюрвейерскому осмотру.',
-      futureArticles: [
-        'Документы для подготовки',
-        'Как проходит сюрвейерский осмотр',
-      ],
-    },
-  ] satisfies readonly SurveyTipsCategory[],
-  latestArticles: [
-    russianYachtLiferaftChecksBeforePurchaseArticle.card,
-    russianYachtWinchChecksBeforePurchaseArticle.card,
-    russianYachtAnchoringGearBeforePurchaseArticle.card,
-    russianPlanPrePurchaseYachtSeaTrialArticle.card,
-    russianYachtHatchPortlightLeakChecksArticle.card,
-    russianYachtGeneratorChecksBeforePurchaseArticle.card,
-    russianPropellerShaftInspectionArticle.card,
-    russianYachtSailConditionChecksArticle.card,
-    russianKeelToHullJointArticle.card,
-    russianDocumentsBeforeYachtSurveyArticle.card,
-    russianYachtEngineMountsArticle.card,
-    russianAntifoulingTellsAStoryArticle.card,
-    russianCheckYachtBilgeArticle.card,
-    russianStandingRiggingWarningSignsArticle.card,
-    russianYachtElectricalCorrosionArticle.card,
-    russianCheckYachtSteeringArticle.card,
-    russianCheckYachtSeacocksArticle.card,
-    russianShinyHullArticle.card,
-    russianDeckMoistureSoftSpotsArticle.card,
-  ],
   guideReasons: [
     'Независимый технический взгляд',
     'Практический опыт работы с парусными и моторными яхтами',

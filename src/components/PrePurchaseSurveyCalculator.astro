@@ -238,6 +238,16 @@ const calculatorPathPrefix =
       </h2>
       <p>{copy.result.priceLabel}</p>
       <p class="survey-result-price" data-result-price></p>
+      <a
+        class="button button-navy estimate-primary-action"
+        href={`${calculatorPathPrefix}/contact?service=pre-purchase-survey`}
+        data-survey-quote-link
+      >
+        {copy.result.requestQuote}
+      </a>
+      <p class="survey-result-privacy" data-estimate-next-step>
+        {copy.result.privacy}
+      </p>
     </div>
 
     <dl class="survey-result-details">
@@ -292,16 +302,8 @@ const calculatorPathPrefix =
 
     <div class="survey-result-actions">
       <a
-        class="button button-navy"
-        href={`${calculatorPathPrefix}/contact?service=pre-purchase-survey`}
-        data-analytics-event="survey-calculator-quote-request"
-        data-survey-quote-link
-      >
-        {copy.result.requestQuote}
-      </a>
-      <a
         class="button button-outline-navy"
-        href={siteConfig.contact.whatsappHref}
+        href={`${siteConfig.contact.whatsappHref}?text=${encodeURIComponent(copy.result.whatsappMessage)}`}
         target="_blank"
         rel="noopener noreferrer"
         data-analytics-event="survey-calculator-whatsapp"
@@ -326,14 +328,16 @@ const calculatorPathPrefix =
         {copy.result.reset}
       </button>
     </div>
-    <p class="survey-result-privacy">
-      {copy.result.privacy}
-    </p>
   </section>
 </section>
 
 <script>
   import { trackMeasurement } from '../utils/analytics';
+  import {
+    estimateQuoteHref,
+    fragmentEstimateReference,
+    readEstimateStorage,
+  } from '../utils/estimate-handoff';
   import {
     calculateSurveyEstimate,
     validateSurveyInput,
@@ -345,6 +349,7 @@ const calculatorPathPrefix =
   } from '../lib/calculators/prePurchaseSurvey';
   import {
     SURVEY_ESTIMATE_STORAGE_KEY,
+    validateStoredSurveyEstimate,
     type StoredSurveyEstimate,
   } from '../lib/calculators/prePurchaseSurveyEstimate';
   import {
@@ -362,7 +367,6 @@ const calculatorPathPrefix =
   if (calculator) {
     const locale = getCalculatorLocale(calculator.dataset.locale ?? 'en');
     const localizedCopy = surveyCalculatorCopy[locale];
-    const contactPath = locale === 'en' ? '/contact' : `/${locale}/contact`;
     const form = calculator.querySelector<HTMLFormElement>(
       '[data-survey-calculator-form]',
     );
@@ -431,6 +435,22 @@ const calculatorPathPrefix =
       resetButton
     ) {
       let previousHullInspection: HullInspection = 'afloat';
+      let hasSavedEstimate = false;
+      const nextStep = result.querySelector('[data-estimate-next-step]');
+      const quotationLinks = document.querySelectorAll<HTMLAnchorElement>(
+        '[data-survey-quote-link]',
+      );
+      quotationLinks.forEach((link) =>
+        link.addEventListener('click', () => {
+          if (hasSavedEstimate)
+            trackMeasurement(
+              'quote_request_clicked',
+              locale,
+              'pre-purchase-survey',
+              'survey-calculator',
+            );
+        }),
+      );
 
       const getOptionCheckboxes = () =>
         Array.from(
@@ -446,15 +466,15 @@ const calculatorPathPrefix =
       };
 
       const setQuotationLinks = (reference?: string) => {
-        const destination = reference
-          ? `${contactPath}?service=pre-purchase-survey&source=survey-calculator&estimateReference=${encodeURIComponent(reference)}`
-          : `${contactPath}?service=pre-purchase-survey`;
-
-        document
-          .querySelectorAll<HTMLAnchorElement>('[data-survey-quote-link]')
-          .forEach((link) => {
-            link.href = destination;
-          });
+        hasSavedEstimate = Boolean(reference);
+        const destination = estimateQuoteHref(locale, 'survey', reference);
+        quotationLinks.forEach((link) => {
+          link.href = destination;
+        });
+        if (nextStep)
+          nextStep.textContent = reference
+            ? localizedCopy.result.privacy
+            : localizedCopy.result.storageUnavailable;
       };
 
       const hideResult = (clearStorage = true) => {
@@ -608,16 +628,18 @@ const calculatorPathPrefix =
           formatCalculatorCurrency(locale, calculation.packageDiscountEur),
         );
 
+        let savedReference: string | undefined;
         try {
           sessionStorage.setItem(
             SURVEY_ESTIMATE_STORAGE_KEY,
             JSON.stringify(storedEstimate),
           );
+          savedReference = reference;
         } catch {
           // The result remains usable when browser storage is unavailable.
         }
 
-        setQuotationLinks(reference);
+        setQuotationLinks(savedReference);
         result.hidden = false;
         trackMeasurement(
           'survey_estimate_calculated',
@@ -705,6 +727,27 @@ const calculatorPathPrefix =
         });
       });
 
+      const revision = fragmentEstimateReference('survey', location.hash);
+      if (revision) {
+        const saved = validateStoredSurveyEstimate(
+          readEstimateStorage(SURVEY_ESTIMATE_STORAGE_KEY),
+          revision,
+        );
+        if (saved.isValid) {
+          const estimate = saved.payload;
+          loaInput.value = String(estimate.loaMetres);
+          vesselSelect.value = estimate.vesselType;
+          packageSelect.value = estimate.packageType;
+          hullSelect.value = estimate.hullInspection;
+          locationInput.value = estimate.location;
+          for (const option of getOptionCheckboxes()) {
+            option.checked = estimate.options.some(
+              (value) => value === option.value,
+            );
+          }
+          loaInput.focus();
+        }
+      }
       updateControls();
       setQuotationLinks();
     }

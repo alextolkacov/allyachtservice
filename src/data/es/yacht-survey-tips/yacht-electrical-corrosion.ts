@@ -139,20 +139,6 @@ export const spanishYachtElectricalCorrosionArticle = {
       href: '/es/buyer-representation',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'No ignore las válvulas de fondo',
-      href: '/es/yacht-survey-tips/check-yacht-seacocks',
-    },
-    {
-      label: 'Compruebe el sistema de gobierno antes de confiar en él',
-      href: '/es/yacht-survey-tips/check-yacht-steering',
-    },
-    {
-      label: 'Todos los consejos para la inspección de yates',
-      href: '/es/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: '¿Está comprando o asegurando un yate?',
     body: 'All Yacht Service realiza inspecciones independientes precompra y de condición para seguro que ayudan a comprender los indicios visibles en los sistemas accesibles del yate antes de tomar decisiones importantes.',

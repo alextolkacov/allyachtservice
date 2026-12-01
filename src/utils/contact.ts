@@ -27,6 +27,33 @@ export const contactServiceOptions = [
 
 export type ContactService = (typeof contactServiceOptions)[number]['value'];
 
+// Controlled route labels used by existing public CTAs. Unlike the calculator
+// sources, they are not evidence of an attached estimate or conversion.
+const contactSources = new Set([
+  'home-hero',
+  'home-contact',
+  'about-us-hero',
+  'about-us-final-cta',
+  'pre-purchase-survey-hero',
+  'pre-purchase-survey-final-cta',
+  'pre-purchase-survey-final',
+  'insurance-survey-hero',
+  'insurance-survey-final-cta',
+  'insurance-survey-final',
+  'valuation-damage-survey-hero',
+  'valuation-damage-survey-final',
+  'buyer-representation-hero',
+  'buyer-representation-final-cta',
+  'buyer-representation-final',
+  'yacht-delivery-hero',
+  'yacht-delivery-final-cta',
+  'yacht-delivery-final',
+]);
+
+export function directContactSource(value: string): string {
+  return contactSources.has(value) ? value : 'contact-page';
+}
+
 interface ContactHrefOptions {
   service?: ContactService;
   source?: string;

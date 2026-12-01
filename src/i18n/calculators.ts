@@ -94,12 +94,16 @@ export const surveyCalculatorCopy = {
         'Any applicable taxes will be confirmed in the formal quotation.',
         'This calculator provides an initial estimate only and does not constitute a quotation, contract or invoice. The final quotation depends on the yacht’s specifications, age, construction, systems, location, accessibility, haul-out arrangements, sea-trial requirements and the final agreed inspection scope.',
       ],
-      requestQuote: 'Request a Formal Quotation',
-      whatsapp: 'WhatsApp Your Enquiry',
+      requestQuote: 'Request a Survey Quote',
+      whatsapp: 'Open WhatsApp',
+      whatsappMessage:
+        'Hello, I would like to request a pre-purchase yacht survey.',
       edit: 'Edit Calculation',
       reset: 'Start a New Calculation',
       privacy:
-        'Your calculation remains in this browser session and is transferred to the enquiry form only when you request a quotation.',
+        'Review the saved estimate in the Contact form before sending. This is not a booking.',
+      storageUnavailable:
+        'This browser couldn’t save your estimate. You can still request a quote and describe your yacht in the form.',
     },
     client: {
       locale: 'en-GB',
@@ -208,12 +212,16 @@ export const surveyCalculatorCopy = {
         'Los impuestos aplicables se confirmarán en el presupuesto formal.',
         'Esta calculadora ofrece únicamente una estimación inicial y no constituye un presupuesto, contrato o factura. El presupuesto final depende de las especificaciones, la antigüedad, la construcción, los sistemas, la ubicación y la accesibilidad del yate, así como de la organización de la varada, los requisitos de la prueba de mar y el alcance final acordado.',
       ],
-      requestQuote: 'Solicitar presupuesto',
-      whatsapp: 'Enviar consulta por WhatsApp',
+      requestQuote: 'Solicitar presupuesto de inspección',
+      whatsapp: 'Abrir WhatsApp',
+      whatsappMessage:
+        'Hola, me gustaría solicitar un presupuesto para una inspección precompra de un yate.',
       edit: 'Recalcular',
       reset: 'Nueva estimación',
       privacy:
-        'El cálculo permanece en esta sesión del navegador y solo se transfiere al formulario de contacto cuando solicita un presupuesto.',
+        'Revise la estimación guardada en el formulario de contacto antes de enviarlo. No se realizará ninguna reserva.',
+      storageUnavailable:
+        'El navegador no ha podido guardar la estimación. Puede solicitar un presupuesto y describir el yate en el formulario.',
     },
     client: {
       locale: 'es-ES',
@@ -320,12 +328,16 @@ export const surveyCalculatorCopy = {
         'Применимые налоги будут указаны в окончательном предложении.',
         'Калькулятор предоставляет только предварительный расчёт и не является ценовым предложением, договором или счётом. Окончательная стоимость зависит от характеристик, возраста, конструкции, систем, местонахождения и доступности яхты, условий подъёма, требований к ходовым испытаниям и окончательно согласованного объёма осмотра.',
       ],
-      requestQuote: 'Запросить точное предложение',
-      whatsapp: 'Отправить запрос в WhatsApp',
+      requestQuote: 'Запросить стоимость осмотра',
+      whatsapp: 'Открыть WhatsApp',
+      whatsappMessage:
+        'Здравствуйте! Хочу запросить стоимость осмотра яхты перед покупкой.',
       edit: 'Пересчитать',
       reset: 'Новый расчёт',
       privacy:
-        'Расчёт хранится только в текущем сеансе браузера и передаётся в форму запроса лишь после перехода к запросу предложения.',
+        'Перед отправкой проверьте сохранённый расчёт в форме связи. Это не бронирование.',
+      storageUnavailable:
+        'Браузер не смог сохранить расчёт. Вы можете запросить стоимость, описав яхту в форме.',
     },
     client: {
       locale: 'ru-RU',
@@ -442,12 +454,16 @@ export const deliveryCalculatorCopy = {
       disclaimerHeading: 'Non-Binding Estimate',
       disclaimer:
         'This calculator provides an initial estimate only and does not constitute a quotation, contract or invoice. The final quotation depends on the yacht’s exact specifications, condition, location, route, required crew, preparation requirements, operational complexity, timing and the agreed delivery scope.',
-      requestQuote: 'Request a Formal Quotation',
-      whatsapp: 'WhatsApp Your Enquiry',
+      requestQuote: 'Request a Yacht Delivery Quote',
+      whatsapp: 'Open WhatsApp',
+      whatsappMessage:
+        'Hello, I would like to request a quotation for yacht delivery.',
       edit: 'Edit Route',
       reset: 'Start a New Route',
       privacy:
-        'Your route calculation remains in this browser session and is transferred to the enquiry form only when you request a quotation.',
+        'Review the saved route and indicative fee in the Contact form before sending. This is not a booking.',
+      storageUnavailable:
+        'This browser couldn’t save your estimate. You can still request a quote and describe your route in the form.',
     },
     client: {
       locale: 'en-GB',
@@ -460,13 +476,6 @@ export const deliveryCalculatorCopy = {
       samePorts: 'Departure and destination cannot be the same port.',
       routeUnavailable:
         'No approximate sea route was found for this combination. Please contact us for an individual route quotation.',
-      whatsapp: {
-        heading: 'Yacht delivery estimate',
-        departure: 'Departure',
-        destination: 'Destination',
-        distance: 'Approximate distance',
-        fee: 'Approximate starting fee',
-      },
       liveResult: (distance: string, price: string, reference: string) =>
         `Approximate sea-route distance ${distance}. Estimated starting professional delivery fee ${price}. Estimate reference ${reference}.`,
     },
@@ -565,12 +574,16 @@ export const deliveryCalculatorCopy = {
       disclaimerHeading: 'Estimación no vinculante',
       disclaimer:
         'Esta calculadora ofrece únicamente una estimación inicial y no constituye una ruta de navegación, un plan de travesía, un presupuesto, contrato o factura. El presupuesto final depende de las especificaciones exactas, el estado y la ubicación del yate, la ruta, la tripulación necesaria, la preparación, la complejidad operativa, los plazos y el alcance acordado de la entrega.',
-      requestQuote: 'Solicitar presupuesto de entrega',
-      whatsapp: 'Enviar consulta por WhatsApp',
+      requestQuote: 'Solicitar presupuesto de traslado',
+      whatsapp: 'Abrir WhatsApp',
+      whatsappMessage:
+        'Hola, me gustaría solicitar un presupuesto para el traslado de un yate.',
       edit: 'Recalcular',
       reset: 'Nueva ruta',
       privacy:
-        'El cálculo de la ruta permanece en esta sesión del navegador y solo se transfiere al formulario de contacto cuando solicita un presupuesto.',
+        'Revise la ruta guardada y los honorarios orientativos en el formulario de contacto antes de enviarlo. No se realizará ninguna reserva.',
+      storageUnavailable:
+        'El navegador no ha podido guardar la estimación. Puede solicitar un presupuesto e indicar la ruta en el formulario.',
     },
     client: {
       locale: 'es-ES',
@@ -583,13 +596,6 @@ export const deliveryCalculatorCopy = {
         'El puerto de salida y el puerto de destino deben ser diferentes.',
       routeUnavailable:
         'No se ha podido calcular una ruta marítima aproximada entre los puertos seleccionados. Solicite un presupuesto de ruta individual.',
-      whatsapp: {
-        heading: 'Estimación de entrega de yate',
-        departure: 'Salida',
-        destination: 'Destino',
-        distance: 'Distancia aproximada',
-        fee: 'Honorarios iniciales aproximados',
-      },
       liveResult: (distance: string, price: string, reference: string) =>
         `Distancia marítima aproximada: ${distance}. Honorarios profesionales iniciales estimados: ${price}. Referencia de la estimación: ${reference}.`,
     },
@@ -684,12 +690,15 @@ export const deliveryCalculatorCopy = {
       disclaimerHeading: 'Расчёт не имеет обязательной силы',
       disclaimer:
         'Калькулятор предоставляет только предварительный расчёт и не является навигационным маршрутом, планом перехода, ценовым предложением, договором или счётом. Окончательная стоимость зависит от точных характеристик, состояния и местонахождения яхты, маршрута, требуемого экипажа, подготовки, эксплуатационной сложности, сроков и согласованного объёма перегона.',
-      requestQuote: 'Запросить предложение на перегон',
-      whatsapp: 'Отправить запрос в WhatsApp',
+      requestQuote: 'Запросить стоимость перегона',
+      whatsapp: 'Открыть WhatsApp',
+      whatsappMessage: 'Здравствуйте! Хочу запросить стоимость перегона яхты.',
       edit: 'Пересчитать',
       reset: 'Новый маршрут',
       privacy:
-        'Расчёт маршрута хранится только в текущем сеансе браузера и передаётся в форму запроса лишь после перехода к запросу предложения.',
+        'Перед отправкой проверьте сохранённый маршрут и ориентировочную стоимость в форме связи. Это не бронирование.',
+      storageUnavailable:
+        'Браузер не смог сохранить расчёт. Вы можете запросить стоимость, указав маршрут в форме.',
     },
     client: {
       locale: 'ru-RU',
@@ -701,13 +710,6 @@ export const deliveryCalculatorCopy = {
       samePorts: 'Порт отправления и порт назначения должны отличаться.',
       routeUnavailable:
         'Не удалось рассчитать ориентировочный морской маршрут между выбранными портами. Запросите индивидуальный расчёт маршрута.',
-      whatsapp: {
-        heading: 'Расчёт стоимости перегона яхты',
-        departure: 'Порт отправления',
-        destination: 'Порт назначения',
-        distance: 'Ориентировочное расстояние',
-        fee: 'Ориентировочная начальная стоимость',
-      },
       liveResult: (distance: string, price: string, reference: string) =>
         `Ориентировочное расстояние по морскому маршруту: ${distance}. Ориентировочная начальная стоимость профессионального перегона: ${price}. Номер расчёта: ${reference}.`,
     },

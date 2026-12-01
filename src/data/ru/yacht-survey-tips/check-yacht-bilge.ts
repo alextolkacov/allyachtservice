@@ -170,20 +170,6 @@ export const russianCheckYachtBilgeArticle = {
       href: '/ru/insurance-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Не игнорируйте кингстоны',
-      href: '/ru/yacht-survey-tips/check-yacht-seacocks',
-    },
-    {
-      label: 'Коррозия в электрооборудовании яхты',
-      href: '/ru/yacht-survey-tips/yacht-electrical-corrosion',
-    },
-    {
-      label: 'Все советы по сюрвейерскому осмотру яхт',
-      href: '/ru/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: 'Покупаете подержанную яхту?',
     body: 'Независимый предпокупочный осмотр позволяет оценить доступные трюмные пространства и связанные с ними видимые системы в рамках общего состояния яхты, зафиксировать ограничения и при необходимости рекомендовать дополнительное исследование.',

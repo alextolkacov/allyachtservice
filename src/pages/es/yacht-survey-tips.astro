@@ -1,6 +1,6 @@
 ---
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import SurveyArticleCard from '../../components/SurveyArticleCard.astro';
+import SurveyTipArchive from '../../components/SurveyTipArchive.astro';
 import { spanishYachtSurveyTipsPage as page } from '../../data/es/yacht-survey-tips';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
@@ -107,63 +107,7 @@ const webPageSchema: StructuredData = {
       </div>
     </section>
 
-    <section
-      class="survey-tips-section survey-tips-latest-section"
-      aria-labelledby="latest-survey-articles-heading"
-    >
-      <div class="site-container">
-        <div class="survey-tips-section-heading">
-          <p class="eyebrow">Publicados recientemente</p>
-          <h2 id="latest-survey-articles-heading">
-            Últimos artículos sobre inspección de yates
-          </h2>
-        </div>
-        <div class="survey-article-grid">
-          {
-            page.latestArticles.map((article) => (
-              <SurveyArticleCard {...article} locale="es" />
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
-    <section
-      class="survey-tips-section survey-tips-categories-section"
-      aria-labelledby="survey-categories-heading"
-    >
-      <div class="site-container">
-        <div class="survey-tips-section-heading">
-          <p class="eyebrow">Áreas de conocimiento</p>
-          <h2 id="survey-categories-heading">
-            Explore temas sobre inspección de yates
-          </h2>
-          <p>
-            Consulte orientación práctica por zona de la embarcación, sistema de
-            a bordo o fase del proceso de inspección.
-          </p>
-        </div>
-        <div class="survey-category-grid">
-          {
-            page.categories.map((category, index) => (
-              <article class="survey-category-card">
-                <p class="survey-category-number" aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </p>
-                <h3>{category.title}</h3>
-                <p>{category.description}</p>
-                <h4>Próximas guías</h4>
-                <ul>
-                  {category.futureArticles.map((article) => (
-                    <li>{article}</li>
-                  ))}
-                </ul>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-    </section>
+    <SurveyTipArchive locale="es" />
 
     <section
       class="survey-tips-trust-section"

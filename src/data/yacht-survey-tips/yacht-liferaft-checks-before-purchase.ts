@@ -192,20 +192,6 @@ export const yachtLiferaftChecksBeforePurchaseArticle = {
       href: '/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Documents to Request Before a Yacht Survey',
-      href: '/yacht-survey-tips/documents-before-yacht-survey',
-    },
-    {
-      label: 'Planning a Pre-Purchase Yacht Sea Trial',
-      href: '/yacht-survey-tips/plan-pre-purchase-yacht-sea-trial',
-    },
-    {
-      label: 'All Yacht Survey Tips',
-      href: '/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: 'Planning to Buy a Yacht in Spain or the Mediterranean?',
     body: 'All Yacht Service provides independent pre-purchase yacht surveys. We can agree access to the safety equipment and its records as part of the survey scope.',

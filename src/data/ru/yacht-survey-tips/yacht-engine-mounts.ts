@@ -147,20 +147,6 @@ export const russianYachtEngineMountsArticle = {
       href: '/ru/insurance-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Проверьте трюм, прежде чем доверять яхте',
-      href: '/ru/yacht-survey-tips/check-yacht-bilge',
-    },
-    {
-      label: 'Коррозия в электрооборудовании яхты',
-      href: '/ru/yacht-survey-tips/yacht-electrical-corrosion',
-    },
-    {
-      label: 'Все советы по сюрвейерскому осмотру яхт',
-      href: '/ru/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: 'Покупаете подержанную яхту?',
     body: 'Независимый предпокупочный осмотр может зафиксировать видимые признаки состояния доступных опор двигателя и элементов движительной установки в согласованном объёме, объяснить ограничения и при необходимости рекомендовать проверку специалистом.',

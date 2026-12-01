@@ -208,17 +208,6 @@ export const yachtHatchPortlightLeakChecksArticle = {
       href: '/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Deck Moisture and Soft Spots',
-      href: '/yacht-survey-tips/deck-moisture-soft-spots',
-    },
-    {
-      label: 'Before the Survey, Ask for the Documents',
-      href: '/yacht-survey-tips/documents-before-yacht-survey',
-    },
-    { label: 'All Yacht Survey Tips', href: '/yacht-survey-tips' },
-  ],
   finalCta: {
     heading: 'Planning to Buy a Yacht in Spain or the Mediterranean?',
     body: 'All Yacht Service provides independent pre-purchase yacht surveys. The agreed inspection can include accessible hatches, portlights, nearby deck areas and evidence of water ingress.',

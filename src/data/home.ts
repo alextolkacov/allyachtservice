@@ -161,11 +161,8 @@ export const homeContent = {
       'Independent technical guidance, practical marine experience and clear reporting for yacht owners and buyers.',
     points: [
       'Independent, buyer-focused approach',
-      'Aleksandrs Tolkacovs — IIMS-Certified Yacht and Small Craft Marine Surveyor',
-      'Yacht & Small Craft Professional Qualification',
-      'Licensed captain with yacht delivery and regatta experience',
-      'More than 20 years of experience in engineering, quality assurance and management',
-      'Clear, detailed and practical survey reports',
+      'Inspection scope agreed before the survey',
+      'Photographic findings, documented limitations and prioritised recommendations',
       'Based at Marina Greenwich in Altea',
       'Surveys across Spain; Mediterranean assignments by arrangement',
       'Surveys and yacht deliveries elsewhere in Europe and internationally available by arrangement',
@@ -182,12 +179,11 @@ export const homeContent = {
     paragraphs: [
       'All Yacht Service is led by Aleksandrs Tolkacovs, an IIMS-Certified Yacht and Small Craft Marine Surveyor and Licensed Captain with practical experience operating sailing and motor yachts in the Mediterranean, Baltic Sea, English Channel and Bay of Biscay.',
       'Services are supported by more than 20 years of experience in engineering, quality assurance and management.',
-      'Clients receive clear, practical and unbiased reports designed to support safer and better-informed decisions.',
       `All Yacht Service and Premium Yachts Spain are separate commercial brands and service areas operated by ${legalConfig.legalOperatorName} Technical impartiality does not mean separate corporate ownership; relevant commercial relationships are disclosed before appointment.`,
     ],
     link: {
       label: 'Meet the Surveyor and Review Professional Qualifications',
-      href: '/about-us',
+      href: '/about-us#aleksandrs-tolkacovs',
     },
     image: {
       src: '/images/about-all-yacht-service.webp',

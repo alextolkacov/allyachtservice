@@ -136,16 +136,6 @@ export const checkYachtSteeringArticle = {
       href: '/valuation-damage-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Do Not Ignore Yacht Seacocks',
-      href: '/yacht-survey-tips/check-yacht-seacocks',
-    },
-    {
-      label: 'All Yacht Survey Tips',
-      href: '/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: 'Buying a Used Yacht?',
     body: 'All Yacht Service provides independent pre-purchase yacht surveys and sea trials to help buyers understand a vessel’s condition before making a final decision. Assignments are available across Costa Blanca and Spain, with Mediterranean work available subject to scope and travel fees.',

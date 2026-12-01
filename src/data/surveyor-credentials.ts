@@ -1,6 +1,7 @@
 import type { Locale } from './languages';
 
 export const surveyorCredentialAssets = {
+  iimsGraduateRegisterHref: 'https://www.iims.org.uk/graduate-roll-of-honour/',
   certificate: {
     src: '/images/credentials/aleksandrs-tolkacovs-iims-certificate.pdf',
     previewSrc:
@@ -20,6 +21,8 @@ export const surveyorCredentialCopy = {
       'Aleksandrs Tolkacovs holds the IIMS Professional Qualification in Yacht and Small Craft Marine Surveying. His qualification supports a structured, independent approach to yacht condition assessment, pre-purchase surveys and related marine surveying assignments.',
     certificateAlt: 'IIMS certificate for Aleksandrs Tolkacovs',
     viewCertificate: 'View IIMS Certificate',
+    verifyQualification:
+      'Verify the qualification in the IIMS graduate register',
     certificateDialogTitle: 'IIMS certificate for Aleksandrs Tolkacovs',
     closeCertificate: 'Close certificate',
     openOriginal: 'Open original PDF',
@@ -37,6 +40,8 @@ export const surveyorCredentialCopy = {
       'Aleksandrs Tolkacovs cuenta con la cualificación profesional de IIMS en inspección de yates y embarcaciones menores. Su cualificación respalda un enfoque estructurado e independiente de la evaluación del estado de yates, las inspecciones precompra y otros encargos de inspección naval.',
     certificateAlt: 'Certificado IIMS de Aleksandrs Tolkacovs',
     viewCertificate: 'Ver certificado IIMS',
+    verifyQualification:
+      'Verificar la cualificación en el registro de titulados de IIMS (en inglés)',
     certificateDialogTitle: 'Certificado IIMS de Aleksandrs Tolkacovs',
     closeCertificate: 'Cerrar certificado',
     openOriginal: 'Abrir PDF original',
@@ -53,6 +58,8 @@ export const surveyorCredentialCopy = {
       'Aleksandrs Tolkacovs имеет профессиональную квалификацию IIMS в области сюрвейерских осмотров яхт и маломерных судов. Эта квалификация поддерживает системный и независимый подход к оценке технического состояния яхт, предпокупочным осмотрам и другим сюрвейерским заданиям.',
     certificateAlt: 'Сертификат IIMS Aleksandrs Tolkacovs',
     viewCertificate: 'Посмотреть сертификат IIMS',
+    verifyQualification:
+      'Проверить квалификацию в реестре выпускников IIMS (на английском)',
     certificateDialogTitle: 'Сертификат IIMS Aleksandrs Tolkacovs',
     closeCertificate: 'Закрыть сертификат',
     openOriginal: 'Открыть оригинал в PDF',

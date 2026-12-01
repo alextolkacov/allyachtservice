@@ -1489,6 +1489,28 @@
     gap: 1.35rem;
   }
 
+  .contact-optional-details {
+    border-block: 1px solid rgb(10 29 47 / 15%);
+  }
+
+  .contact-optional-details > summary {
+    align-content: center;
+    min-height: 44px;
+    padding-block: 0.65rem;
+    color: var(--color-navy);
+    cursor: pointer;
+    font-weight: 750;
+  }
+
+  .contact-optional-details > .contact-form-grid {
+    padding-block: 0.5rem 1rem;
+  }
+
+  .estimate-primary-action {
+    display: inline-flex;
+    margin-top: 0.9rem;
+  }
+
   .form-field {
     min-width: 0;
   }
@@ -2452,11 +2474,6 @@
   .related-online-tool p {
     margin: 0.5rem 0 0;
     font-size: 0.95rem;
-  }
-
-  .contact-delivery-estimate .contact-delivery-corridor {
-    grid-template-columns: 1fr;
-    gap: 0.25rem;
   }
 
   .related-services {

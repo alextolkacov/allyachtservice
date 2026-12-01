@@ -48,7 +48,7 @@ interface Props {
   heading: string;
   eyebrow?: string;
   summary: string;
-  heroImage: ServiceImage;
+  heroImage?: ServiceImage;
   socialImageAlt?: string;
   breadcrumbs: readonly BreadcrumbItem[];
   breadcrumbLabel?: string;
@@ -104,8 +104,9 @@ const baseProps = {
   routeId,
   pathname,
   noindex,
-  imagePath: heroImage.src,
-  imageAlt: socialImageAlt ?? heroImage.alt,
+  ...(heroImage
+    ? { imagePath: heroImage.src, imageAlt: socialImageAlt ?? heroImage.alt }
+    : {}),
   ...(structuredData ? { structuredData } : {}),
 };
 ---
@@ -113,16 +114,22 @@ const baseProps = {
 <BaseLayout {...baseProps}>
   <article class:list={['service-page', pageClass]}>
     <header class="service-hero">
-      <img
-        class="service-hero-image"
-        src={heroImage.src}
-        alt={heroImage.alt}
-        width={heroImage.width}
-        height={heroImage.height}
-        loading="eager"
-        fetchpriority="high"
-      />
-      <div class="service-hero-overlay" aria-hidden="true"></div>
+      {
+        heroImage && (
+          <>
+            <img
+              class="service-hero-image"
+              src={heroImage.src}
+              alt={heroImage.alt}
+              width={heroImage.width}
+              height={heroImage.height}
+              loading="eager"
+              fetchpriority="high"
+            />
+            <div class="service-hero-overlay" aria-hidden="true" />
+          </>
+        )
+      }
       <div class="service-hero-content site-container">
         <Breadcrumbs
           items={breadcrumbs}

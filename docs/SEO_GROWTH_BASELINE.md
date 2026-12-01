@@ -1,6 +1,6 @@
 # SEO growth measurement baseline
 
-Last reviewed: 2026-11-30
+Last reviewed: 2026-12-01
 
 ## Provenance
 
@@ -118,6 +118,35 @@ acceptance; business records quality and paid work. Consent rejection, blockers,
 attribution loss, date/timezone differences, repeated visits and anonymisation prevent
 perfect reconciliation. A tracked lead is not necessarily qualified or paid.
 
+## Quotation funnel — Sprint 06
+
+| Metric                     | Measurement                                                                                                                                   |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Calculator visits          | Consented GA4 page views or, for ratios, distinct consented sessions visiting the localized calculator paths                                  |
+| Successful estimates       | `survey_estimate_calculated` / `delivery_estimate_calculated` after an explicit valid calculation; repeated estimates are actions, not people |
+| Quotation CTA interactions | `quote_request_clicked` on a calculator CTA with a current saved estimate; intent only, not a loaded Contact page                             |
+| Contact visits             | Consented page views/sessions for the localized Contact paths; inferred journeys require ordered activity in the same session                 |
+| Accepted enquiries         | Gmail API acceptance through the Contact backend; GA4 `generate_lead` is the consented subset and is not an inbox-delivery count              |
+| Qualified enquiries        | Deduplicated relevant opportunities identified by owner review                                                                                |
+| Paid assignments           | Confirmed paid work in private business records                                                                                               |
+
+No verified GA4 funnel or enquiry count was available for this sprint. The GSC
+November reference above is search visibility, not a conversion baseline. Once
+measurement privacy and property reception are verified, record a complete
+28-day pre-change window if available. If not, designate the first complete
+verified 28 days after release as the baseline and compare it with the next
+28 complete days. Exclude release-day partial data; use the same property,
+timezone, traffic filters, consent rules and service/locale grouping in both.
+Record collection outages and campaign changes. Quote clicks do not have a
+pre-sprint event baseline; compare them only between instrumented windows.
+
+Use ordered, same-session progression and distinct consented sessions for
+conversion ratios (e.g. calculator sessions with a later accepted lead /
+calculator sessions). Do not divide raw events or all inbox messages by GSC
+clicks. Compare backend acceptances, manually verified inbox delivery,
+qualified enquiries and paid work as separate counts. Keep private records
+outside the repository and GA4. See [Sprint 06 review](QUOTATION_CONVERSION_SPRINT_06.md).
+
 ## Monthly record template
 
 - Month/comparison / export date / property / timezone / filters / source hashes:
@@ -132,3 +161,13 @@ perfect reconciliation. A tracked lead is not necessarily qualified or paid.
 Keep one dated monthly record in the owner's reporting location, no complex dashboard
 or public personal enquiry records. [Analytics](ANALYTICS.md) contains the property,
 Key Event and privacy verification checklist.
+
+## Release and local-authority reporting
+
+Extend the monthly record with three small tables; keep the private source records out of this repository:
+
+1. **Search and indexability:** split Google Web Search by canonical locale and intent: home, commercial services, calculators, geographic, Tips, and Buyer Guide. Save priority query/page pairs, device and country context, and a short local query group (e.g. Altea, Alicante, Costa Blanca). Record indexed/selected-canonical status of key routes, relevant changed exclusions and sample-size/filter limits. A missing query row is unknown, not zero.
+2. **Acquisition and conversion:** after verifying property receipt, record consented GA4 sessions by Organic Search, Referral, Direct and relevant Social, and commercial landing visits by locale/service. Report `survey_estimate_calculated`, `delivery_estimate_calculated`, `quote_request_clicked` and `generate_lead` separately. Use same-session, deduplicated numerators for ratios; distinguish quote intent from backend acceptance. If a data filter, consent change or instrumentation change breaks comparability, mark it.
+3. **Private monthly business totals:** use a row per month and service, with accepted website enquiries, qualified survey enquiries, qualified delivery enquiries, quotes issued, confirmed assignments, completed assignments and owner-supplied paid outcomes. Deduplicate privately, note any timing differences, and leave figures unknown until the owner supplies them. The history of outreach or listings only needs date, source, destination, status and aggregate referrals in the owner record.
+
+In the release record, add D+28, D+56 and D+84 from the verified production date, excluding the release-day partial. Compare consecutive complete 28-day windows once Search Console finalizes them. First verify evidence and coverage, then assess useful query-page and referral cohorts, then look for sustained qualified outcomes. Record release overlap, weekly articles, seasonal demand, profile/partner changes, consent or tracking changes and known advertising; observational changes are not proof that one sprint caused the outcome. See [Sprint 10](LOCAL_AUTHORITY_GROWTH_SPRINT_10.md) for the dated evidence and [Release 02](RELEASE_02_READINESS.md) for provider checks.

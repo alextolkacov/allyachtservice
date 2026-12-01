@@ -1,0 +1,25 @@
+---
+import type { LocalizedImage } from '../data/es/types';
+
+type Props = LocalizedImage;
+
+const { src, alt, width, height, caption } = Astro.props;
+---
+
+<figure class="about-profile-image">
+  <img {src} {alt} {width} {height} loading="lazy" decoding="async" />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  figure {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  figcaption {
+    padding: 0.65rem 0.85rem;
+    color: var(--color-ivory);
+    font-size: 0.85rem;
+  }
+</style>

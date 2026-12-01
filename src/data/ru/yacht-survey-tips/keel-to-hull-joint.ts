@@ -177,20 +177,6 @@ export const russianKeelToHullJointArticle = {
       href: '/ru/valuation-damage-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Можно ли доверять блестящему корпусу? Что проверить покупателю',
-      href: '/ru/yacht-survey-tips/shiny-hull',
-    },
-    {
-      label: 'Перед осмотром яхты: какие документы запросить покупателю?',
-      href: '/ru/yacht-survey-tips/documents-before-yacht-survey',
-    },
-    {
-      label: 'Все советы по сюрвейерскому осмотру яхт',
-      href: '/ru/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: 'Покупаете парусную яхту?',
     body: 'Если возможен подъём яхты, независимый предпокупочный осмотр может зафиксировать доступные наблюдения по килю, корпусу и внутренней конструкции в согласованном объёме и при необходимости рекомендовать дополнительную проверку.',

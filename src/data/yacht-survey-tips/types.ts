@@ -10,18 +10,12 @@ export interface SurveyTipsArticle {
   title: string;
   description: string;
   href: string;
-  category: string;
+  category?: string;
   status: string;
   publicationDate: string;
   publicationDateTime: string;
   readingTime: string;
   image: SurveyTipsImage;
-}
-
-export interface SurveyTipsCategory {
-  title: string;
-  description: string;
-  futureArticles: readonly string[];
 }
 
 export interface SurveyTipContentSection {
@@ -56,7 +50,8 @@ export interface SurveyTipArticlePageData {
   metaDescription: string;
   slug: string;
   pathname: string;
-  category: string;
+  /** Retained public metadata for existing articles; omitted to use the taxonomy label. */
+  category?: string;
   status: string;
   publicationDate: string;
   publicationDateTime: string;
@@ -98,7 +93,6 @@ export interface SurveyTipArticlePageData {
     description: string;
     href: string;
   }[];
-  relatedArticles: readonly SurveyTipRelatedLink[];
   finalCta: {
     heading: string;
     body: string;

@@ -1,4 +1,5 @@
 ---
+import RelatedSurveyTips from '../../components/RelatedSurveyTips.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { aboutUsPage } from '../../data/about-us';
 import { deckMoistureSoftSpotsArticle as article } from '../../data/yacht-survey-tips/deck-moisture-soft-spots';
@@ -384,23 +385,11 @@ const articleSchema: StructuredData = {
       </div>
     </section>
 
-    <section
-      class="survey-guide-more-tips"
-      aria-labelledby="more-survey-tips-heading"
-    >
-      <div class="site-container survey-guide-more-tips-inner">
-        <div>
-          <p class="eyebrow">{article.category}</p>
-          <h2 id="more-survey-tips-heading">
-            {article.relatedArticle.title}
-          </h2>
-          <p>{article.relatedArticle.description}</p>
-        </div>
-        <a class="button button-navy" href={article.relatedArticle.href}>
-          {article.relatedArticle.label}
-        </a>
-      </div>
-    </section>
+    <RelatedSurveyTips
+      locale="en"
+      slug={article.slug}
+      headingId="more-survey-tips-heading"
+    />
 
     <section
       class="survey-guide-final-cta"

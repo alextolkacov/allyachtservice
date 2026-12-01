@@ -1408,7 +1408,7 @@ if (existsSync(distDirectory)) {
   const spanishHub = getBuiltPage('/es/yacht-survey-tips');
   const latestSection =
     spanishHub.match(
-      /survey-tips-latest-section[\s\S]*?survey-tips-categories-section/u,
+      /survey-tips-latest-section[\s\S]*?survey-tips-trust-section/u,
     )?.[0] ?? '';
   const hatchTitle = 'Escotillas y portillos: siga el recorrido del agua';
   const winchTitle = 'Winches del yate: más allá del tambor';
@@ -1449,8 +1449,8 @@ if (existsSync(distDirectory)) {
       spanishHub.indexOf('survey-tips-introduction') <
         spanishHub.indexOf('survey-tips-latest-section') &&
       spanishHub.indexOf('survey-tips-latest-section') <
-        spanishHub.indexOf('survey-tips-categories-section'),
-    'The Spanish Latest Articles section must follow the introduction and precede Knowledge Areas.',
+        spanishHub.indexOf('survey-tips-trust-section'),
+    'The Spanish Latest Articles section must follow the introduction and precede the professional perspective.',
   );
   assert(
     latestSection.indexOf(liferaftTitle) >= 0 &&
@@ -1597,7 +1597,7 @@ if (existsSync(distDirectory)) {
   const englishHub = getBuiltPage('/yacht-survey-tips');
   const englishLatestSection =
     englishHub.match(
-      /survey-tips-latest-section[\s\S]*?survey-tips-categories-section/u,
+      /survey-tips-latest-section[\s\S]*?survey-tips-trust-section/u,
     )?.[0] ?? '';
   assert(
     !englishHub.includes('survey-tips-featured-section') &&
@@ -1605,7 +1605,7 @@ if (existsSync(distDirectory)) {
       englishHub.indexOf('survey-tips-introduction') <
         englishHub.indexOf('survey-tips-latest-section') &&
       englishHub.indexOf('survey-tips-latest-section') <
-        englishHub.indexOf('survey-tips-categories-section') &&
+        englishHub.indexOf('survey-tips-trust-section') &&
       englishLatestSection.indexOf('Yacht Liferaft Checks Before Purchase') >=
         0 &&
       englishLatestSection.indexOf('Yacht Liferaft Checks Before Purchase') <

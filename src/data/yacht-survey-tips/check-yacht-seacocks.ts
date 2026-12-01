@@ -134,20 +134,6 @@ export const checkYachtSeacocksArticle = {
       href: '/buyer-representation',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Check the Steering Before You Trust It',
-      href: '/yacht-survey-tips/check-yacht-steering',
-    },
-    {
-      label: 'Can You Trust a Shiny Hull?',
-      href: '/yacht-survey-tips/shiny-hull',
-    },
-    {
-      label: 'All Yacht Survey Tips',
-      href: '/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: 'Buying a Used Yacht?',
     body: 'A professional pre-purchase survey can help identify visible defects in accessible seacocks, hoses, clamps and other onboard systems before they become expensive surprises.',

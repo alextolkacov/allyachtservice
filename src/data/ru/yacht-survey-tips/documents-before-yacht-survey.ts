@@ -154,20 +154,6 @@ export const russianDocumentsBeforeYachtSurveyArticle = {
       href: '/ru/buyer-representation',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Опоры двигателя на яхте: на что обратить внимание',
-      href: '/ru/yacht-survey-tips/yacht-engine-mounts',
-    },
-    {
-      label: 'Что рассказывает противообрастающее покрытие',
-      href: '/ru/yacht-survey-tips/antifouling-tells-a-story',
-    },
-    {
-      label: 'Все советы по сюрвейерскому осмотру яхт',
-      href: '/ru/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: 'Готовитесь к покупке яхты?',
     body: 'Если вы организуете предпокупочный осмотр, заранее собранные записи помогут сформулировать полезные вопросы и эффективнее провести проверку в согласованном объёме.',

@@ -223,17 +223,6 @@ export const propellerShaftInspectionArticle = {
       href: '/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Engine Mounts: Small Parts, Expensive Consequences',
-      href: '/yacht-survey-tips/yacht-engine-mounts',
-    },
-    {
-      label: 'Before the Survey, Ask for the Documents',
-      href: '/yacht-survey-tips/documents-before-yacht-survey',
-    },
-    { label: 'All Yacht Survey Tips', href: '/yacht-survey-tips' },
-  ],
   finalCta: {
     heading: 'Planning to Buy a Yacht in Spain or the Mediterranean?',
     body: 'All Yacht Service provides independent pre-purchase surveys. Accessible propulsion components can be examined during haul-out and sea trial where included in the agreed scope; concerns may warrant a specialist follow-up.',

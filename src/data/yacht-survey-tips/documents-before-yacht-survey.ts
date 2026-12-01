@@ -151,17 +151,6 @@ export const documentsBeforeYachtSurveyArticle = {
       href: '/buyer-representation',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Engine Mounts on Yachts: Warning Signs Buyers Should Look For',
-      href: '/yacht-survey-tips/yacht-engine-mounts',
-    },
-    {
-      label: 'Antifouling Tells a Story: What Used-Yacht Buyers Should Check',
-      href: '/yacht-survey-tips/antifouling-tells-a-story',
-    },
-    { label: 'All Yacht Survey Tips', href: '/yacht-survey-tips' },
-  ],
   finalCta: {
     heading: 'Preparing to Buy a Yacht?',
     body: 'If you are arranging a pre-purchase survey, gathering the available records in advance can help frame useful questions and support an efficient inspection within the agreed scope.',

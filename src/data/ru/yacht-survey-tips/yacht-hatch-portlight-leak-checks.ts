@@ -211,20 +211,6 @@ export const russianYachtHatchPortlightLeakChecksArticle = {
       href: '/ru/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Влага и мягкие участки палубы',
-      href: '/ru/yacht-survey-tips/deck-moisture-soft-spots',
-    },
-    {
-      label: 'До осмотра запросите документы',
-      href: '/ru/yacht-survey-tips/documents-before-yacht-survey',
-    },
-    {
-      label: 'Все советы по сюрвейерскому осмотру яхт',
-      href: '/ru/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: 'Планируете купить яхту в Испании или Средиземноморье?',
     body: 'All Yacht Service проводит независимые предпокупочные сюрвейерские осмотры. Согласованная проверка может включать доступные люки, иллюминаторы, прилегающую палубу и признаки попадания воды.',

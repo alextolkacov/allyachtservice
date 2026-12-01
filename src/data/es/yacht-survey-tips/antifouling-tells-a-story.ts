@@ -168,20 +168,6 @@ export const spanishAntifoulingTellsAStoryArticle = {
       href: '/es/valuation-damage-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: '¿Casco brillante? Mire con más atención',
-      href: '/es/yacht-survey-tips/shiny-hull',
-    },
-    {
-      label: 'No ignore los pasacascos y válvulas de fondo',
-      href: '/es/yacht-survey-tips/check-yacht-seacocks',
-    },
-    {
-      label: 'Todos los consejos para la inspección de yates',
-      href: '/es/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: '¿Va a comprar un yate usado en España?',
     body: 'All Yacht Service realiza inspecciones precompra independientes en la Costa Blanca y en toda España. Se aceptan encargos en el Mediterráneo, con gastos de desplazamiento adicionales cuando corresponda. Los informes se entregan normalmente en un plazo de 48 horas en inglés; las traducciones profesionales están disponibles con un coste adicional.',

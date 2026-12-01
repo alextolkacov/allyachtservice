@@ -150,20 +150,6 @@ export const russianStandingRiggingWarningSignsArticle = {
       href: '/ru/insurance-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Коррозия в электрооборудовании яхты',
-      href: '/ru/yacht-survey-tips/yacht-electrical-corrosion',
-    },
-    {
-      label: 'Проверьте рулевое управление, прежде чем ему доверять',
-      href: '/ru/yacht-survey-tips/check-yacht-steering',
-    },
-    {
-      label: 'Все советы по сюрвейерскому осмотру яхт',
-      href: '/ru/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: 'Покупаете подержанную парусную яхту?',
     body: 'Независимый предпокупочный осмотр позволяет оценить доступный такелаж и связанные с ним конструкции в контексте общего состояния яхты, зафиксировать ограничения и при необходимости рекомендовать специализированное исследование.',

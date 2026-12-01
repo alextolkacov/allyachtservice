@@ -193,20 +193,6 @@ export const russianYachtLiferaftChecksBeforePurchaseArticle = {
       href: '/ru/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Какие документы запросить до осмотра яхты',
-      href: '/ru/yacht-survey-tips/documents-before-yacht-survey',
-    },
-    {
-      label: 'Подготовка к предпокупочным ходовым испытаниям',
-      href: '/ru/yacht-survey-tips/plan-pre-purchase-yacht-sea-trial',
-    },
-    {
-      label: 'Все советы по осмотру яхт',
-      href: '/ru/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: 'Планируете купить яхту в Испании или Средиземноморье?',
     body: 'All Yacht Service проводит независимые предпокупочные сюрвейерские осмотры яхт. Доступ к оборудованию безопасности и документам на него можно включить в согласованный объём работ.',

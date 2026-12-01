@@ -211,20 +211,6 @@ export const spanishYachtHatchPortlightLeakChecksArticle = {
       href: '/es/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Humedad y zonas blandas en la cubierta',
-      href: '/es/yacht-survey-tips/deck-moisture-soft-spots',
-    },
-    {
-      label: 'Antes de la inspección, solicite los documentos',
-      href: '/es/yacht-survey-tips/documents-before-yacht-survey',
-    },
-    {
-      label: 'Todos los consejos para la inspección de yates',
-      href: '/es/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: '¿Está pensando en comprar un yate en España o el Mediterráneo?',
     body: 'All Yacht Service realiza inspecciones precompra independientes. El alcance acordado puede incluir escotillas, portillos, zonas próximas de la cubierta e indicios de entrada de agua que sean accesibles.',

@@ -1,6 +1,6 @@
 ---
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import SurveyArticleCard from '../components/SurveyArticleCard.astro';
+import SurveyTipArchive from '../components/SurveyTipArchive.astro';
 import { yachtSurveyTipsPage as page } from '../data/yacht-survey-tips';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
@@ -99,61 +99,7 @@ const webPageSchema: StructuredData = {
       </div>
     </section>
 
-    <section
-      class="survey-tips-section survey-tips-latest-section"
-      aria-labelledby="latest-survey-articles-heading"
-    >
-      <div class="site-container">
-        <div class="survey-tips-section-heading">
-          <p class="eyebrow">Recently published</p>
-          <h2 id="latest-survey-articles-heading">
-            Latest Yacht Survey Articles
-          </h2>
-        </div>
-        <div class="survey-article-grid">
-          {
-            page.latestArticles.map((article) => (
-              <SurveyArticleCard {...article} />
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
-    <section
-      class="survey-tips-section survey-tips-categories-section"
-      aria-labelledby="survey-categories-heading"
-    >
-      <div class="site-container">
-        <div class="survey-tips-section-heading">
-          <p class="eyebrow">Knowledge areas</p>
-          <h2 id="survey-categories-heading">Explore Yacht Survey Topics</h2>
-          <p>
-            Browse practical guidance by vessel area, onboard system or stage of
-            the survey process.
-          </p>
-        </div>
-        <div class="survey-category-grid">
-          {
-            page.categories.map((category, index) => (
-              <article class="survey-category-card">
-                <p class="survey-category-number" aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </p>
-                <h3>{category.title}</h3>
-                <p>{category.description}</p>
-                <h4>Planned guides</h4>
-                <ul>
-                  {category.futureArticles.map((article) => (
-                    <li>{article}</li>
-                  ))}
-                </ul>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-    </section>
+    <SurveyTipArchive locale="en" />
 
     <section
       class="survey-tips-trust-section"

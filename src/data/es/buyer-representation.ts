@@ -243,8 +243,14 @@ export const spanishBuyerRepresentationPage = {
         },
         {
           type: 'paragraph',
-          content:
-            'La asistencia la presta Aleksandrs Tolkacovs, Inspector naval de yates y embarcaciones menores certificado por IIMS y capitán titulado, con más de 20 años de experiencia en ingeniería, control de calidad y gestión.',
+          content: [
+            'La asistencia la presta ',
+            {
+              text: 'Aleksandrs Tolkacovs',
+              href: '/es/about-us#perfil-profesional',
+            },
+            ', inspector naval de yates y embarcaciones menores certificado por IIMS y capitán titulado, con más de 20 años de experiencia en ingeniería, control de calidad y gestión.',
+          ],
         },
         {
           type: 'paragraph',

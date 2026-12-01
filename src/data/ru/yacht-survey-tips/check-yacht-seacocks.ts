@@ -137,20 +137,6 @@ export const russianCheckYachtSeacocksArticle = {
       href: '/ru/buyer-representation',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Проверьте рулевое управление, прежде чем ему доверять',
-      href: '/ru/yacht-survey-tips/check-yacht-steering',
-    },
-    {
-      label: 'Можно ли доверять блестящему корпусу?',
-      href: '/ru/yacht-survey-tips/shiny-hull',
-    },
-    {
-      label: 'Все советы по сюрвейерскому осмотру яхт',
-      href: '/ru/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: 'Покупаете подержанную яхту?',
     body: 'Профессиональный предпокупочный осмотр помогает выявить видимые дефекты доступных кингстонов, шлангов, хомутов и других бортовых систем до того, как они станут дорогостоящим сюрпризом.',

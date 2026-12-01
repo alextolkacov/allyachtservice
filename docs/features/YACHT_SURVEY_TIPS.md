@@ -1,6 +1,6 @@
 # Yacht Survey Tips
 
-Last reviewed: 2026-09-02
+Last reviewed: 2026-12-01
 
 ## Purpose
 
@@ -9,7 +9,7 @@ Yacht Survey Tips is a professional educational knowledge centre derived from Al
 ## Current architecture
 
 - Shared types: [`src/data/yacht-survey-tips/types.ts`](../../src/data/yacht-survey-tips/types.ts).
-- English hub/order: [`src/data/yacht-survey-tips.ts`](../../src/data/yacht-survey-tips.ts).
+- Hub metadata and editorial copy: [EN](../../src/data/yacht-survey-tips.ts), [ES](../../src/data/es/yacht-survey-tips.ts) and [RU](../../src/data/ru/yacht-survey-tips.ts).
 - One English typed article module per slug: [`src/data/yacht-survey-tips`](../../src/data/yacht-survey-tips).
 - Parallel Spanish/Russian hub and article modules: [`src/data/es`](../../src/data/es) and [`src/data/ru`](../../src/data/ru).
 - Explicit localized Astro routes: English, [`src/pages/es/yacht-survey-tips`](../../src/pages/es/yacht-survey-tips) and [`src/pages/ru/yacht-survey-tips`](../../src/pages/ru/yacht-survey-tips).
@@ -18,7 +18,13 @@ Yacht Survey Tips is a professional educational knowledge centre derived from Al
 - Original infographic assets: [`public/images/yacht-survey-tips`](../../public/images/yacht-survey-tips).
 - Route equivalents: [`src/data/navigation.ts`](../../src/data/navigation.ts).
 
-The hub arrays are the visible archive order and must remain newest first in EN/ES/RU. Article/page counts are not an architectural invariant.
+[`survey-tip-catalogue.ts`](../../src/data/survey-tip-catalogue.ts) derives archive membership from published weekly route groups in `translatedRoutes`, resolves the typed localized article by slug and sorts by its recorded publication date, newest first (slug breaks a same-date tie). No hub arrays or fixed article totals to maintain.
+
+[`survey-tip-taxonomy.ts`](../../src/data/survey-tip-taxonomy.ts) supplies one language-neutral primary category per slug, its localized labels and descriptions, and optional editorial recommendation slugs. Keep new categories to real reader needs. Use a short curated list for cross-topic links; otherwise the shared related block suggests up to three other articles in the same topic. The optional buyer-guide link is not a second primary category. Existing article/category metadata is preserved; new modules may omit the historical `category` label in both article and card to use the taxonomy automatically.
+
+The [shared archive](../../src/components/SurveyTipArchive.astro) emits all cards as static HTML. A small enhancement enables native radio controls, selected/focus states, a topic description and a localized live count. Without JavaScript the archive and all links remain usable. Filters do not use URL parameters, send events or create sitemap entries.
+
+The localized [buyer guide](../../src/pages/pre-purchase-yacht-survey-guide.astro) is an evergreen educational page, not a Tuesday tip or service page. It lives outside the weekly path namespace, uses WebPage/BreadcrumbList and the existing Person/Business references, and is linked compactly in the hub and on selected preparation tips. See the [Sprint 09 review](../SURVEY_TIPS_CONTENT_ARCHITECTURE_SPRINT_09.md) for the audited inventory, editorial backlog and measurement.
 
 ## Weekly article workflow
 
@@ -29,7 +35,7 @@ The hub arrays are the visible archive order and must remain newest first in EN/
 5. Use the same lowercase ASCII slug across EN/ES/RU under the Survey Tips path.
 6. Add three typed article data modules and three explicit Astro routes.
 7. Add the route group to `translatedRoutes` only after all three pages exist.
-8. Add all hub cards at the front of their `latestArticles` arrays in matching newest-first order.
+8. Add one slug/classification to the shared taxonomy. Use the same authoritative publication date in each article and card. Add related slugs only when useful; the archive and topic controls need no manual edits.
 9. Store the original infographic under the article asset folder without re-creating or cropping its content. Record real dimensions.
 10. Add localized image alt text, caption/social alt text, title, description and metadata.
 11. Reuse the shared Article/WebPage/Business/Person schema architecture and visible Breadcrumbs.
@@ -84,4 +90,4 @@ Fix spacing in the shared component, never with article-specific padded strings.
 
 ## Validation and delivery report
 
-Run the Survey Tip, EN/ES/RU, image, schema, sitemap, route/link, type, lint, format and both indexability build checks described in [Testing and Quality](../TESTING_AND_QUALITY.md). Final handoff should state title, slug, publication date, routes, files, original image path/dimensions, archive position, canonical/hreflang/schema/sitemap result, test results and whether any commit/push/deployment occurred.
+Run `npm run check:survey-tips` against the built site plus the EN/ES/RU, image, schema, sitemap, route/link, type, lint, format and both indexability build checks described in [Testing and Quality](../TESTING_AND_QUALITY.md). Final handoff should state title, slug, publication date, routes, files, original image path/dimensions and credit, archive/topic and related placement, canonical/hreflang/schema/sitemap result, test results and whether any commit/push/deployment occurred.

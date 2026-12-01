@@ -3,6 +3,7 @@ import { serviceLimits } from '../data/service-limits';
 import { aboutUsPage } from '../data/about-us';
 import { legalConfig } from '../data/legal';
 import { siteConfig } from '../data/site';
+import AboutProfileImage from '../components/AboutProfileImage.astro';
 import SurveyorCredentials from '../components/SurveyorCredentials.astro';
 import ServiceLayout from '../layouts/ServiceLayout.astro';
 import {
@@ -88,7 +89,10 @@ const personSchema: StructuredData = {
     </p>
   </section>
 
-  <section aria-labelledby="professional-profile-heading">
+  <section
+    id="aleksandrs-tolkacovs"
+    aria-labelledby="professional-profile-heading"
+  >
     <h2 id="professional-profile-heading">Aleksandrs Tolkacovs</h2>
     <div class="about-profile-grid">
       <div class="about-profile-copy">
@@ -97,9 +101,8 @@ const personSchema: StructuredData = {
           Yacht and Small Craft Marine Surveyor and licensed captain.
         </p>
         <p>
-          His professional background combines practical yacht operation with
-          more than 20 years of experience in engineering, quality assurance and
-          management.
+          His technical career spans more than 20 years in engineering, quality
+          assurance and management.
         </p>
         <p>
           This combination supports a structured approach to inspections, defect
@@ -118,24 +121,14 @@ const personSchema: StructuredData = {
           participation.
         </p>
       </div>
-      <figure class="about-profile-image">
-        <img
-          src={aboutUsPage.profileImage.src}
-          alt={aboutUsPage.profileImage.alt}
-          width={aboutUsPage.profileImage.width}
-          height={aboutUsPage.profileImage.height}
-          loading="lazy"
-        />
-      </figure>
+      <AboutProfileImage {...aboutUsPage.profileImage} />
     </div>
   </section>
 
   <SurveyorCredentials locale="en" variant="full" />
 
   <section aria-labelledby="qualifications-heading">
-    <h2 id="qualifications-heading">
-      Qualifications and Professional Background
-    </h2>
+    <h2 id="qualifications-heading">Technical and Maritime Background</h2>
     <div class="inspection-grid">
       {
         aboutUsPage.qualifications.map((item) => (
@@ -183,6 +176,16 @@ const personSchema: StructuredData = {
       Surveying is normally non-destructive and limited to areas, systems and
       equipment that are safely accessible at the time of inspection. No survey
       can guarantee that every existing defect will be identified.
+    </p>
+    <p>
+      <a
+        class="text-arrow-link"
+        href="/pre-purchase-survey#survey-report-heading"
+      >
+        See what a pre-purchase survey report covers <span aria-hidden="true"
+          >→</span
+        >
+      </a>
     </p>
   </section>
 

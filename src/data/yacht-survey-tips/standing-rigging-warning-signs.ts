@@ -147,20 +147,6 @@ export const standingRiggingWarningSignsArticle = {
       href: '/insurance-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Electrical Corrosion on Yachts',
-      href: '/yacht-survey-tips/yacht-electrical-corrosion',
-    },
-    {
-      label: 'Check the Steering Before You Trust It',
-      href: '/yacht-survey-tips/check-yacht-steering',
-    },
-    {
-      label: 'All Yacht Survey Tips',
-      href: '/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: 'Buying a Used Sailing Yacht?',
     body: 'An independent pre-purchase yacht survey can assess accessible rigging and associated structure within the wider condition of the yacht, identify limitations and recommend specialist investigation where appropriate.',

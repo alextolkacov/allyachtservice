@@ -1,0 +1,179 @@
+---
+import type { Locale } from '../data/languages';
+import { getRequiredRoutePath } from '../data/navigation';
+import {
+  alicanteFacilities,
+  alicanteSurveyCopy,
+} from '../data/yacht-surveyor-alicante';
+import { siteConfig } from '../data/site';
+import { spanishFooter, russianFooter } from '../i18n/footer';
+import ServiceLayout from '../layouts/ServiceLayout.astro';
+import { createContactHref } from '../utils/contact';
+import {
+  businessEntityId,
+  createServiceSchema,
+  surveyorEntityId,
+  toAbsoluteUrl,
+  type StructuredData,
+} from '../utils/seo';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = alicanteSurveyCopy[locale];
+const routeId = 'yachtSurveyorAlicante';
+const pathname = getRequiredRoutePath(routeId, locale);
+const pageUrl = toAbsoluteUrl(pathname);
+const calculatorHref = getRequiredRoutePath(
+  'prePurchaseSurveyCalculator',
+  locale,
+);
+const quoteHref = createContactHref({ locale, service: 'pre-purchase-survey' });
+const profileAnchor =
+  locale === 'es' ? 'perfil-profesional' : 'aleksandrs-tolkacovs';
+const address =
+  locale === 'es'
+    ? spanishFooter.address
+    : locale === 'ru'
+      ? russianFooter.address
+      : siteConfig.address.lines;
+const service = createServiceSchema({
+  name: copy.heading,
+  serviceType: copy.serviceType,
+  pathname,
+  description: copy.description,
+  areaServed: ['Alicante', 'Costa Blanca'],
+});
+const pageSchema: StructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${pageUrl}#page`,
+  url: pageUrl,
+  name: copy.heading,
+  description: copy.description,
+  inLanguage: locale,
+  about: { '@id': businessEntityId },
+  mainEntity: { '@id': `${pageUrl}#service` },
+  mentions: { '@id': surveyorEntityId },
+};
+---
+
+<ServiceLayout
+  {locale}
+  {routeId}
+  {pathname}
+  title={copy.title}
+  description={copy.description}
+  heading={copy.heading}
+  summary={copy.summary}
+  breadcrumbs={[
+    { label: copy.home, href: getRequiredRoutePath('home', locale) },
+    { label: copy.breadcrumb, href: pathname },
+  ]}
+  breadcrumbLabel={copy.breadcrumbLabel}
+  primaryCta={{ label: copy.quote, href: quoteHref }}
+  secondaryCta={{ label: copy.calculator, href: calculatorHref }}
+  structuredData={[pageSchema, service]}
+>
+  <section aria-labelledby="office-heading">
+    <h2 id="office-heading">{copy.officeHeading}</h2>
+    <p>{copy.office}</p>
+    <address class="mt-4 not-italic">
+      {address.map((line) => <span class="block">{line}</span>)}
+    </address>
+    <p class="mt-4">{copy.surveyor}</p>
+    <p>
+      <a
+        class="text-arrow-link"
+        href={`${getRequiredRoutePath('aboutUs', locale)}#${profileAnchor}`}
+      >
+        {copy.profile}
+        <span aria-hidden="true">→</span>
+      </a>
+    </p>
+  </section>
+
+  <section aria-labelledby="yards-heading">
+    <h2 id="yards-heading">{copy.yardsHeading}</h2>
+    <p>{copy.yards}</p>
+    <ul class="service-check-list" role="list">
+      {
+        alicanteFacilities.map((facility, index) => {
+          const href =
+            locale === 'es' && 'es' in facility.official
+              ? facility.official.es
+              : facility.official.en;
+          return (
+            <li>
+              <a class="underline underline-offset-4" href={href}>
+                {facility.name}
+              </a>
+              : {copy.facilities[index]}
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="arrangements-heading">
+    <h2 id="arrangements-heading">{copy.arrangementsHeading}</h2>
+    <ol class="list-decimal space-y-3 ps-6">
+      {copy.arrangements.map((step) => <li>{step}</li>)}
+    </ol>
+    <p class="mt-4">
+      <a
+        class="text-arrow-link"
+        href={getRequiredRoutePath('prePurchaseSurvey', locale)}
+      >
+        {copy.service}
+        <span aria-hidden="true">→</span>
+      </a>
+    </p>
+    <div class="service-note mt-5">
+      <p>{copy.otherSurveyTypes}</p>
+      <ul class="mt-2 list-disc ps-5">
+        <li>
+          <a
+            class="underline underline-offset-4"
+            href={getRequiredRoutePath('insuranceSurvey', locale)}
+            >{copy.insurance}</a
+          >
+        </li>
+        <li>
+          <a
+            class="underline underline-offset-4"
+            href={getRequiredRoutePath('valuationDamageSurvey', locale)}
+            >{copy.valuation}</a
+          >
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="quote-heading">
+    <h2 id="quote-heading">{copy.quoteHeading}</h2>
+    <p>{copy.quoteDetails}</p>
+    <p>{copy.estimate}</p>
+    <p>
+      <a class="button button-outline-navy" href={quoteHref}>{copy.quote}</a>
+    </p>
+  </section>
+
+  <section aria-labelledby="questions-heading">
+    <h2 id="questions-heading">{copy.questionsHeading}</h2>
+    <h3>{copy.berthQuestion}</h3>
+    <p class="mt-2">{copy.berthAnswer}</p>
+    <p class="mt-4">
+      <a
+        class="text-arrow-link"
+        href={getRequiredRoutePath('planPrePurchaseYachtSeaTrial', locale)}
+      >
+        {copy.seaTrialTip}
+        <span aria-hidden="true">→</span>
+      </a>
+    </p>
+  </section>
+</ServiceLayout>

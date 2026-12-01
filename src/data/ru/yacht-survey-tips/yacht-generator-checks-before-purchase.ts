@@ -207,17 +207,6 @@ export const russianYachtGeneratorChecksBeforePurchaseArticle = {
       href: '/ru/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Опоры двигателя: на что обратить внимание',
-      href: '/ru/yacht-survey-tips/yacht-engine-mounts',
-    },
-    {
-      label: 'Перед осмотром запросите документы на яхту',
-      href: '/ru/yacht-survey-tips/documents-before-yacht-survey',
-    },
-    { label: 'Все советы по осмотру яхт', href: '/ru/yacht-survey-tips' },
-  ],
   finalCta: {
     heading: 'Планируете покупку яхты в Испании или Средиземноморье?',
     body: 'All Yacht Service проводит независимые предпокупочные сюрвейерские осмотры. Согласованное задание может включать доступные части генератора, документы и безопасную демонстрацию; при необходимости рекомендуются специалисты.',

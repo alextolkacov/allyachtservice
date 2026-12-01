@@ -3,6 +3,7 @@ import type { Locale } from './languages';
 export type RouteId =
   | 'home'
   | 'prePurchaseSurvey'
+  | 'yachtSurveyorAlicante'
   | 'prePurchaseSurveyCalculator'
   | 'yachtDeliveryCalculator'
   | 'insuranceSurvey'
@@ -13,6 +14,7 @@ export type RouteId =
   | 'yachtDelivery'
   | 'yachtsForSale'
   | 'yachtSurveyTips'
+  | 'prePurchaseYachtSurveyGuide'
   | 'yachtLiferaftChecksBeforePurchase'
   | 'yachtWinchChecksBeforePurchase'
   | 'yachtAnchoringGearBeforePurchase'
@@ -55,6 +57,11 @@ export const translatedRoutes: Record<
     en: '/pre-purchase-survey',
     es: '/es/pre-purchase-survey',
     ru: '/ru/pre-purchase-survey',
+  },
+  yachtSurveyorAlicante: {
+    en: '/yacht-surveyor-alicante',
+    es: '/es/yacht-surveyor-alicante',
+    ru: '/ru/yacht-surveyor-alicante',
   },
   prePurchaseSurveyCalculator: {
     en: '/pre-purchase-survey-calculator',
@@ -105,6 +112,11 @@ export const translatedRoutes: Record<
     en: '/yacht-survey-tips',
     es: '/es/yacht-survey-tips',
     ru: '/ru/yacht-survey-tips',
+  },
+  prePurchaseYachtSurveyGuide: {
+    en: '/pre-purchase-yacht-survey-guide',
+    es: '/es/pre-purchase-yacht-survey-guide',
+    ru: '/ru/pre-purchase-yacht-survey-guide',
   },
   yachtLiferaftChecksBeforePurchase: {
     en: '/yacht-survey-tips/yacht-liferaft-checks-before-purchase',

@@ -140,16 +140,6 @@ export const russianCheckYachtSteeringArticle = {
       href: '/ru/valuation-damage-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Не игнорируйте кингстоны яхты',
-      href: '/ru/yacht-survey-tips/check-yacht-seacocks',
-    },
-    {
-      label: 'Все советы по сюрвейерскому осмотру яхт',
-      href: '/ru/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: 'Покупаете подержанную яхту?',
     body: 'All Yacht Service проводит независимые предпокупочные осмотры и ходовые испытания, чтобы помочь покупателям понять состояние судна до принятия окончательного решения. Задания выполняются на Коста-Бланке и по всей Испании; работы в Средиземноморье доступны с учётом объёма задания и возможных транспортных расходов.',

@@ -194,13 +194,6 @@ export const russianYachtAnchoringGearBeforePurchaseArticle = {
       href: '/ru/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Документы, которые стоит запросить перед осмотром яхты',
-      href: '/ru/yacht-survey-tips/documents-before-yacht-survey',
-    },
-    { label: 'Все советы по осмотру яхт', href: '/ru/yacht-survey-tips' },
-  ],
   finalCta: {
     heading: 'Планируете купить яхту в Испании или Средиземноморье?',
     body: 'All Yacht Service проводит независимые предпокупочные сюрвейерские осмотры. Доступ к якорному устройству и безопасную демонстрацию можно включить в согласованный объём работ.',

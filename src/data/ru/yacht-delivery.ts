@@ -18,6 +18,17 @@ const sections: readonly LocalizedSection[] = [
         content:
           'Каждое задание начинается с оценки яхты, маршрута, сезона, экипажа, документов, технической готовности и безопасных погодных окон.',
       },
+      {
+        type: 'paragraph',
+        content: [
+          'О практическом опыте управления парусными и моторными яхтами: ',
+          {
+            text: 'профиль капитана Aleksandrs Tolkacovs',
+            href: '/ru/about-us#aleksandrs-tolkacovs',
+          },
+          '.',
+        ],
+      },
     ],
   },
   {

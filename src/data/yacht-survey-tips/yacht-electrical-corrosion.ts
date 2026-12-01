@@ -136,20 +136,6 @@ export const yachtElectricalCorrosionArticle = {
       href: '/buyer-representation',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Do Not Ignore Yacht Seacocks',
-      href: '/yacht-survey-tips/check-yacht-seacocks',
-    },
-    {
-      label: 'Check the Steering Before You Trust It',
-      href: '/yacht-survey-tips/check-yacht-steering',
-    },
-    {
-      label: 'All Yacht Survey Tips',
-      href: '/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: 'Buying or Insuring a Yacht?',
     body: 'All Yacht Service provides independent pre-purchase and insurance condition surveys to help clients understand visible concerns across a yacht’s accessible systems before making important decisions.',

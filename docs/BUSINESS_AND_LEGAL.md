@@ -36,7 +36,7 @@ Use only approved professional descriptions and separate a professional role fro
 ### Current factual value
 
 - Aleksandrs Tolkacovs is presented as an **IIMS-Certified Yacht and Small Craft Marine Surveyor and Licensed Captain**.
-- The site also records a Yacht & Small Craft Professional Qualification.
+- The yacht and small craft credential is the Professional Qualification recorded by IIMS, not a second award.
 - Current public company context identifies him as Chief Operating Officer of Premium Yachts Spain.
 
 The IIMS qualification and its supporting certificate belong to Aleksandrs personally. The full credential evidence is presented on the localized About pages, while relevant survey-service pages may use the compact [`SurveyorCredentials`](../src/components/SurveyorCredentials.astro) presentation. Never describe the trading brand or legal operator as IIMS-certified, and never imply IIMS endorsement of the business or a guaranteed survey outcome.
@@ -46,6 +46,8 @@ personal `professionalDescription` remains separate. Do not reuse a person's
 qualification as the company's own certification or licensed role.
 
 Do not describe him as statutory administrator or legal representative unless verified and approved. Do not describe IIMS as a Spanish regulator or imply that IIMS certification makes every survey legally mandatory.
+
+See the [Sprint 07 evidence inventory](TRUST_PROFESSIONAL_EVIDENCE_SPRINT_07.md#verified-claims-and-evidence-inventory) for issuer verification, approved public assets and material still awaiting approval.
 
 ## Independence and conflicts
 

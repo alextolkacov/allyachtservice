@@ -303,13 +303,6 @@ export const deckMoistureSoftSpotsArticle = {
       href: '/valuation-damage-survey',
     },
   ],
-  relatedArticle: {
-    title: 'More Yacht Survey Tips',
-    description:
-      'Browse practical guidance about yacht condition, common defects and survey preparation.',
-    label: 'View all Yacht Survey Tips',
-    href: '/yacht-survey-tips',
-  },
   finalCta: {
     heading: 'Buying a Yacht With Suspected Deck Moisture?',
     body: 'All Yacht Service can inspect the yacht’s accessible deck structure, fittings and related areas as part of an agreed pre-purchase survey scope. Send us the yacht details and location to discuss the inspection.',

@@ -151,7 +151,7 @@ for (const [slug] of services) {
 }
 assert.ok(
   readFileSync(resolve(root, 'src/i18n/contact.ts'), 'utf8').includes(
-    'Gracias. Hemos recibido su consulta y responderemos lo antes posible.',
+    'Gracias. Su consulta se ha enviado. Revisaremos los datos y nos pondremos en contacto con usted para comentar los próximos pasos.',
   ),
 );
 log(

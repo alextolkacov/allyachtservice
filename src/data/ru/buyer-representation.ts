@@ -49,6 +49,17 @@ const sections: readonly LocalizedSection[] = [
       },
       {
         type: 'paragraph',
+        content: [
+          'О профессиональном опыте и квалификации: ',
+          {
+            text: 'профиль Aleksandrs Tolkacovs',
+            href: '/ru/about-us#aleksandrs-tolkacovs',
+          },
+          '.',
+        ],
+      },
+      {
+        type: 'paragraph',
         style: 'note',
         content:
           'Точный объём согласовывается письменно. Услуга не является брокерской, юридической, налоговой или финансовой консультацией и не гарантирует успешную сделку, снижение цены или отсутствие дефектов.',

@@ -154,20 +154,6 @@ export const spanishDocumentsBeforeYachtSurveyArticle = {
       href: '/es/buyer-representation',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Soportes del motor de un yate: señales que conviene revisar',
-      href: '/es/yacht-survey-tips/yacht-engine-mounts',
-    },
-    {
-      label: 'El antiincrustante cuenta una historia',
-      href: '/es/yacht-survey-tips/antifouling-tells-a-story',
-    },
-    {
-      label: 'Todos los consejos sobre inspección de yates',
-      href: '/es/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: '¿Está preparando la compra de un yate?',
     body: 'Si va a organizar una inspección precompra, reunir con antelación los registros disponibles ayuda a formular preguntas útiles y favorece una revisión eficiente dentro del alcance acordado.',

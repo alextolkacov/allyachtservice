@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import process from 'node:process';
+import { URL } from 'node:url';
 import { createServer } from 'vite';
 
 const projectRoot = resolve(import.meta.dirname, '..');
@@ -30,6 +31,7 @@ try {
     '/src/data/calculators/mediterraneanDeliveryRoutes.ts',
   );
   const presentation = await server.ssrLoadModule('/src/i18n/calculators.ts');
+  const handoff = await server.ssrLoadModule('/src/utils/estimate-handoff.ts');
 
   assert.equal(Object.keys(graph.deliveryNodes).length, 75);
   assert.equal(graph.deliveryEdges.length, 108);
@@ -404,6 +406,91 @@ try {
     return validateContactForm(form, now);
   }
   for (const locale of ['en', 'es', 'ru']) {
+    const localePrefix = locale === 'en' ? '' : `/${locale}`;
+    const canonicalContact = `https://www.allyachtservice.com${localePrefix}/contact`;
+    const direct = await enquiry({
+      service: 'pre-purchase-survey',
+      locale,
+      source: 'pre-purchase-survey-hero',
+      pageUrl: `${canonicalContact}?message=synthetic-private-data#other`,
+    });
+    assert.equal(direct.submission.source, 'pre-purchase-survey-hero');
+    assert.equal(direct.submission.pageUrl, canonicalContact);
+    const unrecognized = await enquiry({
+      service: 'general-enquiry',
+      locale,
+      source: 'synthetic@example.invalid',
+      pageUrl: 'https://example.invalid/?p=synthetic',
+    });
+    assert.equal(unrecognized.submission.source, 'contact-page');
+    assert.equal(unrecognized.submission.pageUrl, canonicalContact);
+    assert(
+      (await enquiry({ service: 'invented-type', locale })).errors.service,
+    );
+
+    for (const [kind, payload, calculator] of [
+      ['survey', surveyPayload, '/pre-purchase-survey-calculator'],
+      ['delivery', deliveryPayload, '/yacht-delivery-calculator'],
+    ]) {
+      const url = new URL(
+        handoff.estimateQuoteHref(locale, kind, payload.reference),
+        canonicalContact,
+      );
+      assert.equal(url.pathname, `${localePrefix}/contact`);
+      assert.deepEqual(
+        [...url.searchParams],
+        [
+          ['service', payload.service],
+          ['source', payload.source],
+        ],
+      );
+      assert.equal(url.hash, `#estimate=${payload.reference}`);
+      assert.deepEqual(handoff.readEstimateHandoff(url.search, url.hash), {
+        kind,
+        reference: payload.reference,
+      });
+      assert.deepEqual(handoff.readEstimateHandoff(url.search, ''), {
+        kind,
+        reference: null,
+      });
+      assert.deepEqual(
+        handoff.readEstimateHandoff(
+          url.search,
+          '#estimate=synthetic@example.invalid',
+        ),
+        { kind, reference: null },
+      );
+      assert.deepEqual(
+        handoff.readEstimateHandoff(
+          `${url.search}&estimateReference=${payload.reference}`,
+          '',
+        ),
+        { kind, reference: payload.reference },
+      );
+      assert.deepEqual(
+        handoff.readEstimateHandoff(
+          `${url.search}&estimateReference=${payload.reference}`,
+          url.hash,
+        ),
+        { kind, reference: null },
+      );
+      assert.equal(
+        handoff.readEstimateHandoff(
+          `${url.search}&source=${payload.source}`,
+          url.hash,
+        ),
+        null,
+      );
+      assert.equal(
+        handoff.reviseEstimateHref(locale, kind, payload.reference),
+        `${localePrefix}${calculator}${url.hash}`,
+      );
+      assert.equal(
+        handoff.estimateQuoteHref(locale, kind, 'synthetic-private-data'),
+        `${localePrefix}/contact?service=${payload.service}`,
+      );
+    }
+
     for (const service of [
       'pre-purchase-survey',
       'insurance-survey',
@@ -549,6 +636,15 @@ try {
   assert(surveyComponent.includes('SURVEY_ESTIMATE_STORAGE_KEY'));
   assert(deliveryComponent.includes('calculateDeliveryEstimate'));
   assert(deliveryComponent.includes('DELIVERY_ESTIMATE_STORAGE_KEY'));
+  assert.doesNotMatch(
+    deliveryComponent,
+    /whatsappLink\.href|client\.whatsapp/u,
+  );
+  const contactComponent = read('src/components/ContactForm.astro');
+  assert.doesNotMatch(
+    contactComponent,
+    /query\.get\('(vesselType|vesselLength|vesselLocation|preferredDate|message)'\)|location\.href/u,
+  );
 
   process.stdout.write(
     'Calculator localisation regression passed: retained price/route fixtures, numeric and band boundaries, EN/ES/RU equality, graph invariants, payload tamper/expiry/reference checks, and authoritative Contact validation.\n',

@@ -209,20 +209,6 @@ export const spanishYachtGeneratorChecksBeforePurchaseArticle = {
       href: '/es/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Soportes del motor: señales que conviene revisar',
-      href: '/es/yacht-survey-tips/yacht-engine-mounts',
-    },
-    {
-      label: 'Antes de la inspección, solicite los documentos',
-      href: '/es/yacht-survey-tips/documents-before-yacht-survey',
-    },
-    {
-      label: 'Todos los consejos para la inspección de yates',
-      href: '/es/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: '¿Está pensando en comprar un yate en España o el Mediterráneo?',
     body: 'All Yacht Service realiza inspecciones precompra independientes. El alcance acordado puede incluir componentes accesibles del generador, documentación y una demostración segura; algunas observaciones pueden requerir un especialista.',

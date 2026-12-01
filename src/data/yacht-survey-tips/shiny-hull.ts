@@ -207,16 +207,6 @@ export const shinyHullArticle = {
       href: '/insurance-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Deck Moisture and Soft Spots: What Yacht Buyers Should Know',
-      href: '/yacht-survey-tips/deck-moisture-soft-spots',
-    },
-    {
-      label: 'All Yacht Survey Tips',
-      href: '/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: 'Buying a Used Yacht?',
     body: 'A professional pre-purchase survey can help identify visible signs of previous repairs, assess accessible structure and systems, review available documentation and explain where further investigation may be appropriate.',

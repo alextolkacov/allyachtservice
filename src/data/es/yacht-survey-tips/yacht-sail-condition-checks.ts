@@ -201,20 +201,6 @@ export const spanishYachtSailConditionChecksArticle = {
       href: '/es/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Aparejo fijo: qué revisar antes de comprar',
-      href: '/es/yacht-survey-tips/standing-rigging-warning-signs',
-    },
-    {
-      label: '¿Qué documentos debe solicitar el comprador de un yate?',
-      href: '/es/yacht-survey-tips/documents-before-yacht-survey',
-    },
-    {
-      label: 'Todos los consejos sobre inspección de yates',
-      href: '/es/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: '¿Está comprando un velero?',
     body: 'All Yacht Service ofrece inspecciones independientes en la Costa Blanca y toda España, con encargos disponibles en el Mediterráneo. Una inspección precompra puede documentar las velas presentadas, los hallazgos visibles, los registros disponibles y la necesidad de una revisión especializada dentro del alcance acordado.',

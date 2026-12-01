@@ -430,7 +430,7 @@ export const contactClientCopy = {
     nauticalMiles: 'nautical miles',
     successHeading: 'Enquiry sent',
     successMessage:
-      'Thank you. We have received your enquiry and will reply as soon as possible.',
+      'Thank you. Your enquiry was submitted. We’ll review the details and contact you to discuss the next steps.',
     errorHeading: 'Your enquiry could not be sent',
     errorMessage:
       'Please review the indicated fields and try again. You can also contact us by phone, WhatsApp or email.',
@@ -468,7 +468,7 @@ export const contactClientCopy = {
     nauticalMiles: 'millas náuticas',
     successHeading: 'Consulta enviada',
     successMessage:
-      'Gracias. Hemos recibido su consulta y responderemos lo antes posible.',
+      'Gracias. Su consulta se ha enviado. Revisaremos los datos y nos pondremos en contacto con usted para comentar los próximos pasos.',
     errorHeading: 'No se pudo enviar la consulta',
     errorMessage:
       'Revise los campos indicados e inténtelo de nuevo. También puede contactar por teléfono, WhatsApp o correo electrónico.',
@@ -507,7 +507,7 @@ export const contactClientCopy = {
     nauticalMiles: 'морских миль',
     successHeading: 'Запрос отправлен',
     successMessage:
-      'Спасибо. Мы получили ваш запрос и ответим в ближайшее время.',
+      'Спасибо. Ваш запрос отправлен. Мы изучим детали и свяжемся с вами, чтобы обсудить дальнейшие шаги.',
     errorHeading: 'Не удалось отправить запрос',
     errorMessage:
       'Проверьте отмеченные поля и попробуйте ещё раз. Вы также можете связаться с нами по телефону, WhatsApp или электронной почте.',
@@ -538,6 +538,61 @@ export const contactClientCopy = {
         'Содержимое одного или нескольких файлов не соответствует выбранному типу.',
       generic: 'Проверьте это поле и попробуйте ещё раз.',
     },
+  },
+} as const;
+
+export const contactJourneyCopy = {
+  en: {
+    optionalDetails: 'Add yacht and timing details (optional)',
+    revise: 'Revise estimate',
+    reviseNote:
+      'Your calculator inputs are kept in this tab. The enquiry form is not saved when you leave it.',
+    unattached:
+      'We couldn’t attach this estimate. It may have expired or been saved in another tab. Recalculate it or continue without one.',
+    recalculate: 'Return to the calculator',
+    quoteOnly:
+      'Sending this form requests a quote or reply. It does not book a service.',
+    inProgress: 'Sending your enquiry. Please wait.',
+    retry:
+      'Try again without changing the form, or contact us by phone, WhatsApp or email.',
+    rateLimited:
+      'Please wait a minute before trying again, or contact us directly.',
+    duplicate:
+      'This request was already submitted. There is no need to send it again.',
+  },
+  es: {
+    optionalDetails: 'Añadir datos del yate y fechas (opcional)',
+    revise: 'Modificar la estimación',
+    reviseNote:
+      'Los datos del cálculo se conservan en esta pestaña. El formulario no se guarda al salir.',
+    unattached:
+      'No se ha podido adjuntar la estimación. Puede haber caducado o estar guardada en otra pestaña. Vuelva a calcularla o continúe sin ella.',
+    recalculate: 'Volver a la calculadora',
+    quoteOnly:
+      'Al enviar el formulario solicita un presupuesto o una respuesta. No se realiza ninguna reserva.',
+    inProgress: 'Enviando su consulta. Espere un momento.',
+    retry:
+      'Inténtelo de nuevo sin cambiar el formulario o contacte por teléfono, WhatsApp o correo electrónico.',
+    rateLimited:
+      'Espere un minuto antes de volver a intentarlo o contacte directamente con nosotros.',
+    duplicate: 'Esta consulta ya se envió. No es necesario enviarla de nuevo.',
+  },
+  ru: {
+    optionalDetails: 'Добавить сведения о яхте и сроках (необязательно)',
+    revise: 'Изменить расчёт',
+    reviseNote:
+      'Данные расчёта сохраняются в этой вкладке. При уходе со страницы форма не сохраняется.',
+    unattached:
+      'Не удалось прикрепить расчёт. Возможно, истёк срок его действия или он сохранён в другой вкладке. Рассчитайте стоимость снова или продолжите без расчёта.',
+    recalculate: 'Вернуться к калькулятору',
+    quoteOnly:
+      'Отправляя форму, вы запрашиваете стоимость или консультацию. Это не бронирование услуги.',
+    inProgress: 'Отправляем запрос. Пожалуйста, подождите.',
+    retry:
+      'Повторите попытку, не меняя данные в форме, или свяжитесь с нами по телефону, через WhatsApp или по электронной почте.',
+    rateLimited:
+      'Подождите минуту и попробуйте снова или свяжитесь с нами напрямую.',
+    duplicate: 'Этот запрос уже отправлен. Отправлять его повторно не нужно.',
   },
 } as const;
 

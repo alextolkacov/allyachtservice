@@ -212,17 +212,6 @@ export const planPrePurchaseYachtSeaTrialArticle = {
       href: '/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Check Yacht Steering Before You Trust It',
-      href: '/yacht-survey-tips/check-yacht-steering',
-    },
-    {
-      label: 'Propeller and Shaft Inspection',
-      href: '/yacht-survey-tips/propeller-shaft-inspection',
-    },
-    { label: 'All Yacht Survey Tips', href: '/yacht-survey-tips' },
-  ],
   finalCta: {
     heading: 'Planning to Buy a Yacht in Spain or the Mediterranean?',
     body: 'All Yacht Service provides independent pre-purchase yacht surveys. A sea trial can be included in the agreed scope when access, crew and conditions permit.',

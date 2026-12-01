@@ -214,20 +214,6 @@ export const russianPlanPrePurchaseYachtSeaTrialArticle = {
       href: '/ru/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Проверьте рулевое управление яхты',
-      href: '/ru/yacht-survey-tips/check-yacht-steering',
-    },
-    {
-      label: 'Осмотр гребного винта и вала',
-      href: '/ru/yacht-survey-tips/propeller-shaft-inspection',
-    },
-    {
-      label: 'Все советы по сюрвейерскому осмотру яхт',
-      href: '/ru/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: 'Планируете купить яхту в Испании или Средиземноморье?',
     body: 'All Yacht Service проводит независимые предпокупочные осмотры яхт. Ходовые испытания могут войти в согласованный объём при наличии доступа, экипажа и подходящих условий.',

@@ -1,4 +1,5 @@
 ---
+import RelatedSurveyTips from '../../../components/RelatedSurveyTips.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import { aboutUsPage } from '../../../data/about-us';
 import { russianDeckMoistureSoftSpotsArticle as article } from '../../../data/ru/yacht-survey-tips/deck-moisture-soft-spots';
@@ -402,34 +403,11 @@ const articleSchema: StructuredData = {
       </div>
     </section>
 
-    <section
-      class="survey-guide-more-tips"
-      aria-labelledby="more-survey-tips-heading"
-    >
-      <div class="site-container survey-guide-more-tips-inner">
-        <div>
-          <p class="eyebrow">{article.category}</p>
-          <h2 id="more-survey-tips-heading">
-            Другие советы по сюрвейерскому осмотру яхт
-          </h2>
-          <p>
-            Продолжите чтение связанного материала или перейдите ко всем
-            опубликованным рекомендациям.
-          </p>
-        </div>
-        <ul class="survey-guide-related-link-list" role="list">
-          {
-            article.relatedArticles.map((relatedArticle) => (
-              <li>
-                <a class="button button-navy" href={relatedArticle.href}>
-                  {relatedArticle.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
+    <RelatedSurveyTips
+      locale="ru"
+      slug={article.slug}
+      headingId="more-survey-tips-heading"
+    />
 
     <section
       class="survey-guide-final-cta"

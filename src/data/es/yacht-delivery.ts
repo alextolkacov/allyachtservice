@@ -93,8 +93,14 @@ export const spanishYachtDeliveryPage = {
         },
         {
           type: 'paragraph',
-          content:
-            'Las entregas están dirigidas por Aleksandrs Tolkacovs, Inspector naval de yates y embarcaciones menores certificado por IIMS y capitán titulado, con experiencia práctica operando veleros y yates a motor en el Mediterráneo, el mar Báltico, el canal de la Mancha y el golfo de Vizcaya.',
+          content: [
+            'Las entregas están dirigidas por ',
+            {
+              text: 'Aleksandrs Tolkacovs',
+              href: '/es/about-us#perfil-profesional',
+            },
+            ', inspector naval de yates y embarcaciones menores certificado por IIMS y capitán titulado, con experiencia práctica operando veleros y yates a motor en el Mediterráneo, el mar Báltico, el canal de la Mancha y el golfo de Vizcaya.',
+          ],
         },
       ],
     },

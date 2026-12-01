@@ -167,20 +167,6 @@ export const checkYachtBilgeArticle = {
       href: '/insurance-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Do Not Ignore Seacocks',
-      href: '/yacht-survey-tips/check-yacht-seacocks',
-    },
-    {
-      label: 'Electrical Corrosion on Yachts',
-      href: '/yacht-survey-tips/yacht-electrical-corrosion',
-    },
-    {
-      label: 'All Yacht Survey Tips',
-      href: '/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: 'Buying a Used Yacht?',
     body: 'An independent pre-purchase yacht survey can assess accessible bilge spaces and associated visible systems within the wider condition of the yacht, document limitations and recommend further investigation where appropriate.',

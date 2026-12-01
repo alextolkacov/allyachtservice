@@ -201,20 +201,6 @@ export const russianYachtSailConditionChecksArticle = {
       href: '/ru/pre-purchase-survey',
     },
   ],
-  relatedArticles: [
-    {
-      label: 'Стоячий такелаж: что проверить перед покупкой',
-      href: '/ru/yacht-survey-tips/standing-rigging-warning-signs',
-    },
-    {
-      label: 'Какие документы запросить покупателю яхты?',
-      href: '/ru/yacht-survey-tips/documents-before-yacht-survey',
-    },
-    {
-      label: 'Все советы по сюрвейерскому осмотру яхт',
-      href: '/ru/yacht-survey-tips',
-    },
-  ],
   finalCta: {
     heading: 'Покупаете парусную яхту?',
     body: 'All Yacht Service выполняет независимые сюрвейерские осмотры на побережье Коста-Бланка и по всей Испании; возможны задания в Средиземноморье. В согласованном объёме предпокупочный осмотр может зафиксировать представленные паруса, видимые признаки, доступные записи и необходимость специализированной проверки.',
