@@ -300,6 +300,25 @@ const spanishSurveyTipsPages = [
     article: false,
   },
   {
+    en: '/yacht-survey-tips/yacht-liferaft-checks-before-purchase',
+    es: '/es/yacht-survey-tips/yacht-liferaft-checks-before-purchase',
+    ru: '/ru/yacht-survey-tips/yacht-liferaft-checks-before-purchase',
+    title:
+      'Balsa salvavidas: revisión, capacidad y estiba antes de comprar un yate',
+    description:
+      'La etiqueta no basta. Antes de comprar un yate, compruebe la documentación de la balsa salvavidas, su capacidad, su estiba y cómo se pondría a flote.',
+    h1: 'Balsa salvavidas a bordo: qué comprobar antes de comprar un yate',
+    article: true,
+    datePublished: '2026-12-01',
+    dateModified: '2026-12-01',
+    timeRequired: 'PT5M',
+    image:
+      '/images/yacht-survey-tips/yacht-liferaft-checks-before-purchase.png',
+    width: 1080,
+    height: 1350,
+    authorLine: 'Por Aleksandrs Tolkacovs',
+  },
+  {
     en: '/yacht-survey-tips/yacht-winch-checks-before-purchase',
     es: '/es/yacht-survey-tips/yacht-winch-checks-before-purchase',
     ru: '/ru/yacht-survey-tips/yacht-winch-checks-before-purchase',
@@ -1323,6 +1342,7 @@ if (existsSync(distDirectory)) {
     'src/data/es/valuation-damage-survey.ts',
     'src/data/es/about-us.ts',
     'src/data/es/yacht-survey-tips.ts',
+    'src/data/es/yacht-survey-tips/yacht-liferaft-checks-before-purchase.ts',
     'src/data/es/yacht-survey-tips/yacht-winch-checks-before-purchase.ts',
     'src/data/es/yacht-survey-tips/yacht-anchoring-gear-before-purchase.ts',
     'src/data/es/yacht-survey-tips/plan-pre-purchase-yacht-sea-trial.ts',
@@ -1392,6 +1412,8 @@ if (existsSync(distDirectory)) {
     )?.[0] ?? '';
   const hatchTitle = 'Escotillas y portillos: siga el recorrido del agua';
   const winchTitle = 'Winches del yate: más allá del tambor';
+  const liferaftTitle =
+    'Qué comprobar en la balsa salvavidas antes de comprar un yate';
   const anchoringTitle = 'Equipo de fondeo del yate: revise todo el sistema';
   const seaTrialTitle = 'Planificar una prueba de mar precompra';
   const generatorTitle =
@@ -1431,7 +1453,10 @@ if (existsSync(distDirectory)) {
     'The Spanish Latest Articles section must follow the introduction and precede Knowledge Areas.',
   );
   assert(
-    latestSection.indexOf(winchTitle) >= 0 &&
+    latestSection.indexOf(liferaftTitle) >= 0 &&
+      latestSection.indexOf(liferaftTitle) <
+        latestSection.indexOf(winchTitle) &&
+      latestSection.indexOf(winchTitle) >= 0 &&
       latestSection.indexOf(winchTitle) <
         latestSection.indexOf(anchoringTitle) &&
       latestSection.indexOf(anchoringTitle) >= 0 &&
@@ -1475,8 +1500,71 @@ if (existsSync(distDirectory)) {
     'Spanish latest articles are not in newest-first order.',
   );
   assert(
-    (latestSection.match(/class="survey-article-card"/gu) ?? []).length === 18,
-    'The Spanish archive must contain all eighteen published Survey Tips exactly once.',
+    (latestSection.match(/class="survey-article-card"/gu) ?? []).length ===
+      spanishSurveyTipsPages.filter((page) => page.article).length,
+    'The Spanish archive must contain all published Survey Tips exactly once.',
+  );
+  const esLiferaft = getBuiltPage(
+    '/es/yacht-survey-tips/yacht-liferaft-checks-before-purchase',
+  );
+  for (const heading of [
+    'Identifique la balsa y compruebe su historial de revisión',
+    'Compruebe la capacidad y el equipo de emergencia',
+    'Revise la estiba y el acceso',
+    'Pregunte por la boza y la puesta a flote',
+    '¿Qué hacer si faltan documentos o no se puede acceder a la balsa?',
+    '¿Una etiqueta de revisión vigente demuestra que la balsa funcionará?',
+    '¿Todas las balsas pasan una revisión anual?',
+    '¿Debe el comprador abrir el contenedor para inspeccionar la balsa?',
+    '¿Puede un inspector confirmar el contenido sellado?',
+  ]) {
+    assert(
+      visibleText(esLiferaft).includes(heading),
+      `The ES liferaft article is missing heading: ${heading}`,
+    );
+  }
+  assert(
+    visibleText(esLiferaft).includes(
+      'Fotografía: Life raft on Aranda 20260827.jpg, de VynedJ / Wikimedia Commons, con licencia CC BY 4.0. Recortada e incorporada a la infografía de All Yacht Service. La fotografía muestra un contenedor de balsa salvavidas en el buque de investigación finlandés Aranda. Es ilustrativa: no muestra un yate inspeccionado por All Yacht Service ni acredita el estado de mantenimiento de la balsa que aparece en ella. Más abajo figuran los enlaces al original y a la licencia.',
+    ) &&
+      esLiferaft.includes(
+        'href="https://commons.wikimedia.org/wiki/File:Life_raft_on_Aranda_20260827.jpg"',
+      ) &&
+      esLiferaft.includes(
+        'href="https://creativecommons.org/licenses/by/4.0/"',
+      ),
+    'The ES liferaft article must visibly credit the source and link the original and license.',
+  );
+  const enLiferaft = getBuiltPage(
+    '/yacht-survey-tips/yacht-liferaft-checks-before-purchase',
+  );
+  for (const heading of [
+    'Identify the Raft and Its Service Status',
+    'Check Capacity and the Equipment Pack',
+    'Look at Stowage and Physical Access',
+    'Ask About the Painter and Launch Arrangements',
+    'What if Records or Access Are Missing?',
+    'Does a Current Service Sticker Prove the Raft Will Work?',
+    'Is Every Liferaft Serviced Annually?',
+    'Should a Buyer Open the Canister to Inspect the Raft?',
+    'Can a Surveyor Confirm the Sealed Contents?',
+  ]) {
+    assert(
+      visibleText(enLiferaft).includes(heading),
+      `The EN liferaft article is missing heading: ${heading}`,
+    );
+  }
+  assert(
+    visibleText(enLiferaft).includes(
+      'Photograph: Life raft on Aranda 20260827.jpg, by VynedJ / Wikimedia Commons, licensed under CC BY 4.0. Cropped and incorporated into the All Yacht Service infographic. The photograph shows a liferaft canister on the Finnish research vessel Aranda. It is illustrative; it does not depict a yacht surveyed by All Yacht Service or establish the pictured liferaft’s service condition. Links to the original and the license are below.',
+    ) &&
+      enLiferaft.includes(
+        'href="https://commons.wikimedia.org/wiki/File:Life_raft_on_Aranda_20260827.jpg"',
+      ) &&
+      enLiferaft.includes(
+        'href="https://creativecommons.org/licenses/by/4.0/"',
+      ),
+    'The EN liferaft article must visibly credit the source and link the original and license.',
   );
   const spanishWinch = getBuiltPage(
     '/es/yacht-survey-tips/yacht-winch-checks-before-purchase',
@@ -1518,6 +1606,12 @@ if (existsSync(distDirectory)) {
         englishHub.indexOf('survey-tips-latest-section') &&
       englishHub.indexOf('survey-tips-latest-section') <
         englishHub.indexOf('survey-tips-categories-section') &&
+      englishLatestSection.indexOf('Yacht Liferaft Checks Before Purchase') >=
+        0 &&
+      englishLatestSection.indexOf('Yacht Liferaft Checks Before Purchase') <
+        englishLatestSection.indexOf(
+          'Yacht Winch Checks: Look Beyond the Drum',
+        ) &&
       englishLatestSection.indexOf(
         'Yacht Winch Checks: Look Beyond the Drum',
       ) >= 0 &&
@@ -1611,7 +1705,8 @@ if (existsSync(distDirectory)) {
   );
   assert(
     (englishLatestSection.match(/class="survey-article-card"/gu) ?? [])
-      .length === 18 &&
+      .length ===
+      spanishSurveyTipsPages.filter((page) => page.article).length &&
       englishLatestSection.indexOf(
         'Yacht Sail Condition: What Buyers Should Check',
       ) < englishLatestSection.indexOf('Check the Keel-to-Hull Joint') &&
@@ -2015,6 +2110,8 @@ if (existsSync(distDirectory)) {
     'Article graphics must retain the shared full-image no-crop rules.',
   );
   const englishImageHashes = {
+    'public/images/yacht-survey-tips/yacht-liferaft-checks-before-purchase.png':
+      '2ecc42a097ae79172a019a09ebec557517c13f39b8f3f4638401020851b9a94b',
     'public/images/yacht-survey-tips/yacht-winch-checks-before-purchase.png':
       '994956d60d65ad474dd6a47ff6647f7f0fe34539041cf79c0d8336000882bcff',
     'public/images/yacht-survey-tips/yacht-anchoring-gear-before-purchase.png':

@@ -13,6 +13,7 @@ import { yachtElectricalCorrosionArticle } from './yacht-survey-tips/yacht-elect
 import { yachtEngineMountsArticle } from './yacht-survey-tips/yacht-engine-mounts';
 import { yachtGeneratorChecksBeforePurchaseArticle } from './yacht-survey-tips/yacht-generator-checks-before-purchase';
 import { yachtAnchoringGearBeforePurchaseArticle } from './yacht-survey-tips/yacht-anchoring-gear-before-purchase';
+import { yachtLiferaftChecksBeforePurchaseArticle } from './yacht-survey-tips/yacht-liferaft-checks-before-purchase';
 import { yachtWinchChecksBeforePurchaseArticle } from './yacht-survey-tips/yacht-winch-checks-before-purchase';
 import { yachtHatchPortlightLeakChecksArticle } from './yacht-survey-tips/yacht-hatch-portlight-leak-checks';
 import { yachtSailConditionChecksArticle } from './yacht-survey-tips/yacht-sail-condition-checks';
@@ -92,6 +93,7 @@ export const yachtSurveyTipsPage = {
     },
   ] satisfies readonly SurveyTipsCategory[],
   latestArticles: [
+    yachtLiferaftChecksBeforePurchaseArticle.card,
     yachtWinchChecksBeforePurchaseArticle.card,
     yachtAnchoringGearBeforePurchaseArticle.card,
     planPrePurchaseYachtSeaTrialArticle.card,

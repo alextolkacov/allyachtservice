@@ -287,6 +287,26 @@ const translatedSurveyTipsRoutes = [
     article: false,
   },
   {
+    en: '/yacht-survey-tips/yacht-liferaft-checks-before-purchase',
+    es: '/es/yacht-survey-tips/yacht-liferaft-checks-before-purchase',
+    ru: '/ru/yacht-survey-tips/yacht-liferaft-checks-before-purchase',
+    title: 'Спасательный плот на яхте: обслуживание, вместимость и хранение',
+    description:
+      'Одной этикетки недостаточно. Перед покупкой яхты проверьте документы об обслуживании спасательного плота, его вместимость, место хранения и условия спуска на воду.',
+    heading: 'Спасательный плот на борту: что проверить перед покупкой яхты',
+    article: true,
+    datePublished: '2026-12-01',
+    dateModified: '2026-12-01',
+    timeRequired: 'PT5M',
+    readingTime: '5 минут чтения',
+    articleSection: 'Предпокупочный осмотр · Оборудование безопасности',
+    image:
+      '/images/yacht-survey-tips/yacht-liferaft-checks-before-purchase.png',
+    width: 1080,
+    height: 1350,
+    authorLine: 'Материал подготовил Aleksandrs Tolkacovs',
+  },
+  {
     en: '/yacht-survey-tips/yacht-winch-checks-before-purchase',
     es: '/es/yacht-survey-tips/yacht-winch-checks-before-purchase',
     ru: '/ru/yacht-survey-tips/yacht-winch-checks-before-purchase',
@@ -1734,6 +1754,8 @@ if (existsSync(distDirectory)) {
     )?.[0] ?? '';
   const hatchTitle = 'Люки и иллюминаторы: проследите путь воды';
   const winchTitle = 'Проверка яхтенных лебёдок: смотрите глубже барабана';
+  const liferaftTitle =
+    'Что проверить в спасательном плоте перед покупкой яхты';
   const anchoringTitle = 'Якорное устройство яхты: проверяйте всю систему';
   const seaTrialTitle = 'Планирование ходовых испытаний перед покупкой яхты';
   const generatorTitle =
@@ -1771,7 +1793,10 @@ if (existsSync(distDirectory)) {
     'The Russian Latest Articles section must follow the introduction and precede Knowledge Areas.',
   );
   assert(
-    latestSection.indexOf(winchTitle) >= 0 &&
+    latestSection.indexOf(liferaftTitle) >= 0 &&
+      latestSection.indexOf(liferaftTitle) <
+        latestSection.indexOf(winchTitle) &&
+      latestSection.indexOf(winchTitle) >= 0 &&
       latestSection.indexOf(winchTitle) <
         latestSection.indexOf(anchoringTitle) &&
       latestSection.indexOf(anchoringTitle) >= 0 &&
@@ -1815,8 +1840,40 @@ if (existsSync(distDirectory)) {
     'Russian latest articles are not in newest-first order.',
   );
   assert(
-    (latestSection.match(/class="survey-article-card"/gu) ?? []).length === 18,
-    'The Russian archive must contain all eighteen published Survey Tips exactly once.',
+    (latestSection.match(/class="survey-article-card"/gu) ?? []).length ===
+      translatedSurveyTipsRoutes.filter((page) => page.article).length,
+    'The Russian archive must contain all published Survey Tips exactly once.',
+  );
+  const ruLiferaft = getBuiltPage(
+    '/ru/yacht-survey-tips/yacht-liferaft-checks-before-purchase',
+  );
+  for (const heading of [
+    'Установите, какой плот на борту и когда его обслуживали',
+    'Проверьте вместимость и комплект аварийного снабжения',
+    'Оцените место хранения и доступ',
+    'Уточните назначение пускового линя и порядок спуска',
+    'Что делать, если нет документов или доступа?',
+    'Доказывает ли действующая отметка об обслуживании, что плот сработает?',
+    'Все ли плоты обслуживают раз в год?',
+    'Стоит ли покупателю открывать контейнер для проверки плота?',
+    'Может ли сюрвейер подтвердить содержимое запечатанного комплекта?',
+  ]) {
+    assert(
+      visibleText(ruLiferaft).includes(heading),
+      `The RU liferaft article is missing heading: ${heading}`,
+    );
+  }
+  assert(
+    visibleText(ruLiferaft).includes(
+      'Фотография: Life raft on Aranda 20260827.jpg, автор VynedJ / Wikimedia Commons, лицензия CC BY 4.0. Снимок обрезан и включён в инфографику All Yacht Service. На фотографии — контейнер спасательного плота на финском исследовательском судне Aranda. Снимок приведён для иллюстрации: он не показывает яхту, осмотренную All Yacht Service, и не подтверждает, что изображённый плот был надлежащим образом обслужен. Ссылки на оригинал и лицензию приведены ниже.',
+    ) &&
+      ruLiferaft.includes(
+        'href="https://commons.wikimedia.org/wiki/File:Life_raft_on_Aranda_20260827.jpg"',
+      ) &&
+      ruLiferaft.includes(
+        'href="https://creativecommons.org/licenses/by/4.0/"',
+      ),
+    'The RU liferaft article must visibly credit the source and link the original and license.',
   );
   const russianWinch = getBuiltPage(
     '/ru/yacht-survey-tips/yacht-winch-checks-before-purchase',
@@ -1862,6 +1919,8 @@ if (existsSync(distDirectory)) {
     'Russian Survey Tips must retain the shared full-image no-crop rules.',
   );
   const protectedImageHashes = {
+    'public/images/yacht-survey-tips/yacht-liferaft-checks-before-purchase.png':
+      '2ecc42a097ae79172a019a09ebec557517c13f39b8f3f4638401020851b9a94b',
     'public/images/yacht-survey-tips/yacht-winch-checks-before-purchase.png':
       '994956d60d65ad474dd6a47ff6647f7f0fe34539041cf79c0d8336000882bcff',
     'public/images/yacht-survey-tips/yacht-anchoring-gear-before-purchase.png':
