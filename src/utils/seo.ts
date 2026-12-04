@@ -78,7 +78,9 @@ export function createProfessionalServiceSchema(): StructuredData {
     '@id': businessEntityId,
     name: siteConfig.name,
     legalName: legalConfig.legalOperatorName,
-    ...(legalConfig.taxId ? { taxID: legalConfig.taxId } : {}),
+    ...(legalConfig.taxIdRequirement === 'required' && legalConfig.taxId
+      ? { taxID: legalConfig.taxId }
+      : {}),
     ...(legalConfig.companyRegistrationNumber
       ? {
           identifier: {

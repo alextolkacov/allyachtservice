@@ -41,7 +41,7 @@ See [Local Service Landing Pages — Sprint 08](SEO_LOCAL_LANDING_PAGES_SPRINT_0
 
 Page-level `noindex` always wins. The custom [`404.astro`](../src/pages/404.astro) disables alternates and Business schema and always emits `noindex, nofollow`. No SPA rewrite is present, so an unknown path cannot return homepage HTML.
 
-Before an indexable build, [`assertLegalConfigurationForIndexableBuild`](../src/data/legal.ts) blocks generation if required operator, registration, tax-disclosure, retention, applicable-law, final owner approval or cutover fields are incomplete. For the [Sprint 11 migration](LEGAL_OPERATOR_MIGRATION_SPRINT_11.md) that gate is intentionally closed pending review. It does not prove external legal review or verify provider accounts.
+Before an indexable build, [`assertLegalConfigurationForIndexableBuild`](../src/data/legal.ts) blocks generation if required operator, registration, tax-disclosure, retention, applicable-law, final owner approval or cutover fields are incomplete. The [Sprint 11 migration](LEGAL_OPERATOR_MIGRATION_SPRINT_11.md) records the approval inputs and the separate deployment steps. The build guard does not prove external legal review or verify provider accounts.
 
 Build-time hostname detection cannot distinguish a Pages preview hostname from a custom domain serving the same artifact. Environment settings and duplicate-host redirects are operational responsibilities. See [ADR-0004](adr/0004-production-indexability-guard.md) and [Deployment and Operations](DEPLOYMENT_AND_OPERATIONS.md).
 
@@ -53,7 +53,7 @@ Build-time hostname detection cannot distinguish a Pages preview hostname from a
 
 `BaseLayout` normally includes one `ProfessionalService` entity. Service schemas reference that entity by `@id`; pages must not create competing Organization/Business identities.
 
-Its legal name and company registration identifier follow the legal configuration. The registration number is a generic `PropertyValue` identifier, not `taxID` or `vatID`. The location remains the Altea operational office, not the Latvian registered address.
+Its legal name and company registration identifier follow the legal configuration. The registration number is a generic `PropertyValue` identifier. The separately approved tax identifier uses `taxID` when approved for publication, not `vatID`. The location remains the Altea operational office, not the Latvian registered address.
 
 The stable Aleksandrs Person ID is defined in [`src/data/about-us.ts`](../src/data/about-us.ts):
 

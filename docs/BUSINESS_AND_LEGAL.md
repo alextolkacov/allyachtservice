@@ -70,12 +70,12 @@ Never derive a VAT number from a Spanish NIF, use `vatID` schema, claim VIES/ROI
 
 ### Current factual value
 
-- No Spanish or Latvian tax identifier or VAT/VIES registration is asserted. Whether a tax identifier must be published is pending advice.
-- No `vatID` is published.
+- The owner approved publication of the Latvian tax identifier in the localized Legal Notices and as `taxID` in structured data. It is separate from the company registration number; both are defined in the central legal configuration.
+- No `vatID` is published and no VAT/VIES registration claim is made.
 - No professional liability insurance claim is approved in the repository.
 - `externalLegalReviewCompleted` is `false`.
 
-The former operator's approval does not carry over. The new operator's final policy approval, tax-disclosure decision and confirmed effective date are unset; the normal indexable build is blocked. The Terms retain Spanish law and their existing mandatory consumer-protection and dispute provisions pending professional review.
+The former operator's approval does not carry over. The owner approved the localized policies for SIA "Šķiperis" and confirmed the operator and controller effective date as 4 December 2026. This is separate from external legal review and operational cutover. The Terms retain Spanish law and their existing mandatory consumer-protection and dispute provisions pending professional review.
 
 ## Retention and privacy
 

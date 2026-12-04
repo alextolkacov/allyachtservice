@@ -1,5 +1,11 @@
 # Sprint 11 — Legal operator migration
 
+## Approval follow-up — 4 December 2026
+
+The Cloudflare build for `12c3771` failed the original publication check before deployment; the previous site remained live. The owner approved public display of `LV40003450628` as the tax identifier (distinct from company registration `40003450628`), final EN/ES/RU policy publication, and using 4 December 2026 for both approval and operator/controller effectiveness. The local follow-up records those inputs without changing or bypassing the build guard. No VAT/VIES registration claim or external legal sign-off is recorded, and the governing-law and dispute provisions are unchanged.
+
+The follow-up is local only. It does not verify payment/contract readiness, confirm provider agreements or authorize a transfer of existing contracts or previously collected data. Confirm those operational items and separately authorize deployment before publishing. The rest of this report records the original pre-approval sprint and its then-current worktree and validation evidence.
+
 Reviewed **4 December 2026** (Europe/Madrid). This is an unpublished website candidate for owner review, not a transfer instrument, legal opinion or approval to start trading under the new entity.
 
 ## Current release and approved facts

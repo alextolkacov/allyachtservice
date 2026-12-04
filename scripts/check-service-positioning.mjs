@@ -179,7 +179,8 @@ for (const file of files) {
     assert.equal(business.identifier?.['@type'], 'PropertyValue');
     assert.equal(business.address?.addressLocality, 'Altea');
     assert.equal(business.address?.addressCountry, 'ES');
-    assert.ok(!('taxID' in business) && !('vatID' in business));
+    assert.equal(business.taxID, 'LV40003450628');
+    assert.ok(!('vatID' in business));
     assert.ok(
       !/IIMS|certif|licensed captain/iu.test(business.description),
       `${file}: personal qualifications attributed to business`,

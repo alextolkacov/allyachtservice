@@ -41,8 +41,8 @@ export const legalConfig: LegalConfiguration = {
   legalOperatorName,
   operatorType: 'legal-entity',
   legalForm: 'SIA',
-  taxIdRequirement: null,
-  taxId: null,
+  taxIdRequirement: 'required',
+  taxId: 'LV40003450628',
   companyRegistrationNumber: '40003450628',
   countryOfRegistration: 'LV',
   registeredAddress:
@@ -69,9 +69,9 @@ export const legalConfig: LegalConfiguration = {
   disputeText:
     'Any dispute will be submitted to the courts determined by mandatory applicable law. Nothing in these terms restricts a consumer’s right to bring proceedings before a court competent under applicable consumer-protection rules.',
   lastReviewed: '2026-12-04',
-  finalPolicyOwnerApproved: false,
-  policyOwnerApprovalDate: null,
-  operatorTransitionEffectiveDate: null,
+  finalPolicyOwnerApproved: true,
+  policyOwnerApprovalDate: '2026-12-04',
+  operatorTransitionEffectiveDate: '2026-12-04',
   externalLegalReviewCompleted: false,
 };
 

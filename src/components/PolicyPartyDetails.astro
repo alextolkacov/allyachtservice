@@ -14,6 +14,7 @@ const copy = {
     operator: 'Legal operator',
     controller: 'Data controller',
     registration: 'Company registration number',
+    taxId: 'Tax identification number',
     country: 'Country of registration',
     tradingName: 'Trading name',
     registeredOffice: 'Registered office',
@@ -27,6 +28,7 @@ const copy = {
     operator: 'Titular y operador del sitio web',
     controller: 'Responsable del tratamiento',
     registration: 'Número de registro de la sociedad',
+    taxId: 'Número de identificación fiscal',
     country: 'País de registro',
     tradingName: 'Nombre comercial',
     registeredOffice: 'Domicilio social',
@@ -40,6 +42,7 @@ const copy = {
     operator: 'Юридический оператор',
     controller: 'Контролёр персональных данных',
     registration: 'Регистрационный номер компании',
+    taxId: 'Налоговый идентификатор',
     country: 'Страна регистрации',
     tradingName: 'Торговое наименование',
     registeredOffice: 'Юридический адрес',
@@ -78,6 +81,16 @@ const showPublicContact = kind === 'notice' || kind === 'privacy';
     <dt>{copy.registration}</dt>
     <dd>{legalConfig.companyRegistrationNumber}</dd>
   </div>
+  {
+    kind === 'notice' &&
+      legalConfig.taxIdRequirement === 'required' &&
+      legalConfig.taxId && (
+        <div>
+          <dt>{copy.taxId}</dt>
+          <dd>{legalConfig.taxId}</dd>
+        </div>
+      )
+  }
   {
     showPublicContact && (
       <div>

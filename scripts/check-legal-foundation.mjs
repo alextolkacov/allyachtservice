@@ -351,7 +351,11 @@ for (const confirmedField of [
   "legalForm: 'SIA'",
   "companyRegistrationNumber: '40003450628'",
   "countryOfRegistration: 'LV'",
-  'taxId: null',
+  "taxIdRequirement: 'required'",
+  "taxId: 'LV40003450628'",
+  'finalPolicyOwnerApproved: true',
+  "policyOwnerApprovalDate: '2026-12-04'",
+  "operatorTransitionEffectiveDate: '2026-12-04'",
   'legalContactAddressConfirmed: true',
   'enquiryRetentionMonths: 12',
   'unsuccessfulQuoteRetentionMonths: 12',
@@ -452,6 +456,18 @@ for (const policy of policies) {
     );
   }
   if (englishRoute === '/legal-notice') {
+    const taxLabel = {
+      en: 'Tax identification number',
+      es: 'Número de identificación fiscal',
+      ru: 'Налоговый идентификатор',
+    }[policy.locale];
+    assert(
+      facts.includes('<dd>40003450628</dd>') &&
+        new RegExp(`<dt>${taxLabel}</dt>\\s*<dd>LV40003450628</dd>`, 'u').test(
+          facts,
+        ),
+      `${policy.route} must display the tax ID separately from the registration number.`,
+    );
     const role = {
       en: 'Marine Surveyor',
       es: 'Inspector naval',
