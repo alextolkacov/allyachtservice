@@ -1,5 +1,6 @@
 ---
 import PolicyPageLayout from '../../components/PolicyPageLayout.astro';
+import PolicyPartyDetails from '../../components/PolicyPartyDetails.astro';
 import { legalConfig } from '../../data/legal';
 import { russianTermsAndConditions } from '../../data/ru/legal/terms-and-conditions';
 import { getLegalPolicyWording } from '../../i18n/policy';
@@ -30,6 +31,7 @@ const legalWording = getLegalPolicyWording('ru');
       Оператором сайта и договорным поставщиком услуг под брендом All Yacht
       Service является {legalConfig.legalOperatorName}.
     </p>
+    <PolicyPartyDetails locale="ru" kind="terms" />
   </section>
 
   <section id="information" aria-labelledby="information-heading">
@@ -109,9 +111,9 @@ const legalWording = getLegalPolicyWording('ru');
     </h2>
     <p>
       Объявления о продаже яхт размещаются на внешнем брокерском сайте Premium
-      Yachts Spain — отдельном коммерческом направлении услуг того же
-      юридического лица. All Yacht Service не ведёт этот перечень. Доступность,
-      цена, право собственности, характеристики и налоговая информация должны
+      Yachts Spain, который оказывает собственные брокерские услуги и услуги по
+      продаже яхт. All Yacht Service не ведёт этот перечень. Доступность, цена,
+      право собственности, характеристики и налоговая информация должны
       подтверждаться у брокера. Соответствующие коммерческие отношения
       раскрываются, когда это применимо. Сюрвейерский осмотр не является
       рекомендацией купить яхту.
@@ -123,10 +125,9 @@ const legalWording = getLegalPolicyWording('ru');
     <p>
       Ссылки предоставляются для удобства и дополнительной информации. Третьи
       лица контролируют собственные сайты, содержание, условия, доступность и
-      правила конфиденциальности. Premium Yachts Spain — внешний брокерский сайт
-      и отдельное направление услуг того же юридического лица. Переход по ссылке
-      не возлагает на All Yacht Service ответственность за внешний сайт, его
-      объявления, цены или доступность.
+      правила конфиденциальности. Брокерский сайт Premium Yachts Spain является
+      внешним сайтом. Переход по ссылке не возлагает на All Yacht Service
+      ответственность за внешний сайт, его объявления, цены или доступность.
     </p>
   </section>
 

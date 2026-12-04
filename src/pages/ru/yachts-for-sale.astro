@@ -1,6 +1,6 @@
 ---
 import { russianYachtsForSalePage } from '../../data/ru/yachts-for-sale';
-import { legalConfig } from '../../data/legal';
+import { commercialRelationship } from '../../i18n/commercial-relationship';
 import ServiceLayout from '../../layouts/ServiceLayout.astro';
 import {
   businessEntityId,
@@ -189,12 +189,7 @@ const webPageSchema: StructuredData = {
     <h2 id="relationship-heading">
       Важная информация о коммерческих отношениях и независимости
     </h2>
-    <p>
-      Aleksandrs Tolkacovs — Операционный директор Premium Yachts Spain. Premium
-      Yachts Spain и All Yacht Service являются отдельными коммерческими
-      брендами и направлениями услуг, оператором которых является
-      {legalConfig.legalOperatorName}; они выполняют разные коммерческие роли.
-    </p>
+    <p>{commercialRelationship.ru.operator} {commercialRelationship.ru.role}</p>
     <p>
       Premium Yachts Spain оказывает брокерские услуги по продаже яхт. All Yacht
       Service отдельно оказывает услуги морского сюрвейера и технической

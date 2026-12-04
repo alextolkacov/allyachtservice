@@ -1,5 +1,6 @@
 ---
 import PolicyPageLayout from '../../components/PolicyPageLayout.astro';
+import PolicyPartyDetails from '../../components/PolicyPartyDetails.astro';
 import { russianCookiePolicy } from '../../data/ru/legal/cookie-policy';
 import { getSharedUi } from '../../i18n/ui';
 
@@ -17,6 +18,11 @@ const ui = getSharedUi('ru');
   toc={page.toc}
   locale="ru"
 >
+  <section id="controller" aria-labelledby="controller-heading">
+    <h2 id="controller-heading">Контролёр персональных данных</h2>
+    <PolicyPartyDetails locale="ru" kind="cookies" />
+  </section>
+
   <section id="definitions" aria-labelledby="definitions-heading">
     <h2 id="definitions-heading">
       1. Что такое cookies и хранение данных в браузере?

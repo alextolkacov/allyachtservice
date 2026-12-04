@@ -1,4 +1,4 @@
-import { legalConfig } from './legal';
+import { commercialRelationship } from '../i18n/commercial-relationship';
 import { createContactHref } from '../utils/contact';
 
 export interface HomeImage {
@@ -179,7 +179,7 @@ export const homeContent = {
     paragraphs: [
       'All Yacht Service is led by Aleksandrs Tolkacovs, an IIMS-Certified Yacht and Small Craft Marine Surveyor and Licensed Captain with practical experience operating sailing and motor yachts in the Mediterranean, Baltic Sea, English Channel and Bay of Biscay.',
       'Services are supported by more than 20 years of experience in engineering, quality assurance and management.',
-      `All Yacht Service and Premium Yachts Spain are separate commercial brands and service areas operated by ${legalConfig.legalOperatorName} Technical impartiality does not mean separate corporate ownership; relevant commercial relationships are disclosed before appointment.`,
+      `${commercialRelationship.en.operator} ${commercialRelationship.en.role} ${commercialRelationship.en.conflict}`,
     ],
     link: {
       label: 'Meet the Surveyor and Review Professional Qualifications',

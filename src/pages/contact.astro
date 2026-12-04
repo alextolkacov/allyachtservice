@@ -3,6 +3,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ContactForm from '../components/ContactForm.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import { contactPage } from '../data/contact';
+import { legalConfig } from '../data/legal';
 import { siteConfig } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
@@ -136,11 +137,14 @@ const contactPageSchema: StructuredData = {
       <p class="eyebrow">Privacy</p>
       <h2 id="privacy-notice-heading">Enquiry Privacy Notice</h2>
       <p>
-        All Yacht Service uses the information submitted through this form only
-        to review your enquiry, prepare a quotation and communicate about the
-        requested service. The form is protected by Cloudflare Turnstile, and
-        the enquiry is delivered to
-        <a href={siteConfig.contact.emailHref}>{siteConfig.contact.email}</a>.
+        {legalConfig.legalOperatorName}, the data controller for All Yacht
+        Service, uses the information submitted through this form only to review
+        your enquiry, prepare a quotation and communicate about the requested
+        service. The form is protected by Cloudflare Turnstile, and the enquiry
+        is delivered to
+        {' '}<a href={siteConfig.contact.emailHref}
+          >{siteConfig.contact.email}</a
+        >.
       </p>
       <p>
         Do not upload passports, payment details, medical information or other

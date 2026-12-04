@@ -80,6 +80,10 @@ For any page, preserve the approved business, legal and professional wording in 
 
 ## Dated status and what remains unknown
 
+[Sprint 11 operator migration](LEGAL_OPERATOR_MIGRATION_SPRINT_11.md) records
+the current local operator candidate and the cutover approval gates. Do not push
+it as a production change based on build or browser results alone.
+
 For the later Sprint 05.1 local handoff, see the [service limits and release
 review](SERVICE_LIMITS_RELEASE_REVIEW.md). The snapshot below is historical;
 use current Git status to determine which sprints are present on your Mac.

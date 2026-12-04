@@ -4,6 +4,9 @@ Last reviewed: 2026-11-30
 
 ## Status and evidence
 
+The shared-operator wording below records Sprint 03 as implemented then. It is
+superseded for the local candidate by the [Sprint 11 migration](LEGAL_OPERATOR_MIGRATION_SPRINT_11.md).
+
 Local implementation for owner review, **not release approval**. At the start,
 `main` and the locally recorded `origin/main` pointed to `ec427a0` (Implementing
 GA4). There were 27 uncommitted Sprint 01/02 files, recorded by SHA-256 before

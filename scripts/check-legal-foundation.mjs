@@ -346,18 +346,15 @@ assert(
   'Turnstile server-side validation contract has changed.',
 );
 for (const confirmedField of [
-  "legalOperatorName: 'PREMIUM YACHTS SPAIN, S.L.'",
+  `const legalOperatorName = 'SIA "Šķiperis"'`,
   "operatorType: 'legal-entity'",
-  "legalForm: 'Sociedad de Responsabilidad Limitada (S.L.)'",
-  "taxId: 'B06898027'",
-  'roiViesRegistered: false',
-  "registryName: 'Registro Mercantil de Alicante'",
-  "irus: '1000174884885'",
+  "legalForm: 'SIA'",
+  "companyRegistrationNumber: '40003450628'",
+  "countryOfRegistration: 'LV'",
+  'taxId: null',
   'legalContactAddressConfirmed: true',
   'enquiryRetentionMonths: 12',
   'unsuccessfulQuoteRetentionMonths: 12',
-  'finalPolicyOwnerApproved: true',
-  "policyOwnerApprovalDate: '2026-07-30'",
   'externalLegalReviewCompleted: false',
 ]) {
   assert(
@@ -370,7 +367,11 @@ assert(
     'assertLegalConfigurationForIndexableBuild(process.env.PUBLIC_SITE_INDEXABLE)',
   ) &&
     legalConfiguration.includes("if (siteIndexable !== 'true') return;") &&
-    legalConfiguration.includes('getMissingProductionLegalFields(config)'),
+    legalConfiguration.includes('getMissingProductionLegalFields(config)') &&
+    legalConfiguration.includes('if (!config.taxIdRequirement)') &&
+    legalConfiguration.includes('!config.finalPolicyOwnerApproved') &&
+    legalConfiguration.includes('!config.policyOwnerApprovalDate') &&
+    legalConfiguration.includes('if (!config.operatorTransitionEffectiveDate)'),
   'The indexable-build legal guard is missing or weakened.',
 );
 
@@ -383,6 +384,18 @@ const sitemap = ['dist/sitemap-0.xml', 'dist/sitemap-index.xml']
     }
   })
   .join('\n');
+
+const operator = 'SIA "Šķiperis"';
+const registeredOffice =
+  'Zaru iela 3, Spilve, Babītes pag., Mārupes nov., LV-2101, Latvia';
+const office =
+  'Edificio Timonel, Local 73, Puerto Deportivo Luis Campomanes, Marina Greenwich, 03599 Altea, Alicante, Spain';
+const visibleText = (html) =>
+  html
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/giu, '')
+    .replace(/<[^>]+>/gu, '')
+    .replace(/&(?:quot|#34|#x22);/gu, '"')
+    .replace(/\s+/gu, ' ');
 
 for (const policy of policies) {
   const html = read(policy.file);
@@ -420,6 +433,50 @@ for (const policy of policies) {
   );
 
   assert(h1Count === 1, `${policy.route} must contain exactly one H1.`);
+  const facts =
+    html.match(/<dl class="policy-facts">([\s\S]*?)<\/dl>/u)?.[1] ?? '';
+  const plainFacts = visibleText(facts);
+  assert(
+    plainFacts.includes(operator) &&
+      plainFacts.includes('40003450628') &&
+      plainFacts.includes(registeredOffice) &&
+      /href="mailto:info@allyachtservice\.com">info@allyachtservice\.com<\/a>/u.test(
+        facts,
+      ),
+    `${policy.route} must show the exact operator, registration, registered office and mailto in its policy facts.`,
+  );
+  if (englishRoute === '/legal-notice' || englishRoute === '/privacy-policy') {
+    assert(
+      plainFacts.includes(office),
+      `${policy.route} must distinguish the Altea office.`,
+    );
+  }
+  if (englishRoute === '/legal-notice') {
+    const role = {
+      en: 'Marine Surveyor',
+      es: 'Inspector naval',
+      ru: 'Яхтенный сюрвейер',
+    }[policy.locale];
+    assert(
+      plainFacts.includes(`Aleksandrs Tolkacovs — ${role}, All Yacht Service`),
+      `${policy.route} responsible contact role mismatch.`,
+    );
+  }
+  if (englishRoute === '/privacy-policy' || englishRoute === '/cookie-policy') {
+    const label = {
+      en: 'Data controller',
+      es: 'Responsable del tratamiento',
+      ru: 'Контролёр персональных данных',
+    }[policy.locale];
+    assert(
+      plainFacts.includes(label),
+      `${policy.route} controller label mismatch.`,
+    );
+    assert(
+      html.includes('datetime="2026-12-04"'),
+      `${policy.route} revision date mismatch.`,
+    );
+  }
   assert(
     html.includes(`<html lang="${policy.locale}">`) &&
       html.includes(`<h1>${policy.h1}</h1>`),
@@ -631,19 +688,19 @@ for (const policy of policies.filter(({ locale }) => locale !== 'en')) {
   }
 }
 assert(
-  spanishPolicySources.every((source) => source.includes('locale="es"')) &&
-    spanishPolicySources
-      .filter((_, index) => index === 0 || index === 2 || index === 3)
-      .every((source) => source.includes('legalConfig')),
+  spanishPolicySources.every(
+    (source) =>
+      source.includes('locale="es"') && source.includes('<PolicyPartyDetails'),
+  ),
   'Spanish policies do not reuse the shared locale-aware layout and central legal configuration.',
 );
 assert(
-  russianPolicySources.every((source) => source.includes('locale="ru"')) &&
-    russianPolicySources
-      .filter((_, index) => index === 0 || index === 2 || index === 3)
-      .every((source) => source.includes('legalConfig')) &&
+  russianPolicySources.every(
+    (source) =>
+      source.includes('locale="ru"') && source.includes('<PolicyPartyDetails'),
+  ) &&
     !russianPolicyDataSources.some((source) =>
-      /\b(?:legalOperatorName|operatorType|legalForm|taxId|registeredAddress|enquiryRetentionMonths|applicableLawText|finalPolicyOwnerApproved)\s*:/u.test(
+      /\b(?:legalOperatorName|operatorType|legalForm|taxId|registeredAddress|companyRegistrationNumber|countryOfRegistration|enquiryRetentionMonths|applicableLawText|finalPolicyOwnerApproved)\s*:/u.test(
         source,
       ),
     ),

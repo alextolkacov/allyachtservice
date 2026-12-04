@@ -21,6 +21,8 @@ Dynamic server-side behavior is deliberately limited to the Contact endpoint in 
 
 The shared document shell includes the consent-controlled Google Analytics integration. See [Analytics](ANALYTICS.md) for its storage, loading and page-view contract.
 
+Operator facts come from the existing legal module; a shared policy facts component renders them in three languages. The [operator migration](LEGAL_OPERATOR_MIGRATION_SPRINT_11.md) does not change rendering, provider bindings, mail routing or the Contact request contract.
+
 ```mermaid
 flowchart LR
   Browser --> Pages[Cloudflare Pages]

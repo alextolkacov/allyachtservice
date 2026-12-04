@@ -4,6 +4,8 @@ Last reviewed: 2026-11-30
 
 ## Scope and worktree
 
+The shared-operator observations in this report are historical. See the [Sprint 11 migration](LEGAL_OPERATOR_MIGRATION_SPRINT_11.md) for the later candidate and its cutover requirements.
+
 Local implementation for owner review, not publication or evidence of improved
 rankings. Started on `main` at `ec427a0` (Implementing GA4), also the locally
 recorded `origin/main`. Recorded an initial manifest and SHA-256 values for 55

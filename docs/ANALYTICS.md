@@ -112,7 +112,10 @@ Owner actions before release/acceptance:
 5. After an authorized success test, Admin → Data display → Events/Key events: mark
    or create `generate_lead` as a Key Event. Do not count form starts/calculations as
    enquiries. Event-scoped custom dimensions are optional for the three controlled parameters.
-6. Review EN/ES/RU privacy/cookie wording with the owner/legal adviser. Engineering
-   validation is not legal approval; operator details and legal approval dates are unchanged.
+6. Review EN/ES/RU privacy/cookie wording with the owner/legal adviser. The
+   [Sprint 11 operator migration](LEGAL_OPERATOR_MIGRATION_SPRINT_11.md) changes
+   the intended controller, not the measurement ID, events, consent or tracking
+   behavior. Verify agreement/account administration before cutover; prior
+   approval does not transfer to the new controller.
 
 See [SEO Growth Baseline](SEO_GROWTH_BASELINE.md) for reporting and provenance.

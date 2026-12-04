@@ -1,5 +1,7 @@
 ---
 import PolicyPageLayout from '../../components/PolicyPageLayout.astro';
+import PolicyPartyDetails from '../../components/PolicyPartyDetails.astro';
+import { commercialRelationship } from '../../i18n/commercial-relationship';
 import { spanishLegalNotice } from '../../data/es/legal/legal-notice';
 import { legalConfig } from '../../data/legal';
 import { getLegalPolicyWording } from '../../i18n/policy';
@@ -22,76 +24,9 @@ const legalWording = getLegalPolicyWording('es');
     <h2 id="operator-heading">1. Operador del sitio web</h2>
     <p>Los datos verificados del operador del sitio web son:</p>
     <p>
-      All Yacht Service es una marca especializada en inspección de yates y
-      servicios marinos operada por {legalConfig.legalOperatorName}. All Yacht
-      Service y Premium Yachts Spain son marcas comerciales y áreas de servicio
-      separadas operadas por la misma entidad jurídica.
+      {commercialRelationship.es.operator}
     </p>
-    <dl class="policy-facts">
-      <div>
-        <dt>Operador legal</dt>
-        <dd>{legalConfig.legalOperatorName}</dd>
-      </div>
-      {
-        legalConfig.legalForm && (
-          <div>
-            <dt>Forma jurídica</dt>
-            <dd>{legalConfig.legalForm}</dd>
-          </div>
-        )
-      }
-      <div><dt>Nombre comercial</dt><dd>{legalConfig.tradingName}</dd></div>
-      <div>
-        <dt>Identificación fiscal</dt>
-        <dd>NIF: {legalConfig.taxId}</dd>
-      </div>
-      {
-        legalConfig.registeredAddress && (
-          <div>
-            <dt>Domicilio registrado</dt>
-            <dd>{legalConfig.registeredAddress}</dd>
-          </div>
-        )
-      }
-      <div>
-        <dt>Dirección operativa y de contacto</dt>
-        <dd>{legalConfig.publicOfficeAddress}</dd>
-      </div>
-      <div>
-        <dt>Correo electrónico</dt>
-        <dd>
-          <a href={`mailto:${legalConfig.email}`}>{legalConfig.email}</a>
-        </dd>
-      </div>
-      <div>
-        <dt>Teléfono</dt>
-        <dd>
-          <a href="tel:+34695718540">{legalConfig.phone}</a>
-        </dd>
-      </div>
-      <div>
-        <dt>Dominio</dt>
-        <dd>
-          <a href={legalConfig.websiteUrl}>{legalConfig.websiteUrl}</a>
-        </dd>
-      </div>
-      <div>
-        <dt>Registro Mercantil</dt>
-        <dd>{legalConfig.registryName}</dd>
-      </div>
-      <div>
-        <dt>Inscripción registral</dt>
-        <dd>{legalConfig.registryInscription}</dd>
-      </div>
-      <div><dt>IRUS</dt><dd>{legalConfig.irus}</dd></div>
-      <div><dt>CNAE</dt><dd>{legalConfig.cnae}</dd></div>
-      <div>
-        <dt>Contacto responsable</dt>
-        <dd>
-          {legalConfig.responsibleContactName}, Director de Operaciones
-        </dd>
-      </div>
-    </dl>
+    <PolicyPartyDetails locale="es" kind="notice" />
   </section>
 
   <section
@@ -150,11 +85,10 @@ const legalWording = getLegalPolicyWording('es');
     <h2 id="external-links-heading">6. Enlaces externos</h2>
     <p>
       Los sitios web externos controlan su propio contenido, condiciones,
-      disponibilidad y prácticas de privacidad. El sitio web de brokerage de
-      Premium Yachts Spain es un área comercial separada operada por la misma
-      entidad jurídica. Sus anuncios y la información de intermediación se
-      gestionan por separado de las actividades de inspección y asistencia
-      técnica de All Yacht Service.
+      disponibilidad y prácticas de privacidad. Premium Yachts Spain presta sus
+      propios servicios de intermediación y venta de yates a través de su sitio
+      externo. All Yacht Service no opera ese sitio ni presta dichos servicios
+      de intermediación.
     </p>
   </section>
 

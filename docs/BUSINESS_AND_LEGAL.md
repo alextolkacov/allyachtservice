@@ -1,6 +1,6 @@
 # Business and legal invariants
 
-Last reviewed: 2026-11-30
+Last reviewed: 2026-12-04
 
 This is internal engineering guidance, not legal advice. Legal/business documentation is not a substitute for the source-of-truth legal configuration and must be updated whenever approved legal facts change.
 
@@ -17,15 +17,15 @@ Do not copy a legal identifier from this document into code. Read and verify the
 
 ### Durable rule
 
-Distinguish the public trading brand from its legal operator in notices, privacy handling, contracts and structured data. Do not imply that two commercial brands are separate legal entities.
+Distinguish the public trading brand from its legal operator in notices, privacy handling, contracts and structured data. Use the approved operator for each business; separate operators do not eliminate commercial conflicts.
 
 ### Current factual value
 
 - Trading brand: **All Yacht Service**.
-- Legal operator: **PREMIUM YACHTS SPAIN, S.L.**
-- Current pages state that All Yacht Service and Premium Yachts Spain are separate commercial brands/service areas operated by the same legal entity.
+- Owner-approved operator for the **local Sprint 11 candidate**: **SIA "Šķiperis"**, a company registered in Latvia. The released site still represents the former operator until an authorized cutover.
+- Premium Yachts Spain provides its own brokerage and yacht-sales services. The surveyor's COO role at Premium Yachts Spain and all conflict disclosures still apply.
 
-The current NIF, legal form, Mercantile Registry details, IRUS, CNAE, registered address and public office address are maintained only in [`src/data/legal.ts`](../src/data/legal.ts). They may change through an approved legal update.
+The [central legal configuration](../src/data/legal.ts) stores the company registration number and registered Latvian address separately from the [Spanish operational office](../src/data/site.ts). The company registration number is not a tax identifier. See the [Sprint 11 migration report](LEGAL_OPERATOR_MIGRATION_SPRINT_11.md) for the cutover gate.
 
 ## Surveyor identity and role
 
@@ -38,6 +38,7 @@ Use only approved professional descriptions and separate a professional role fro
 - Aleksandrs Tolkacovs is presented as an **IIMS-Certified Yacht and Small Craft Marine Surveyor and Licensed Captain**.
 - The yacht and small craft credential is the Professional Qualification recorded by IIMS, not a second award.
 - Current public company context identifies him as Chief Operating Officer of Premium Yachts Spain.
+- His responsible-contact role for All Yacht Service is Marine Surveyor; it does not represent a company officer or statutory representative role.
 
 The IIMS qualification and its supporting certificate belong to Aleksandrs personally. The full credential evidence is presented on the localized About pages, while relevant survey-service pages may use the compact [`SurveyorCredentials`](../src/components/SurveyorCredentials.astro) presentation. Never describe the trading brand or legal operator as IIMS-certified, and never imply IIMS endorsement of the business or a guaranteed survey outcome.
 
@@ -69,12 +70,12 @@ Never derive a VAT number from a Spanish NIF, use `vatID` schema, claim VIES/ROI
 
 ### Current factual value
 
-- `roiViesRegistered` is `false`.
+- No Spanish or Latvian tax identifier or VAT/VIES registration is asserted. Whether a tax identifier must be published is pending advice.
 - No `vatID` is published.
 - No professional liability insurance claim is approved in the repository.
 - `externalLegalReviewCompleted` is `false`.
 
-The operator's recorded internal approval and legal-data completeness are separate from external lawyer review.
+The former operator's approval does not carry over. The new operator's final policy approval, tax-disclosure decision and confirmed effective date are unset; the normal indexable build is blocked. The Terms retain Spanish law and their existing mandatory consumer-protection and dispute provisions pending professional review.
 
 ## Retention and privacy
 
@@ -87,6 +88,8 @@ Do not casually change enquiry, unsuccessful-quote, client-record or security-re
 General enquiries and unsuccessful quotations are configured for 12 months. Client and service records, security records and exceptional extensions use approved criteria rather than one universal fixed period. Read the complete current wording in [`src/data/legal.ts`](../src/data/legal.ts).
 
 The Contact privacy checkbox acknowledges that the visitor has read the Privacy Policy and understands enquiry handling. It is not blanket consent for every processing activity.
+
+The site change does not transfer historical enquiries, processor agreements, contracts or invoices. Confirm access, retention, lawful handling and any required notices for earlier records before the cutover.
 
 ## Service and reporting claims
 

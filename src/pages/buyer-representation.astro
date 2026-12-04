@@ -1,6 +1,6 @@
 ---
 import { buyerRepresentationPage } from '../data/buyer-representation';
-import { legalConfig } from '../data/legal';
+import { commercialRelationship } from '../i18n/commercial-relationship';
 import ServiceLayout from '../layouts/ServiceLayout.astro';
 import { createServiceSchema } from '../utils/seo';
 
@@ -272,11 +272,11 @@ const serviceSchema = createServiceSchema({
       disclosed before the assignment is accepted.
     </p>
     <p class="service-note">
-      All Yacht Service and Premium Yachts Spain are separate commercial brands
-      and service areas operated by {legalConfig.legalOperatorName}. Survey
-      findings remain professionally independent; the client may appoint another
-      surveyor, and the assignment may be declined if a relationship cannot be
-      appropriately disclosed or managed.
+      {commercialRelationship.en.operator}
+      {commercialRelationship.en.role}
+      {' '}Survey findings remain professionally independent; the client may
+      appoint another surveyor, and the assignment may be declined if a
+      relationship cannot be appropriately disclosed or managed.
     </p>
     <p>
       For external listings and the commercial relationship disclosure, see

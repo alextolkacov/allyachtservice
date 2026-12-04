@@ -10,6 +10,7 @@ export const spanishCookiePolicy = {
   pathname: '/es/cookie-policy',
   routeId: 'cookiePolicy',
   toc: [
+    { id: 'controller', label: 'Responsable del tratamiento' },
     {
       id: 'definitions',
       label: 'Qué son las cookies y el almacenamiento del navegador',

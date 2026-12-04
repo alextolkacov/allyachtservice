@@ -49,6 +49,10 @@ Current code uses `sessionStorage` for calculator handoff and a read/remove comp
 
 ## Secret review checklist
 
+The [operator migration](LEGAL_OPERATOR_MIGRATION_SPRINT_11.md) does not
+reassign provider accounts, data-processing terms or mailbox access. Verify
+those administratively without passing around existing credentials or broadening scopes.
+
 1. Review only filenames and variable names unless a credential holder is explicitly performing configuration.
 2. Ensure real local env files remain ignored and untracked.
 3. Scan the staged/current diff for key, token, password, cookie and private-key patterns without printing matched values.

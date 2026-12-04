@@ -78,7 +78,16 @@ export function createProfessionalServiceSchema(): StructuredData {
     '@id': businessEntityId,
     name: siteConfig.name,
     legalName: legalConfig.legalOperatorName,
-    taxID: legalConfig.taxId,
+    ...(legalConfig.taxId ? { taxID: legalConfig.taxId } : {}),
+    ...(legalConfig.companyRegistrationNumber
+      ? {
+          identifier: {
+            '@type': 'PropertyValue',
+            propertyID: 'Latvian company registration number',
+            value: legalConfig.companyRegistrationNumber,
+          },
+        }
+      : {}),
     url: siteConfig.url,
     telephone: siteConfig.contact.phone,
     email: siteConfig.contact.email,

@@ -1,5 +1,6 @@
 ---
 import PolicyPageLayout from '../../components/PolicyPageLayout.astro';
+import PolicyPartyDetails from '../../components/PolicyPartyDetails.astro';
 import { spanishTermsAndConditions } from '../../data/es/legal/terms-and-conditions';
 import { legalConfig } from '../../data/legal';
 import { getLegalPolicyWording } from '../../i18n/policy';
@@ -32,6 +33,7 @@ const legalWording = getLegalPolicyWording('es');
       El sitio web y los servicios ofrecidos bajo la marca All Yacht Service son
       operados y prestados contractualmente por {legalConfig.legalOperatorName}.
     </p>
+    <PolicyPartyDetails locale="es" kind="terms" />
   </section>
 
   <section id="information" aria-labelledby="information-heading">
@@ -101,8 +103,8 @@ const legalWording = getLegalPolicyWording('es');
     <h2 id="brokerage-heading">7. Yates en venta e intermediación externa</h2>
     <p>
       Los anuncios de yates se alojan en el sitio web externo de intermediación
-      Premium Yachts Spain, un área de servicios comerciales separada operada
-      por la misma entidad jurídica. All Yacht Service no mantiene ese
+      de Premium Yachts Spain, que presta sus propios servicios de
+      intermediación y venta de yates. All Yacht Service no mantiene ese
       inventario. La disponibilidad, el precio, la propiedad, las
       especificaciones y la información fiscal deben confirmarse con el
       intermediario del anuncio. Las relaciones comerciales pertinentes se

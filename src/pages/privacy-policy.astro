@@ -1,5 +1,6 @@
 ---
 import PolicyPageLayout from '../components/PolicyPageLayout.astro';
+import PolicyPartyDetails from '../components/PolicyPartyDetails.astro';
 import { legalConfig } from '../data/legal';
 import { getLegalPolicyWording } from '../i18n/policy';
 
@@ -48,39 +49,7 @@ const toc = [
       WhatsApp, attachments, enquiry communications, quotation requests and
       calculator-to-Contact transfers.
     </p>
-    <dl class="policy-facts">
-      <div>
-        <dt>Data controller and legal operator</dt>
-        <dd>{legalConfig.legalOperatorName}</dd>
-      </div>
-      {
-        legalConfig.legalForm && (
-          <div>
-            <dt>Legal form</dt>
-            <dd>{legalConfig.legalForm}</dd>
-          </div>
-        )
-      }
-      <div><dt>Trading name</dt><dd>{legalConfig.tradingName}</dd></div>
-      <div>
-        <dt>Contact address</dt><dd>{legalConfig.publicOfficeAddress}</dd>
-      </div>
-      <div>
-        <dt>Email</dt><dd>
-          <a href={`mailto:${legalConfig.email}`}>{legalConfig.email}</a>
-        </dd>
-      </div>
-      <div>
-        <dt>Phone</dt><dd>
-          <a href="tel:+34695718540">{legalConfig.phone}</a>
-        </dd>
-      </div>
-      <div>
-        <dt>Website</dt><dd>
-          <a href={legalConfig.websiteUrl}>{legalConfig.websiteUrl}</a>
-        </dd>
-      </div>
-    </dl>
+    <PolicyPartyDetails locale="en" kind="privacy" />
   </section>
 
   <section id="data-collected" aria-labelledby="data-collected-heading">
@@ -219,10 +188,10 @@ const toc = [
       <li>Public authorities where disclosure is legally required.</li>
     </ul>
     <p>
-      All Yacht Service and Premium Yachts Spain are separate commercial brands
-      and service areas operated by {legalConfig.legalOperatorName}. Access to
-      enquiry and service information is limited according to its purpose and
-      the relevant professional role.
+      Access to enquiry and service information is limited according to its
+      purpose and the relevant professional role. This notice does not cover
+      Premium Yachts Spain’s separate brokerage activities or itself transfer
+      data collected by a previous controller.
     </p>
   </section>
 
@@ -341,7 +310,9 @@ const toc = [
       request.
     </p>
     <p>
-      You may also complain to the
+      You may lodge a complaint with a competent supervisory authority, in
+      particular where you habitually reside or work, or where the alleged
+      infringement took place. In Spain you can contact the
       <a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer"
         >Spanish Data Protection Agency (AEPD) (external link)</a
       >.

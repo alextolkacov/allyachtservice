@@ -1,6 +1,7 @@
 ---
 import type { Locale } from '../data/languages';
 import { languages } from '../data/languages';
+import { legalConfig } from '../data/legal';
 import {
   getNavigationHref,
   getNavigationLinkLanguage,
@@ -25,6 +26,11 @@ interface Props {
 
 const { currentLocale, routeId } = Astro.props;
 const text = footerCopy[currentLocale];
+const legalOperatorLabel = {
+  en: 'Legal operator',
+  es: 'Titular del sitio web',
+  ru: 'Юридический оператор',
+}[currentLocale];
 const ui = getSharedUi(currentLocale);
 // Keep the existing dedicated Survey Tips link and its article-active state.
 const footerNavigation = primaryNavigation.filter(
@@ -232,7 +238,12 @@ const localizedFooter =
 
   <div class="footer-legal">
     <div class="site-container footer-legal-inner">
-      <p>&copy; {`${new Date().getFullYear()} ${siteConfig.name}`}</p>
+      <p>
+        &copy; {`${new Date().getFullYear()} ${siteConfig.name}`}
+        {' · '}<a href={getRequiredRoutePath('legalNotice', currentLocale)}
+          >{`${legalOperatorLabel}: ${legalConfig.legalOperatorName}`}</a
+        >
+      </p>
       <button type="button" class="footer-cookie-settings" data-cookie-settings>
         {
           currentLocale === 'es'

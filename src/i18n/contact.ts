@@ -1,4 +1,5 @@
 import { serviceLimits } from '../data/service-limits';
+import { legalConfig } from '../data/legal';
 import type { Locale } from '../data/languages';
 import type { ContactService } from '../utils/contact';
 
@@ -778,8 +779,7 @@ export const spanishContactPage = {
   privacy: {
     eyebrow: 'Privacidad',
     heading: 'Información de privacidad para consultas',
-    first:
-      'All Yacht Service utiliza la información enviada mediante este formulario únicamente para revisar su consulta, preparar un presupuesto y comunicarse sobre el servicio solicitado. El formulario está protegido por Cloudflare Turnstile y la consulta se envía a',
+    first: `${legalConfig.legalOperatorName}, responsable del tratamiento para All Yacht Service, utiliza la información enviada mediante este formulario únicamente para revisar su consulta, preparar un presupuesto y comunicarse sobre el servicio solicitado. El formulario está protegido por Cloudflare Turnstile y la consulta se envía a`,
     second:
       'No adjunte pasaportes, datos de pago, información médica ni otros documentos altamente sensibles. Consulte la',
     secondAfter:
@@ -853,8 +853,7 @@ export const russianContactPage = {
   privacy: {
     eyebrow: 'Конфиденциальность',
     heading: 'Обработка данных из запроса',
-    first:
-      'All Yacht Service использует информацию, отправленную через эту форму, только для рассмотрения вашего запроса, подготовки расчёта и общения по поводу требуемой услуги. Форма защищена Cloudflare Turnstile, а запрос направляется на',
+    first: `${legalConfig.legalOperatorName}, контролёр персональных данных All Yacht Service, использует информацию из этой формы только для рассмотрения вашего запроса, подготовки расчёта и общения по поводу требуемой услуги. Форма защищена Cloudflare Turnstile, а запрос направляется на`,
     second:
       'Не прикрепляйте паспорта, платёжные данные, медицинскую информацию или другие строго конфиденциальные документы. Ознакомьтесь с',
     policy: 'Политикой конфиденциальности',

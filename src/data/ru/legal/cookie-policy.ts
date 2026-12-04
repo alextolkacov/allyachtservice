@@ -10,6 +10,7 @@ export const russianCookiePolicy = {
   pathname: '/ru/cookie-policy',
   routeId: 'cookiePolicy',
   toc: [
+    { id: 'controller', label: 'Контролёр персональных данных' },
     {
       id: 'definitions',
       label: 'Что такое cookies и хранение данных в браузере',

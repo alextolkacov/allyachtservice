@@ -1,6 +1,6 @@
 import { serviceLimits } from '../service-limits';
 import { aboutUsPage } from '../about-us';
-import { legalConfig } from '../legal';
+import { commercialRelationship } from '../../i18n/commercial-relationship';
 import { siteConfig } from '../site';
 import { createContactHref } from '../../utils/contact';
 import type { LocalizedSection } from './types';
@@ -293,7 +293,7 @@ export const spanishAboutUsPage = {
       blocks: [
         {
           type: 'paragraph',
-          content: `Aleksandrs Tolkacovs es Director de Operaciones de Premium Yachts Spain. All Yacht Service y Premium Yachts Spain son marcas comerciales y áreas de servicio separadas operadas por ${legalConfig.legalOperatorName}.`,
+          content: `${commercialRelationship.es.operator} ${commercialRelationship.es.role}`,
         },
         {
           type: 'paragraph',

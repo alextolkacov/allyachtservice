@@ -4,6 +4,8 @@ Evidence reviewed 1 December 2026 (Europe/Madrid). This is a local audit and a s
 
 ## Google Business Profile and business information
 
+The registered-address and operator references in this audit describe the business at the time. See the [Sprint 11 migration](LEGAL_OPERATOR_MIGRATION_SPRINT_11.md) for the later local candidate.
+
 The [existing Google share link](https://share.google/WAqh1CRvuS0ogCGWO) identifies the same **All Yacht Service** entity found on the [public Google Maps listing](https://www.google.com/maps/search/?api=1&query=All+Yacht+Service+Altea) on 1 December. The share-link route reached a Google browser challenge; direct Maps results and details were accessible read-only, without using a private profile editor. The [Sprint 05 audit](SEO_SPANISH_LOCAL_SPRINT_05.md) supplies historical evidence for fields not shown on Maps. The [homepage](https://www.allyachtservice.com/), [Contact](https://www.allyachtservice.com/contact), [About](https://www.allyachtservice.com/about-us) and [Legal Notice](https://www.allyachtservice.com/legal-notice) were checked against the centralized website data, localized footer/Contact copy and business structured data.
 
 | Field                              | Website / approved source                                                                                    | Google evidence                                                                                                                                                                                                            | Discrepancy and action                                                                                                                                               |

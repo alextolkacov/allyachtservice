@@ -1,0 +1,135 @@
+---
+import type { Locale } from '../data/languages';
+import { legalConfig } from '../data/legal';
+import { siteConfig } from '../data/site';
+
+interface Props {
+  locale: Locale;
+  kind: 'notice' | 'privacy' | 'terms' | 'cookies';
+}
+
+const { locale, kind } = Astro.props;
+const copy = {
+  en: {
+    operator: 'Legal operator',
+    controller: 'Data controller',
+    registration: 'Company registration number',
+    country: 'Country of registration',
+    tradingName: 'Trading name',
+    registeredOffice: 'Registered office',
+    operationalOffice: 'Operational office in Spain',
+    email: 'Email',
+    phone: 'Telephone',
+    website: 'Website',
+    contact: 'Responsible contact',
+  },
+  es: {
+    operator: 'Titular y operador del sitio web',
+    controller: 'Responsable del tratamiento',
+    registration: 'Número de registro de la sociedad',
+    country: 'País de registro',
+    tradingName: 'Nombre comercial',
+    registeredOffice: 'Domicilio social',
+    operationalOffice: 'Oficina operativa en España',
+    email: 'Correo electrónico',
+    phone: 'Teléfono',
+    website: 'Sitio web',
+    contact: 'Contacto responsable',
+  },
+  ru: {
+    operator: 'Юридический оператор',
+    controller: 'Контролёр персональных данных',
+    registration: 'Регистрационный номер компании',
+    country: 'Страна регистрации',
+    tradingName: 'Торговое наименование',
+    registeredOffice: 'Юридический адрес',
+    operationalOffice: 'Операционный офис в Испании',
+    email: 'Электронная почта',
+    phone: 'Телефон',
+    website: 'Сайт',
+    contact: 'Ответственное контактное лицо',
+  },
+}[locale];
+const country = legalConfig.countryOfRegistration
+  ? new Intl.DisplayNames([locale], { type: 'region' }).of(
+      legalConfig.countryOfRegistration,
+    )
+  : null;
+const isController = kind === 'privacy' || kind === 'cookies';
+const showPublicContact = kind === 'notice' || kind === 'privacy';
+---
+
+<dl class="policy-facts">
+  <div>
+    <dt>{isController ? copy.controller : copy.operator}</dt>
+    <dd>{legalConfig.legalOperatorName}</dd>
+  </div>
+  {
+    showPublicContact && (
+      <div>
+        <>
+          <dt>{copy.tradingName}</dt>
+          <dd>{legalConfig.tradingName}</dd>
+        </>
+      </div>
+    )
+  }
+  <div>
+    <dt>{copy.registration}</dt>
+    <dd>{legalConfig.companyRegistrationNumber}</dd>
+  </div>
+  {
+    showPublicContact && (
+      <div>
+        <>
+          <dt>{copy.country}</dt>
+          <dd>{country}</dd>
+        </>
+      </div>
+    )
+  }
+  <div>
+    <dt>{copy.registeredOffice}</dt>
+    <dd>{legalConfig.registeredAddress}</dd>
+  </div>
+  {
+    showPublicContact && (
+      <div>
+        <dt>{copy.operationalOffice}</dt>
+        <dd>{legalConfig.publicOfficeAddress}</dd>
+      </div>
+    )
+  }
+  <div>
+    <dt>{copy.email}</dt>
+    <dd><a href={siteConfig.contact.emailHref}>{legalConfig.email}</a></dd>
+  </div>
+  {
+    showPublicContact && (
+      <>
+        <div>
+          <dt>{copy.phone}</dt>
+          <dd>
+            <a href={siteConfig.contact.phoneHref}>{legalConfig.phone}</a>
+          </dd>
+        </div>
+        <div>
+          <dt>{copy.website}</dt>
+          <dd>
+            <a href={legalConfig.websiteUrl}>{legalConfig.websiteUrl}</a>
+          </dd>
+        </div>
+      </>
+    )
+  }
+  {
+    kind === 'notice' && (
+      <div>
+        <dt>{copy.contact}</dt>
+        <dd>
+          {`${legalConfig.responsibleContactName} — ${legalConfig.responsibleContactPosition[locale]}, ${legalConfig.tradingName}`}
+        </dd>
+      </div>
+    )
+  }
+</dl>

@@ -1,5 +1,5 @@
 import type { HomeService } from '../home';
-import { legalConfig } from '../legal';
+import { commercialRelationship } from '../../i18n/commercial-relationship';
 import { createContactHref } from '../../utils/contact';
 
 export const russianHomeHero = {
@@ -175,7 +175,7 @@ export const russianHomeAbout = {
   paragraphs: [
     'All Yacht Service возглавляет Aleksandrs Tolkacovs — сертифицированный IIMS сюрвейер яхт и маломерных судов и лицензированный капитан с практическим опытом управления парусными и моторными яхтами в Средиземном и Балтийском морях, Ла-Манше и Бискайском заливе.',
     'В основе услуг — более 20 лет опыта в инженерии, обеспечении качества и управлении.',
-    `All Yacht Service и Premium Yachts Spain — отдельные коммерческие бренды и направления услуг, оператором которых является ${legalConfig.legalOperatorName} Техническая беспристрастность не означает раздельную корпоративную собственность; соответствующие коммерческие связи раскрываются до принятия задания.`,
+    `${commercialRelationship.ru.operator} ${commercialRelationship.ru.role} ${commercialRelationship.ru.conflict}`,
   ],
   link: {
     label: 'О сюрвейере и его профессиональной квалификации',

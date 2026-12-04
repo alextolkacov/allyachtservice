@@ -1,5 +1,7 @@
 ---
 import PolicyPageLayout from '../../components/PolicyPageLayout.astro';
+import PolicyPartyDetails from '../../components/PolicyPartyDetails.astro';
+import { commercialRelationship } from '../../i18n/commercial-relationship';
 import { legalConfig } from '../../data/legal';
 import { russianLegalNotice } from '../../data/ru/legal/legal-notice';
 import { getLegalPolicyWording } from '../../i18n/policy';
@@ -22,90 +24,9 @@ const legalWording = getLegalPolicyWording('ru');
     <h2 id="operator-heading">1. Оператор сайта</h2>
     <p>Подтверждённые сведения об операторе сайта:</p>
     <p>
-      All Yacht Service — специализированный бренд и направление услуг,
-      оператором которого является {legalConfig.legalOperatorName}. All Yacht
-      Service и Premium Yachts Spain — отдельные коммерческие бренды и
-      направления услуг одного и того же юридического лица.
+      {commercialRelationship.ru.operator}
     </p>
-    <dl class="policy-facts">
-      <div>
-        <dt>Юридический оператор</dt>
-        <dd>{legalConfig.legalOperatorName}</dd>
-      </div>
-      {
-        legalConfig.legalForm && (
-          <div>
-            <dt>Организационно-правовая форма</dt>
-            <dd>{legalConfig.legalForm}</dd>
-          </div>
-        )
-      }
-      <div>
-        <dt>Торговое наименование</dt><dd>{legalConfig.tradingName}</dd>
-      </div>
-      {
-        legalConfig.taxId && (
-          <div>
-            <dt>Налоговый идентификатор</dt>
-            <dd>NIF: {legalConfig.taxId}</dd>
-          </div>
-        )
-      }
-      {
-        legalConfig.registeredAddress && (
-          <div>
-            <dt>Зарегистрированный адрес</dt>
-            <dd>{legalConfig.registeredAddress}</dd>
-          </div>
-        )
-      }
-      <div>
-        <dt>Операционный адрес</dt>
-        <dd>{legalConfig.publicOfficeAddress}</dd>
-      </div>
-      <div>
-        <dt>Электронная почта</dt>
-        <dd>
-          <a href={`mailto:${legalConfig.email}`}>{legalConfig.email}</a>
-        </dd>
-      </div>
-      <div>
-        <dt>Телефон</dt>
-        <dd>
-          <a href="tel:+34695718540">{legalConfig.phone}</a>
-        </dd>
-      </div>
-      <div>
-        <dt>Домен</dt>
-        <dd>
-          <a href={legalConfig.websiteUrl}>{legalConfig.websiteUrl}</a>
-        </dd>
-      </div>
-      {
-        legalConfig.registryName && (
-          <div>
-            <dt>Торговый реестр</dt>
-            <dd>{legalConfig.registryName}</dd>
-          </div>
-        )
-      }
-      <div>
-        <dt>Регистрационная запись</dt>
-        <dd>{legalConfig.registryInscription}</dd>
-      </div>
-      <div>
-        <dt>IRUS</dt>
-        <dd>{legalConfig.irus}</dd>
-      </div>
-      <div>
-        <dt>CNAE</dt>
-        <dd>{legalConfig.cnae}</dd>
-      </div>
-      <div>
-        <dt>Ответственное контактное лицо</dt>
-        <dd>{legalConfig.responsibleContactName}, Операционный директор</dd>
-      </div>
-    </dl>
+    <PolicyPartyDetails locale="ru" kind="notice" />
   </section>
 
   <section
@@ -168,10 +89,9 @@ const legalWording = getLegalPolicyWording('ru');
     <h2 id="external-links-heading">6. Внешние ссылки</h2>
     <p>
       Внешние сайты самостоятельно контролируют своё содержание, условия,
-      доступность и правила конфиденциальности. Брокерский сайт Premium Yachts
-      Spain является внешним сайтом и отдельным направлением услуг того же
-      юридического лица; он поддерживает собственные актуальные объявления и
-      брокерскую информацию.
+      доступность и правила конфиденциальности. Premium Yachts Spain оказывает
+      собственные брокерские услуги и услуги по продаже яхт через внешний сайт.
+      All Yacht Service не управляет этим сайтом и не оказывает эти услуги.
     </p>
   </section>
 

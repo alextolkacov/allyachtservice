@@ -1,5 +1,6 @@
 ---
 import PolicyPageLayout from '../../components/PolicyPageLayout.astro';
+import PolicyPartyDetails from '../../components/PolicyPartyDetails.astro';
 import { spanishPrivacyPolicy } from '../../data/es/legal/privacy-policy';
 import { legalConfig } from '../../data/legal';
 import { getLegalPolicyWording } from '../../i18n/policy';
@@ -34,43 +35,7 @@ const legalWording = getLegalPolicyWording('es');
       sobre consultas, solicitudes de presupuesto y transferencias de las
       calculadoras al formulario de contacto.
     </p>
-    <dl class="policy-facts">
-      <div>
-        <dt>Responsable del tratamiento y operador legal</dt>
-        <dd>{legalConfig.legalOperatorName}</dd>
-      </div>
-      {
-        legalConfig.legalForm && (
-          <div>
-            <dt>Forma jurídica</dt>
-            <dd>{legalConfig.legalForm}</dd>
-          </div>
-        )
-      }
-      <div><dt>Nombre comercial</dt><dd>{legalConfig.tradingName}</dd></div>
-      <div>
-        <dt>Dirección de contacto</dt>
-        <dd>{legalConfig.publicOfficeAddress}</dd>
-      </div>
-      <div>
-        <dt>Correo electrónico</dt>
-        <dd>
-          <a href={`mailto:${legalConfig.email}`}>{legalConfig.email}</a>
-        </dd>
-      </div>
-      <div>
-        <dt>Teléfono</dt>
-        <dd>
-          <a href="tel:+34695718540">{legalConfig.phone}</a>
-        </dd>
-      </div>
-      <div>
-        <dt>Sitio web</dt>
-        <dd>
-          <a href={legalConfig.websiteUrl}>{legalConfig.websiteUrl}</a>
-        </dd>
-      </div>
-    </dl>
+    <PolicyPartyDetails locale="es" kind="privacy" />
   </section>
 
   <section id="data-collected" aria-labelledby="data-collected-heading">
@@ -232,10 +197,11 @@ const legalWording = getLegalPolicyWording('es');
       </li>
     </ul>
     <p>
-      All Yacht Service y Premium Yachts Spain son marcas comerciales y áreas de
-      servicio separadas operadas por {legalConfig.legalOperatorName}. El acceso
-      a la información sobre consultas y servicios se limita según su finalidad
-      y la función profesional correspondiente.
+      El acceso a los datos sobre consultas y servicios se limita según su
+      finalidad y la función profesional correspondiente. Esta política no
+      abarca la actividad de intermediación de Premium Yachts Spain ni supone
+      por sí misma la transferencia de datos recogidos por un responsable
+      anterior.
     </p>
   </section>
 
@@ -370,7 +336,9 @@ const legalWording = getLegalPolicyWording('es');
       antes de tramitar una solicitud.
     </p>
     <p>
-      También puede presentar una reclamación ante la
+      Puede presentar una reclamación ante una autoridad de control competente,
+      en particular en el lugar de su residencia habitual o de trabajo, o donde
+      se haya producido la presunta infracción. En España puede dirigirse a la
       <a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer">
         Agencia Española de Protección de Datos (AEPD) ({ui.externalWebsite})
         <span class="sr-only">, {ui.opensNewTab}</span>

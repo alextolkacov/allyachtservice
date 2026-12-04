@@ -796,13 +796,11 @@ assert(
   'The shared policy layout does not provide Russian interface and approved legal wording.',
 );
 for (const confirmedField of [
-  "legalOperatorName: 'PREMIUM YACHTS SPAIN, S.L.'",
+  `const legalOperatorName = 'SIA "Šķiperis"'`,
   "operatorType: 'legal-entity'",
-  "taxId: 'B06898027'",
+  "companyRegistrationNumber: '40003450628'",
   'enquiryRetentionMonths: 12',
   'unsuccessfulQuoteRetentionMonths: 12',
-  'finalPolicyOwnerApproved: true',
-  "policyOwnerApprovalDate: '2026-07-30'",
 ]) {
   assert(
     legalConfigSource.includes(confirmedField),
@@ -813,11 +811,9 @@ assert(
   Object.values(russianLegalPageSources).every((source) =>
     source.includes('locale="ru"'),
   ) &&
-    [
-      russianLegalPageSources.privacyPolicy,
-      russianLegalPageSources.legalNotice,
-      russianLegalPageSources.termsAndConditions,
-    ].every((source) => source.includes('legalConfig')),
+    Object.values(russianLegalPageSources).every((source) =>
+      source.includes('<PolicyPartyDetails'),
+    ),
   'Russian legal pages do not reuse the shared layout and central legal configuration.',
 );
 assert(
@@ -900,9 +896,14 @@ assert(
   !/Chief Operating Officer/u.test(
     `${russianAboutSource}\n${russianBuyerRepresentationSource}\n${russianYachtsForSalePageSource}`,
   ) &&
-    russianAboutSource.includes('Операционный директор') &&
-    russianBuyerRepresentationSource.includes('Операционный директор') &&
-    /Операционный\s+директор/u.test(russianYachtsForSalePageSource),
+    [
+      russianAboutSource,
+      russianBuyerRepresentationSource,
+      russianYachtsForSalePageSource,
+    ].every((source) => source.includes('commercialRelationship.ru.role')) &&
+    read('src/i18n/commercial-relationship.ts').includes(
+      'операционного директора Premium Yachts Spain',
+    ),
   'Russian commercial disclosures contain an untranslated role title.',
 );
 assert(
@@ -1712,7 +1713,7 @@ if (existsSync(distDirectory)) {
       );
     }
     for (const requiredDisclosure of [
-      'Premium Yachts Spain и All Yacht Service являются отдельными коммерческими',
+      'All Yacht Service — отдельное предприятие',
       'эта связь раскрывается до того, как All Yacht Service примет задание',
       'Покупатель вправе выбрать любого другого независимого сюрвейера',
       'технические заключения All Yacht Service должны оставаться профессионально независимыми',

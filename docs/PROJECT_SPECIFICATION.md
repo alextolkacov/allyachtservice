@@ -25,6 +25,7 @@ Current routes and service relationships are authoritative in [`src/data/navigat
 - Company, Contact and legal/policy information.
 
 The Yachts for Sale page is not an All Yacht Service inventory system. Live listing data, prices and availability are controlled by the external listing broker.
+The [Sprint 11 operator migration](LEGAL_OPERATOR_MIGRATION_SPRINT_11.md) concerns All Yacht Service only; Premium Yachts Spain retains its own brokerage business.
 
 ## Audiences
 

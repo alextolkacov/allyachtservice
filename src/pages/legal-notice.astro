@@ -1,5 +1,7 @@
 ---
 import PolicyPageLayout from '../components/PolicyPageLayout.astro';
+import PolicyPartyDetails from '../components/PolicyPartyDetails.astro';
+import { commercialRelationship } from '../i18n/commercial-relationship';
 import { legalConfig } from '../data/legal';
 import { getLegalPolicyWording } from '../i18n/policy';
 
@@ -30,79 +32,9 @@ const toc = [
     <h2 id="operator-heading">1. Website Operator</h2>
     <p>The verified website-operator details are:</p>
     <p>
-      All Yacht Service is a specialist yacht-surveying and marine-services
-      brand operated by {legalConfig.legalOperatorName}. All Yacht Service and
-      Premium Yachts Spain are separate commercial brands and service areas
-      operated by the same legal entity.
+      {commercialRelationship.en.operator}
     </p>
-    <dl class="policy-facts">
-      <div>
-        <dt>Legal operator</dt>
-        <dd>{legalConfig.legalOperatorName}</dd>
-      </div>
-      {
-        legalConfig.legalForm && (
-          <div>
-            <>
-              <dt>Legal form</dt>
-              <dd>{legalConfig.legalForm}</dd>
-            </>
-          </div>
-        )
-      }
-      <div><dt>Trading name</dt><dd>{legalConfig.tradingName}</dd></div>
-      <div>
-        <dt>Tax identification</dt>
-        <dd>NIF: {legalConfig.taxId}</dd>
-      </div>
-      {
-        legalConfig.registeredAddress && (
-          <div>
-            <>
-              <dt>Registered address</dt>
-              <dd>{legalConfig.registeredAddress}</dd>
-            </>
-          </div>
-        )
-      }
-      <div>
-        <dt>Operational and contact address</dt>
-        <dd>{legalConfig.publicOfficeAddress}</dd>
-      </div>
-      <div>
-        <dt>Email</dt><dd>
-          <a href={`mailto:${legalConfig.email}`}>{legalConfig.email}</a>
-        </dd>
-      </div>
-      <div>
-        <dt>Telephone</dt><dd>
-          <a href="tel:+34695718540">{legalConfig.phone}</a>
-        </dd>
-      </div>
-      <div>
-        <dt>Domain</dt><dd>
-          <a href={legalConfig.websiteUrl}>{legalConfig.websiteUrl}</a>
-        </dd>
-      </div>
-      <div>
-        <dt>Mercantile Registry</dt>
-        <dd>{legalConfig.registryName}</dd>
-      </div>
-      <div>
-        <dt>Registry inscription</dt>
-        <dd>{legalConfig.registryInscription}</dd>
-      </div>
-      <div><dt>IRUS</dt><dd>{legalConfig.irus}</dd></div>
-      <div><dt>CNAE</dt><dd>{legalConfig.cnae}</dd></div>
-      <div>
-        <dt>Responsible contact</dt>
-        <dd>
-          {legalConfig.responsibleContactName}, {
-            legalConfig.responsibleContactPosition
-          }
-        </dd>
-      </div>
-    </dl>
+    <PolicyPartyDetails locale="en" kind="notice" />
   </section>
 
   <section
@@ -157,10 +89,9 @@ const toc = [
     <h2 id="external-links-heading">6. External Links</h2>
     <p>
       External websites control their own content, terms, availability and
-      privacy practices. The Premium Yachts Spain brokerage website is a
-      separate commercial service area operated by the same legal entity. Its
-      listings and brokerage information are managed separately from All Yacht
-      Service surveying and technical-support activities.
+      privacy practices. Premium Yachts Spain provides its own brokerage and
+      yacht-sales services through its external website. All Yacht Service does
+      not operate that website or provide those brokerage services.
     </p>
   </section>
 

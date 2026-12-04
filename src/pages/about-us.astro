@@ -1,7 +1,7 @@
 ---
 import { serviceLimits } from '../data/service-limits';
 import { aboutUsPage } from '../data/about-us';
-import { legalConfig } from '../data/legal';
+import { commercialRelationship } from '../i18n/commercial-relationship';
 import { siteConfig } from '../data/site';
 import AboutProfileImage from '../components/AboutProfileImage.astro';
 import SurveyorCredentials from '../components/SurveyorCredentials.astro';
@@ -217,9 +217,8 @@ const personSchema: StructuredData = {
   <section aria-labelledby="premium-yachts-heading">
     <h2 id="premium-yachts-heading">Relationship with Premium Yachts Spain</h2>
     <p>
-      Aleksandrs Tolkacovs is Chief Operating Officer of Premium Yachts Spain.
-      All Yacht Service and Premium Yachts Spain are separate commercial brands
-      and service areas operated by {legalConfig.legalOperatorName}.
+      {commercialRelationship.en.operator}
+      {commercialRelationship.en.role}
     </p>
     <p>
       This relationship provides practical insight into yacht transactions,

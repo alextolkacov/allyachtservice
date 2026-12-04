@@ -1,5 +1,5 @@
 import type { HomeService } from '../home';
-import { legalConfig } from '../legal';
+import { commercialRelationship } from '../../i18n/commercial-relationship';
 import { createContactHref } from '../../utils/contact';
 
 export const spanishHomeHero = {
@@ -175,7 +175,7 @@ export const spanishHomeAbout = {
   paragraphs: [
     'All Yacht Service está dirigido por Aleksandrs Tolkacovs, inspector naval de yates y embarcaciones menores certificado por IIMS y capitán titulado, con experiencia práctica en la operación de veleros y yates a motor en el Mediterráneo, el mar Báltico, el canal de la Mancha y el golfo de Vizcaya.',
     'Los servicios cuentan con el respaldo de más de 20 años de experiencia en ingeniería, control de calidad y gestión.',
-    `All Yacht Service y Premium Yachts Spain son marcas comerciales y áreas de servicio separadas operadas por ${legalConfig.legalOperatorName} La imparcialidad técnica no implica una titularidad empresarial distinta; las relaciones comerciales pertinentes se comunican antes de aceptar el encargo.`,
+    `${commercialRelationship.es.operator} ${commercialRelationship.es.role} ${commercialRelationship.es.conflict}`,
   ],
   link: {
     label: 'Conocer al inspector y consultar sus cualificaciones',

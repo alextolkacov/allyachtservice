@@ -1,5 +1,6 @@
 ---
 import PolicyPageLayout from '../../components/PolicyPageLayout.astro';
+import PolicyPartyDetails from '../../components/PolicyPartyDetails.astro';
 import { legalConfig } from '../../data/legal';
 import { russianPrivacyPolicy } from '../../data/ru/legal/privacy-policy';
 import { getLegalPolicyWording } from '../../i18n/policy';
@@ -34,45 +35,7 @@ const legalWording = getLegalPolicyWording('ru');
       обращениям, запросы ценовых предложений и передачу данных из калькуляторов
       в форму обратной связи.
     </p>
-    <dl class="policy-facts">
-      <div>
-        <dt>Оператор персональных данных и юридический оператор</dt>
-        <dd>{legalConfig.legalOperatorName}</dd>
-      </div>
-      {
-        legalConfig.legalForm && (
-          <div>
-            <dt>Организационно-правовая форма</dt>
-            <dd>{legalConfig.legalForm}</dd>
-          </div>
-        )
-      }
-      <div>
-        <dt>Торговое наименование</dt><dd>{legalConfig.tradingName}</dd>
-      </div>
-      <div>
-        <dt>Контактный адрес</dt>
-        <dd>{legalConfig.publicOfficeAddress}</dd>
-      </div>
-      <div>
-        <dt>Электронная почта</dt>
-        <dd>
-          <a href={`mailto:${legalConfig.email}`}>{legalConfig.email}</a>
-        </dd>
-      </div>
-      <div>
-        <dt>Телефон</dt>
-        <dd>
-          <a href="tel:+34695718540">{legalConfig.phone}</a>
-        </dd>
-      </div>
-      <div>
-        <dt>Сайт</dt>
-        <dd>
-          <a href={legalConfig.websiteUrl}>{legalConfig.websiteUrl}</a>
-        </dd>
-      </div>
-    </dl>
+    <PolicyPartyDetails locale="ru" kind="privacy" />
   </section>
 
   <section id="data-collected" aria-labelledby="data-collected-heading">
@@ -234,11 +197,10 @@ const legalWording = getLegalPolicyWording('ru');
       </li>
     </ul>
     <p>
-      All Yacht Service и Premium Yachts Spain — это отдельные коммерческие
-      бренды и направления услуг, оператором которых является {
-        legalConfig.legalOperatorName
-      }. Доступ к информации об обращениях и услугах ограничивается в
-      соответствии с целью обработки и соответствующей профессиональной ролью.
+      Доступ к данным о запросах и услугах ограничен целью обработки и
+      профессиональными обязанностями. Эта политика не распространяется на
+      брокерскую деятельность Premium Yachts Spain и сама по себе не означает
+      передачу данных, собранных прежним контролёром.
     </p>
   </section>
 
@@ -368,7 +330,9 @@ const legalWording = getLegalPolicyWording('ru');
       >. До выполнения запроса может потребоваться разумная проверка личности.
     </p>
     <p>
-      Вы также можете подать жалобу в
+      Вы можете подать жалобу в компетентный надзорный орган, в частности по
+      месту обычного проживания, работы или предполагаемого нарушения. В Испании
+      можно обратиться в
       <a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer">
         Испанское агентство по защите данных, AEPD ({ui.externalWebsite})
         <span class="sr-only">, {ui.opensNewTab}</span>

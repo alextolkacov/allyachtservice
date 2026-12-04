@@ -32,6 +32,8 @@ The language switcher in [`src/components/LanguageSwitcher.astro`](../src/compon
 
 Page data and Astro markup currently coexist. Match the neighboring pattern instead of forcing a broad abstraction.
 
+Use the [central legal configuration](../src/data/legal.ts) for the legal name and registration, and the localized policy facts for their labels. Never translate the registered company name or substitute the registered Latvian address for the Altea office. Localized commercial copy must distinguish the operator from Premium Yachts Spain while retaining the conflict disclosures.
+
 ## Canonical internal values
 
 Localization changes presentation, never domain identity:

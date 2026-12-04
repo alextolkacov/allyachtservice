@@ -5,6 +5,13 @@ import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const read = (path) => readFileSync(resolve(root, path), 'utf8');
+const operator = 'SIA "Šķiperis"';
+const visible = (html) =>
+  html
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/giu, '')
+    .replace(/<[^>]+>/gu, '')
+    .replace(/&(?:quot|#34|#x22);/gu, '"')
+    .replace(/\s+/gu, ' ');
 const page = (path) =>
   read(`dist/${path === '/' ? 'index' : path.slice(1)}.html`);
 const section = (html, id) => {
@@ -68,11 +75,11 @@ for (const prefix of ['', '/es', '/ru']) {
   assert.ok(home.includes(`href="${prefix}/about-us"`));
   assert.ok(home.includes(`href="${prefix}/pre-purchase-survey-calculator"`));
   assert.ok(home.includes('Aleksandrs Tolkacovs') && home.includes('IIMS'));
-  assert.ok(home.includes('PREMIUM YACHTS SPAIN, S.L.'));
+  assert.ok(visible(home).includes(operator));
   const survey = page(`${prefix}/pre-purchase-survey`);
   assert.ok(
     survey.includes('id="survey-relationship-heading"') &&
-      survey.includes('PREMIUM YACHTS SPAIN, S.L.'),
+      visible(survey).includes(operator),
   );
   assert.ok(survey.includes(`href="${prefix}/about-us"`));
   const buyer = page(`${prefix}/buyer-representation`);
@@ -82,7 +89,7 @@ for (const prefix of ['', '/es', '/ru']) {
   );
   const sales = page(`${prefix}/yachts-for-sale`);
   assert.ok(
-    sales.includes('PREMIUM YACHTS SPAIN, S.L.') &&
+    visible(sales).includes(operator) &&
       sales.includes('https://www.premiumyachts.es/yacht-brokerage'),
   );
   assert.ok(
@@ -91,6 +98,32 @@ for (const prefix of ['', '/es', '/ru']) {
     ),
   );
   const about = page(`${prefix}/about-us`);
+  const disclosure =
+    prefix === '/es'
+      ? 'Director de Operaciones de Premium Yachts Spain'
+      : prefix === '/ru'
+        ? 'операционного директора Premium Yachts Spain'
+        : 'Chief Operating Officer of Premium Yachts Spain';
+  for (const [label, html] of Object.entries({
+    home,
+    survey,
+    buyer,
+    sales,
+    about,
+  })) {
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/u)?.[1] ?? '';
+    assert.ok(
+      visible(main).includes(operator),
+      `${prefix}/${label}: no visible separate operator statement`,
+    );
+    assert.ok(
+      visible(main).includes(disclosure),
+      `${prefix}/${label}: missing brokerage role disclosure`,
+    );
+  }
+  const contactNotice = section(page(`${prefix}/contact`), 'privacy-notice');
+  assert.ok(visible(contactNotice).includes(operator));
+  assert.ok(contactNotice.includes('mailto:info@allyachtservice.com'));
   assert.ok(
     about.includes('data-certificate-open') &&
       about.includes('data-certificate-dialog') &&
@@ -111,6 +144,11 @@ for (const prefix of ['', '/es', '/ru']) {
 const files = htmlFiles('dist');
 for (const file of files) {
   const html = read(file);
+  assert.doesNotMatch(
+    visible(html),
+    /PREMIUM YACHTS SPAIN, S\.L\.|B06898027|1000174884885|A-175501|C\/ Gran Bretaña|same legal entity|misma entidad jurídica|тог[о] же юридического лица/iu,
+    file,
+  );
   // Genuine sales-page translations remain in the language selector, not the primary menu.
   const header = (
     html.match(/<header\b[^>]*>[\s\S]*?<\/header>/u)?.[0] ?? ''
@@ -135,6 +173,13 @@ for (const file of files) {
     (schema) => schema['@type'] === 'ProfessionalService',
   )) {
     assert.equal(business['@id'], 'https://www.allyachtservice.com/#business');
+    assert.equal(business.name, 'All Yacht Service');
+    assert.equal(business.legalName, operator);
+    assert.equal(business.identifier?.value, '40003450628');
+    assert.equal(business.identifier?.['@type'], 'PropertyValue');
+    assert.equal(business.address?.addressLocality, 'Altea');
+    assert.equal(business.address?.addressCountry, 'ES');
+    assert.ok(!('taxID' in business) && !('vatID' in business));
     assert.ok(
       !/IIMS|certif|licensed captain/iu.test(business.description),
       `${file}: personal qualifications attributed to business`,

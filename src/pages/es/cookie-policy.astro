@@ -1,5 +1,6 @@
 ---
 import PolicyPageLayout from '../../components/PolicyPageLayout.astro';
+import PolicyPartyDetails from '../../components/PolicyPartyDetails.astro';
 import { spanishCookiePolicy } from '../../data/es/legal/cookie-policy';
 import { getSharedUi } from '../../i18n/ui';
 
@@ -17,6 +18,11 @@ const ui = getSharedUi('es');
   toc={page.toc}
   locale="es"
 >
+  <section id="controller" aria-labelledby="controller-heading">
+    <h2 id="controller-heading">Responsable del tratamiento</h2>
+    <PolicyPartyDetails locale="es" kind="cookies" />
+  </section>
+
   <section id="definitions" aria-labelledby="definitions-heading">
     <h2 id="definitions-heading">
       1. Qué son las cookies y el almacenamiento del navegador

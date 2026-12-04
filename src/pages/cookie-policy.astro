@@ -1,7 +1,9 @@
 ---
 import PolicyPageLayout from '../components/PolicyPageLayout.astro';
+import PolicyPartyDetails from '../components/PolicyPartyDetails.astro';
 
 const toc = [
+  { id: 'controller', label: 'Data Controller' },
   { id: 'definitions', label: 'What are cookies and browser storage?' },
   { id: 'technologies', label: 'Technologies used' },
   { id: 'calculator-storage', label: 'Calculator sessionStorage' },
@@ -21,6 +23,11 @@ const toc = [
   routeId="cookiePolicy"
   toc={toc}
 >
+  <section id="controller" aria-labelledby="controller-heading">
+    <h2 id="controller-heading">Data Controller</h2>
+    <PolicyPartyDetails locale="en" kind="cookies" />
+  </section>
+
   <section id="definitions" aria-labelledby="definitions-heading">
     <h2 id="definitions-heading">1. What Are Cookies and Browser Storage?</h2>
     <p>
