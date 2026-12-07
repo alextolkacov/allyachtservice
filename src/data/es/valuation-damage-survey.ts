@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../surveyor-credentials';
 import { serviceLimits } from '../service-limits';
 import { valuationDamageSurveyPage } from '../valuation-damage-survey';
 import { siteConfig } from '../site';
@@ -232,8 +233,7 @@ const clients = [
 
 const whyChoose = [
   'Evaluación técnica independiente y centrada en el cliente',
-  'Inspector naval de yates y embarcaciones menores certificado por IIMS',
-  'Yacht & Small Craft Professional Qualification',
+  `Cualificación profesional: ${IIMS_QUALIFICATION}`,
   'Capitán titulado',
   'Más de 20 años de experiencia en ingeniería, control de calidad y gestión',
   'Recopilación estructurada de pruebas e informes fotográficos',
@@ -311,8 +311,7 @@ export const spanishValuationDamageSurveyPage = {
         },
         {
           type: 'paragraph',
-          content:
-            'Los servicios son realizados por Aleksandrs Tolkacovs, Inspector naval de yates y embarcaciones menores certificado por IIMS y capitán titulado.',
+          content: `Los servicios son realizados por Aleksandrs Tolkacovs, capitán titulado y titular de la cualificación «${IIMS_QUALIFICATION}».`,
         },
       ],
     },

@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../surveyor-credentials';
 import type { SurveyTipsArticle, SurveyTipsImage } from './types';
 
 const articleImage = {
@@ -32,8 +33,7 @@ export const deckMoistureSoftSpotsArticle = {
     'Marine surveyor inspecting a yacht deck for possible moisture',
   author: {
     name: 'Aleksandrs Tolkacovs',
-    professionalDescription:
-      'IIMS-Certified Yacht and Small Craft Marine Surveyor',
+    professionalDescription: `${IIMS_QUALIFICATION}`,
   },
   breadcrumbs: [
     { label: 'Home', href: '/' },

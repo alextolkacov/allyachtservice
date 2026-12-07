@@ -1,3 +1,5 @@
+import { IIMS_QUALIFICATION } from './surveyor-credentials';
+
 export const siteConfig = {
   name: 'All Yacht Service',
   url: 'https://www.allyachtservice.com',
@@ -5,8 +7,8 @@ export const siteConfig = {
   businessDescription:
     'Professional yacht surveying and technical support based in Altea, Alicante, Spain, with Mediterranean assignments by arrangement.',
   professionalDescription:
-    'IIMS-Certified Yacht and Small Craft Marine Surveyor and Licensed Captain.',
-  qualification: 'Yacht & Small Craft Professional Qualification',
+    'Yacht and small craft marine surveyor and licensed captain.',
+  qualification: IIMS_QUALIFICATION,
   contact: {
     phone: '+34 695 718 540',
     phoneHref: 'tel:+34695718540',

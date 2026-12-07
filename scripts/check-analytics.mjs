@@ -7,6 +7,11 @@ import { webcrypto as crypto } from 'node:crypto';
 import { TextEncoder } from 'node:util';
 import { runInNewContext } from 'node:vm';
 import ts from 'typescript';
+import {
+  CONSENT_KEY as storageKey,
+  LEGACY_CONSENT_KEY,
+  readConsent,
+} from '../src/utils/consent.ts';
 
 const { Request, Response, FormData } = globalThis;
 
@@ -55,10 +60,21 @@ function browser({
   const analytics = loadAnalytics();
   const handlers = new Map();
   const buttons = Object.fromEntries(
-    ['settings', 'accept', 'reject'].map((name) => [
+    [
+      'settings',
+      'accept',
+      'reject',
+      'preferences',
+      'form',
+      'analytics',
+      'advertising',
+      'error',
+    ].map((name) => [
       name,
       {
         addEventListener: (_event, handler) => handlers.set(name, handler),
+        setAttribute() {},
+        querySelector: () => ({ focus() {} }),
         focus() {},
       },
     ]),
@@ -66,8 +82,9 @@ function browser({
   const panel = {
     hidden: true,
     dataset: { measurementId: 'G-3WDX4NP4TW' },
+    addEventListener() {},
     querySelector: (selector) =>
-      selector.includes('accept') ? buttons.accept : buttons.reject,
+      buttons[selector.slice('[data-consent-'.length, -1)],
   };
   const loadedScripts = [];
   const cookies = new Map();
@@ -92,7 +109,9 @@ function browser({
       else cookies.set(name, cookieValue);
     },
   };
-  const window = {};
+  const window = {
+    addEventListener: (event, handler) => handlers.set(event, handler),
+  };
   const location = {
     origin: 'https://www.allyachtservice.com',
     hostname: 'www.allyachtservice.com',
@@ -103,6 +122,7 @@ function browser({
   const localStorage = {
     getItem: (key) => store.get(key) ?? null,
     setItem: (key, value) => store.set(key, value),
+    removeItem: (key) => store.delete(key),
   };
   runInNewContext(browserScript, {
     document,
@@ -113,7 +133,15 @@ function browser({
     URL,
     encodeURIComponent,
     exports: {},
-    require: () => analytics,
+    require: (id) =>
+      id.endsWith('/consent')
+        ? {
+            CONSENT_KEY: storageKey,
+            LEGACY_CONSENT_KEY,
+            readConsent,
+            NO_CONSENT: { analytics: false, advertising: false },
+          }
+        : analytics,
   });
   return {
     panel,
@@ -123,13 +151,23 @@ function browser({
     store,
     analytics,
     click: (name) => handlers.get(name)?.(),
+    choose(analyticsChoice, advertisingChoice) {
+      buttons.analytics.checked = analyticsChoice;
+      buttons.advertising.checked = advertisingChoice;
+      handlers.get('form')({ preventDefault() {} });
+    },
+    storageChange: () => handlers.get('storage')({ key: storageKey }),
     get reloads() {
       return reloads;
     },
   };
 }
 
-const storageKey = 'ays:analytics-consent:v1';
+const choice = (visit) => JSON.parse(visit.store.get(storageKey));
+const rejectBoth = { analytics: false, advertising: false };
+const acceptBoth = { analytics: true, advertising: true };
+const analyticsOnly = { analytics: true, advertising: false };
+const advertisingOnly = { analytics: false, advertising: true };
 const firstVisit = browser({ search: '?email=private@example.com' });
 assert.equal(firstVisit.panel.hidden, false);
 assert.equal(firstVisit.loadedScripts.length, 0);
@@ -137,7 +175,7 @@ assert.equal(firstVisit.window.dataLayer, undefined);
 assert.equal(firstVisit.cookies.size, 0);
 
 firstVisit.click('reject');
-assert.equal(firstVisit.store.get(storageKey), 'denied');
+assert.deepEqual(choice(firstVisit), rejectBoth);
 assert.equal(firstVisit.loadedScripts.length, 0);
 assert.equal(firstVisit.cookies.size, 0);
 
@@ -147,7 +185,7 @@ assert.equal(rejectedReturn.loadedScripts.length, 0);
 rejectedReturn.click('settings');
 assert.equal(rejectedReturn.panel.hidden, false);
 rejectedReturn.click('accept');
-assert.equal(rejectedReturn.store.get(storageKey), 'granted');
+assert.deepEqual(choice(rejectedReturn), acceptBoth);
 assert.equal(rejectedReturn.loadedScripts.length, 1);
 assert.equal(
   rejectedReturn.loadedScripts[0].src,
@@ -212,16 +250,88 @@ assert.equal(reloaded.panel.hidden, true);
 assert.equal(reloaded.loadedScripts.length, 1);
 reloaded.cookies.set('_ga', 'test');
 reloaded.cookies.set('_ga_123', 'test');
+reloaded.cookies.set('_gcl_au', 'test');
+reloaded.cookies.set('security-token', 'test');
 reloaded.click('settings');
 reloaded.click('reject');
-assert.equal(reloaded.store.get(storageKey), 'denied');
-assert.equal(reloaded.cookies.size, 0);
+assert.deepEqual(choice(reloaded), rejectBoth);
+assert.deepEqual([...reloaded.cookies.keys()], ['security-token']);
 assert.equal(reloaded.reloads, 1);
+assert.equal(reloaded.window['ga-disable-G-3WDX4NP4TW'], true);
 assert.equal(
-  [...reloaded.window.dataLayer.at(-1)][2].analytics_storage,
-  'denied',
+  reloaded.window.dataLayer.length,
+  4,
+  'No withdrawal ping is queued',
 );
 assert.equal(browser({ store: reloaded.store }).loadedScripts.length, 0);
+
+for (const state of [rejectBoth, acceptBoth, analyticsOnly, advertisingOnly]) {
+  const visit = browser();
+  visit.choose(state.analytics, state.advertising);
+  assert.deepEqual(choice(visit), state);
+  for (const pathname of ['/', '/es', '/ru']) {
+    const returned = browser({ store: visit.store, pathname });
+    assert.equal(returned.loadedScripts.length, Number(state.analytics));
+    assert.equal(returned.panel.hidden, true);
+    if (state.analytics) {
+      assert.equal(
+        returned.loadedScripts[0].src,
+        'https://www.googletagmanager.com/gtm.js?id=G-3WDX4NP4TW',
+      );
+      for (const key of ['ad_storage', 'ad_user_data', 'ad_personalization']) {
+        assert.equal([...returned.window.dataLayer[1]][2][key], 'denied');
+      }
+    } else assert.equal(returned.window.dataLayer, undefined);
+  }
+}
+
+for (const legacy of ['granted', 'denied', 'unknown']) {
+  const store = new Map([[LEGACY_CONSENT_KEY, legacy]]);
+  const returning = browser({ store });
+  assert.equal(returning.panel.hidden, false);
+  assert.equal(returning.loadedScripts.length, Number(legacy === 'granted'));
+  assert.equal(store.has(storageKey), false);
+  returning.choose(legacy === 'granted', false);
+  assert.equal(store.has(LEGACY_CONSENT_KEY), false);
+  assert.deepEqual(
+    choice(returning),
+    legacy === 'granted' ? analyticsOnly : rejectBoth,
+  );
+}
+for (const invalid of [
+  'null',
+  'true',
+  '{bad',
+  '{"analytics":true}',
+  '{"analytics":"true","advertising":false}',
+]) {
+  const malformed = browser({
+    store: new Map([
+      [storageKey, invalid],
+      [LEGACY_CONSENT_KEY, 'granted'],
+    ]),
+  });
+  assert.equal(malformed.panel.hidden, false);
+  assert.equal(malformed.loadedScripts.length, 0);
+}
+
+const withdrawing = browser();
+withdrawing.click('accept');
+withdrawing.choose(true, false);
+assert.deepEqual(choice(withdrawing), analyticsOnly);
+assert.equal(withdrawing.loadedScripts.length, 1);
+assert.equal(withdrawing.reloads, 0);
+withdrawing.choose(false, true);
+assert.deepEqual(choice(withdrawing), advertisingOnly);
+assert.equal(withdrawing.reloads, 1);
+assert.equal(browser({ store: withdrawing.store }).loadedScripts.length, 0);
+const otherTab = browser({
+  store: new Map([[storageKey, JSON.stringify(analyticsOnly)]]),
+});
+otherTab.store.set(storageKey, JSON.stringify(rejectBoth));
+otherTab.storageChange();
+assert.equal(otherTab.window['ga-disable-G-3WDX4NP4TW'], true);
+assert.equal(otherTab.reloads, 1);
 
 const blockedStorage = browser({
   store: {

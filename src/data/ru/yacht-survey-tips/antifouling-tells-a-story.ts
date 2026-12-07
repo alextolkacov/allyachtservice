@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../../surveyor-credentials';
 import type {
   SurveyTipArticlePageData,
   SurveyTipsArticle,
@@ -39,8 +40,7 @@ export const russianAntifoulingTellsAStoryArticle = {
     'Памятка All Yacht Service по осмотру антифоулинга и подводной части корпуса перед покупкой подержанной яхты',
   author: {
     name: 'Aleksandrs Tolkacovs',
-    professionalDescription:
-      'Сертифицированный IIMS сюрвейер яхт и маломерных судов',
+    professionalDescription: `Профессиональная квалификация: ${IIMS_QUALIFICATION}`,
   },
   breadcrumbs: [
     { label: 'Главная', href: '/ru' },

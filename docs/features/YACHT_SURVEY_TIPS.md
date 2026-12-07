@@ -80,6 +80,14 @@ Do not create locale-specific Person/Business entities.
 
 ## Author-spacing regression
 
+When identifying Aleksandrs Tolkacovs' award in current author copy, use the exact
+`IIMS_QUALIFICATION` from [surveyor credentials](../../src/data/surveyor-credentials.ts):
+**IIMS Professional Qualification in Yacht & Small Craft Marine Surveying**.
+Localize the surrounding sentence, not the award title. Keep licensed captain
+and other approved biography facts. A schema job title describes the profession;
+the award is a separate Person credential. Do not revise old infographic bytes
+to match current author wording or imply that the company holds the award.
+
 The article metadata component must render visible whitespace between localized prefix and the author name:
 
 - `By Aleksandrs Tolkacovs`

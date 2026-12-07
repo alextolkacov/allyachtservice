@@ -41,9 +41,8 @@ const ui = getSharedUi('es');
   <section id="technologies" aria-labelledby="technologies-heading">
     <h2 id="technologies-heading">2. Tecnologías utilizadas</h2>
     <p>
-      El siguiente inventario se basa en el código fuente actual. Debe volver a
-      auditarse antes de añadir scripts, contenidos incrustados, analítica,
-      publicidad o herramientas de consentimiento.
+      La tabla explica qué datos guarda o consulta el sitio en su navegador y
+      cuándo necesita su consentimiento.
     </p>
     <div
       class="policy-table-scroll"
@@ -98,12 +97,15 @@ const ui = getSharedUi('es');
           <tr>
             <th scope="row"><code>ays:contact-prefill</code></th>
             <td>All Yacht Service</td>
-            <td>
-              Lee valores temporales para completar el formulario de contacto si
-              esta clave de compatibilidad ya está presente. El código fuente
-              actual no crea la clave.
-            </td>
-            <td>Entrada de compatibilidad en <code>sessionStorage</code></td>
+            <td
+              >Si su navegador ya contiene datos del formulario de contacto
+              guardados con esta clave, pueden utilizarse para rellenar el
+              formulario. Este sitio no guarda datos nuevos con esta clave.</td
+            >
+            <td
+              >Datos opcionales del formulario en <code>sessionStorage</code
+              ></td
+            >
             <td>
               Sesión del navegador; se elimina después de un envío correcto o
               cuando los datos están mal formados.
@@ -129,9 +131,9 @@ const ui = getSharedUi('es');
             <td>Formulario de contacto</td>
           </tr>
           <tr>
-            <th scope="row"><code>ays:analytics-consent:v1</code></th>
+            <th scope="row"><code>ays:cookie-consent:v2</code></th>
             <td>All Yacht Service</td>
-            <td>Recuerda su elección sobre analítica.</td>
+            <td>Recuerda sus preferencias sobre analítica y publicidad.</td>
             <td><code>localStorage</code> propio</td>
             <td>Hasta que cambie su elección o borre los datos del sitio.</td>
             <td>No; necesario para respetar su elección</td>
@@ -178,31 +180,23 @@ const ui = getSharedUi('es');
       formulario de contacto sin enviarla.
     </p>
     <p>
-      La página de contacto también comprueba la clave de compatibilidad
-      <code>ays:contact-prefill</code>. Si ya está presente, puede contener
-      valores de servicio, embarcación, fecha, mensaje, origen y resumen de la
-      calculadora utilizados para completar campos limitados del formulario. El
-      código fuente actual no crea esta clave. Elimina los datos mal formados y
-      la clave después de un envío correcto; en los demás casos, su duración
-      depende de la sesión del navegador.
+      Si <code>ays:contact-prefill</code> ya se encuentra en su navegador, el formulario
+      de contacto puede usar esos datos para rellenar el servicio, la embarcación,
+      la fecha, el mensaje, el origen de la consulta o el resumen de la calculadora.
+      Los datos se eliminan si no son válidos o después de un envío correcto; de lo
+      contrario, se conservan hasta que termina la sesión.
     </p>
   </section>
 
   <section id="turnstile-storage" aria-labelledby="turnstile-storage-heading">
     <h2 id="turnstile-storage-heading">4. Turnstile</h2>
     <p>
-      Cloudflare Turnstile realiza comprobaciones en el navegador y crea un
-      token que el servidor valida antes de aceptar el envío de un formulario de
-      contacto. El repositorio utiliza representación implícita con la acción
-      <code>contact</code> y un tema claro. No selecciona expresamente un modo invisible
-      o no interactivo ni configura preautorización en el código fuente.
+      Cloudflare Turnstile ayuda a proteger el formulario de contacto frente a
+      abusos automatizados. Comprueba el navegador y genera un token de corta
+      duración que verificamos antes de aceptar la consulta.
     </p>
     <p>
-      El tipo de widget y la configuración de preautorización de la cuenta se
-      controlan en Cloudflare y deben confirmarse allí antes de producción. Por
-      ello, este inventario no indica que <code>cf_clearance</code> se utilice con
-      certeza ni inventa nombres de cookies del proveedor. Consulte la
-      <a
+      Consulte la <a
         href="https://www.cloudflare.com/turnstile-privacy-policy/"
         target="_blank"
         rel="noopener noreferrer"
@@ -221,9 +215,23 @@ const ui = getSharedUi('es');
     <p>
       Google Analytics 4 mide las visitas solo después de que acepte la
       analítica. Antes de aceptarla o después de rechazarla, no se carga la
-      etiqueta de Google ni se envían visitas a Analytics. El almacenamiento y
-      la personalización publicitarios permanecen desactivados. El sitio no
-      añade etiquetas de conversión o remarketing de Google Ads.
+      etiqueta de Google ni se envían visitas a Analytics.
+    </p>
+    <p>
+      Las preferencias de analítica y publicidad son independientes. Este sitio
+      no carga ninguna etiqueta de Google Ads ni instala cookies de Google Ads.
+      No tiene activados ni la medición publicitaria ni el remarketing. La
+      opción de publicidad guarda su elección, pero no activa el seguimiento ni
+      autoriza el seguimiento publicitario futuro. Si incorporamos alguna de
+      estas funciones, actualizaremos esta política y le pediremos su
+      consentimiento expreso para la publicidad antes de activarla.
+    </p>
+    <p>
+      La propiedad de Google Analytics de All Yacht Service ya no está vinculada
+      a ninguna cuenta de Google Ads. Consulte la sección
+      <a href="/es/privacy-policy#recipients"
+        >Proveedores de servicios y destinatarios</a
+      >.
     </p>
     <p>
       Se envían el título y la ruta, el dominio de referencia sin rutas ni
@@ -245,11 +253,11 @@ const ui = getSharedUi('es');
     </h2>
     <p>
       La configuración del navegador normalmente permite consultar o eliminar
-      cookies y datos del sitio. Configuración de cookies en el pie de página
-      permite aceptar o rechazar la analítica en cualquier momento. Cerrar la
-      pestaña o sesión del navegador correspondiente suele eliminar <code
-        >sessionStorage</code
-      >. Bloquear el almacenamiento estrictamente necesario o las funciones de
+      cookies y datos del sitio. En Configuración de cookies, en el pie de
+      página, puede cambiar o retirar por separado sus preferencias sobre
+      analítica y publicidad en cualquier momento. Cerrar la pestaña o sesión
+      del navegador correspondiente suele eliminar <code>sessionStorage</code>.
+      Bloquear el almacenamiento estrictamente necesario o las funciones de
       seguridad puede impedir la transferencia de una estimación o el envío del
       formulario de contacto. Consulte la documentación de ayuda vigente de su
       navegador o dispositivo para conocer los controles exactos.

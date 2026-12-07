@@ -1,4 +1,5 @@
 ---
+import { IIMS_QUALIFICATION } from '../data/surveyor-credentials';
 import { serviceLimits } from '../data/service-limits';
 import { yachtDeliveryPage } from '../data/yacht-delivery';
 import ServiceLayout from '../layouts/ServiceLayout.astro';
@@ -42,9 +43,9 @@ const serviceSchema = createServiceSchema({
       Deliveries are led by
       {' '}<a class="text-link" href="/about-us#aleksandrs-tolkacovs"
         >Aleksandrs Tolkacovs</a
-      >, an IIMS-Certified Yacht and Small Craft Marine Surveyor and licensed
-      captain with practical experience operating sailing and motor yachts in
-      the Mediterranean, Baltic Sea, English Channel and Bay of Biscay.
+      >, a licensed captain with practical experience operating sailing and
+      motor yachts in the Mediterranean, Baltic Sea, English Channel and Bay of
+      Biscay. He holds the {IIMS_QUALIFICATION}.
     </p>
   </section>
 
@@ -179,7 +180,7 @@ const serviceSchema = createServiceSchema({
   <section aria-labelledby="why-delivery-heading">
     <h2 id="why-delivery-heading">Why Choose All Yacht Service?</h2>
     <ul class="service-check-list">
-      <li>IIMS-Certified Yacht and Small Craft Marine Surveyor</li>
+      <li>{IIMS_QUALIFICATION} held by Aleksandrs Tolkacovs</li>
       <li>Licensed captain with practical delivery experience</li>
       <li>
         Experience operating sailing and motor yachts in several European sea

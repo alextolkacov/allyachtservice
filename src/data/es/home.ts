@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../surveyor-credentials';
 import type { HomeService } from '../home';
 import { commercialRelationship } from '../../i18n/commercial-relationship';
 import { createContactHref } from '../../utils/contact';
@@ -32,8 +33,7 @@ export const spanishHomeIntroduction = {
   eyebrow: 'Inspección de yates en España',
   heading: 'Inspector naval independiente en la Costa Blanca, España',
   body: 'All Yacht Service realiza inspecciones técnicas de yates desde Marina Greenwich / Puerto Campomanes, en Altea, Alicante. Las inspecciones precompra y de estado para seguros, las valoraciones y las evaluaciones de daños ayudan a compradores y propietarios a tomar decisiones dentro de un alcance acordado. Trabajamos en la Costa Blanca y España; los encargos en otros destinos del Mediterráneo se coordinan previamente.',
-  trustLine:
-    'Inspecciones realizadas por Aleksandrs Tolkacovs, inspector naval de yates y embarcaciones menores certificado por IIMS y capitán titulado.',
+  trustLine: `Inspecciones realizadas por Aleksandrs Tolkacovs, capitán titulado y titular de la cualificación «${IIMS_QUALIFICATION}».`,
 } as const;
 
 export const spanishHomeServices = [
@@ -173,7 +173,7 @@ export const spanishHomeAbout = {
   eyebrow: 'Sobre All Yacht Service',
   heading: 'Experiencia, precisión y atención personalizada',
   paragraphs: [
-    'All Yacht Service está dirigido por Aleksandrs Tolkacovs, inspector naval de yates y embarcaciones menores certificado por IIMS y capitán titulado, con experiencia práctica en la operación de veleros y yates a motor en el Mediterráneo, el mar Báltico, el canal de la Mancha y el golfo de Vizcaya.',
+    `All Yacht Service está dirigido por Aleksandrs Tolkacovs, capitán titulado y titular de la cualificación «${IIMS_QUALIFICATION}», con experiencia práctica en la operación de veleros y yates a motor en el Mediterráneo, el mar Báltico, el canal de la Mancha y el golfo de Vizcaya.`,
     'Los servicios cuentan con el respaldo de más de 20 años de experiencia en ingeniería, control de calidad y gestión.',
     `${commercialRelationship.es.operator} ${commercialRelationship.es.role} ${commercialRelationship.es.conflict}`,
   ],

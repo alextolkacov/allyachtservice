@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../../surveyor-credentials';
 import type {
   SurveyTipArticlePageData,
   SurveyTipsArticle,
@@ -38,8 +39,7 @@ export const russianYachtLiferaftChecksBeforePurchaseArticle = {
     'Инфографика о спасательном плоте: обслуживание, вместимость, доступ и спуск на воду',
   author: {
     name: 'Aleksandrs Tolkacovs',
-    professionalDescription:
-      'Сертифицированный IIMS сюрвейер яхт и маломерных судов',
+    professionalDescription: `Профессиональная квалификация: ${IIMS_QUALIFICATION}`,
   },
   breadcrumbs: [
     {
@@ -152,7 +152,7 @@ export const russianYachtLiferaftChecksBeforePurchaseArticle = {
     id: 'liferaft-author',
     title: 'Об авторе',
     paragraphs: [
-      'Aleksandrs Tolkacovs — сертифицированный IIMS сюрвейер яхт и маломерных судов и лицензированный капитан. У него более 20 лет опыта в инженерной работе, обеспечении качества и управлении, а также практический опыт эксплуатации яхт.',
+      `Aleksandrs Tolkacovs — лицензированный капитан. Он имеет профессиональную квалификацию «${IIMS_QUALIFICATION}». У него более 20 лет опыта в инженерной работе, обеспечении качества и управлении, а также практический опыт эксплуатации яхт.`,
     ],
   },
   sources: {

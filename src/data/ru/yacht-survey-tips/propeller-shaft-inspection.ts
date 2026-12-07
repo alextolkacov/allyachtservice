@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../../surveyor-credentials';
 import type {
   SurveyTipArticlePageData,
   SurveyTipsArticle,
@@ -38,8 +39,7 @@ export const russianPropellerShaftInspectionArticle = {
     'Инфографика All Yacht Service о повреждениях лопастей винта, износе вала, люфте подшипника, уплотнении и вибрации',
   author: {
     name: 'Aleksandrs Tolkacovs',
-    professionalDescription:
-      'Сертифицированный IIMS сюрвейер яхт и маломерных судов',
+    professionalDescription: `Профессиональная квалификация: ${IIMS_QUALIFICATION}`,
   },
   breadcrumbs: [
     { label: 'Главная', href: '/ru' },
@@ -197,7 +197,7 @@ export const russianPropellerShaftInspectionArticle = {
     id: 'ob-avtore-vint-val',
     title: 'Об авторе',
     paragraphs: [
-      'Aleksandrs Tolkacovs — сертифицированный IIMS сюрвейер яхт и маломерных судов, лицензированный капитан и основатель All Yacht Service. В его работе используются более 20 лет опыта в инженерной сфере, контроле качества, эксплуатации яхт и управлении.',
+      `Aleksandrs Tolkacovs — лицензированный капитан и основатель All Yacht Service. Он имеет профессиональную квалификацию «${IIMS_QUALIFICATION}». В его работе используются более 20 лет опыта в инженерной сфере, контроле качества, эксплуатации яхт и управлении.`,
     ],
   },
   sources: {

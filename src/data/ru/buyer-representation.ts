@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../surveyor-credentials';
 import { buyerRepresentationPage } from '../buyer-representation';
 import { commercialRelationship } from '../../i18n/commercial-relationship';
 import { siteConfig } from '../site';
@@ -287,8 +288,7 @@ const sections: readonly LocalizedSection[] = [
         style: 'check',
         items: [
           'Независимая техническая позиция',
-          'Сюрвейер яхт и маломерных судов, сертифицированный IIMS',
-          'Yacht & Small Craft Professional Qualification',
+          `Профессиональная квалификация: ${IIMS_QUALIFICATION}`,
           'Лицензированный капитан',
           'Практический опыт покупки, эксплуатации и перегона яхт',
           'Более 20 лет инженерного и управленческого опыта',

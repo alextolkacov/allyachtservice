@@ -1,6 +1,6 @@
 # Business and legal invariants
 
-Last reviewed: 2026-12-04
+Last reviewed: 2026-12-07
 
 This is internal engineering guidance, not legal advice. Legal/business documentation is not a substitute for the source-of-truth legal configuration and must be updated whenever approved legal facts change.
 
@@ -22,7 +22,7 @@ Distinguish the public trading brand from its legal operator in notices, privacy
 ### Current factual value
 
 - Trading brand: **All Yacht Service**.
-- Owner-approved operator for the **local Sprint 11 candidate**: **SIA "Šķiperis"**, a company registered in Latvia. The released site still represents the former operator until an authorized cutover.
+- Owner-approved operator: **SIA "Šķiperis"**, a company registered in Latvia. This identity was visible in the production legal pages checked on 7 December 2026.
 - Premium Yachts Spain provides its own brokerage and yacht-sales services. The surveyor's COO role at Premium Yachts Spain and all conflict disclosures still apply.
 
 The [central legal configuration](../src/data/legal.ts) stores the company registration number and registered Latvian address separately from the [Spanish operational office](../src/data/site.ts). The company registration number is not a tax identifier. See the [Sprint 11 migration report](LEGAL_OPERATOR_MIGRATION_SPRINT_11.md) for the cutover gate.
@@ -35,10 +35,9 @@ Use only approved professional descriptions and separate a professional role fro
 
 ### Current factual value
 
-- Aleksandrs Tolkacovs is presented as an **IIMS-Certified Yacht and Small Craft Marine Surveyor and Licensed Captain**.
-- The yacht and small craft credential is the Professional Qualification recorded by IIMS, not a second award.
+- Aleksandrs Tolkacovs holds the **IIMS Professional Qualification in Yacht & Small Craft Marine Surveying** and is a licensed captain. Use the exact English qualification name inside naturally localized Spanish and Russian copy. It is an award, not a job title, company certification or membership.
 - Current public company context identifies him as Chief Operating Officer of Premium Yachts Spain.
-- His responsible-contact role for All Yacht Service is Marine Surveyor; it does not represent a company officer or statutory representative role.
+- The responsible contact named in the Legal Notices is Aleksandrs Tolkacovs — Chief Operating Officer (COO), SIA "Šķiperis", separate from his COO role at Premium Yachts Spain. Do not infer statutory representation or signing authority.
 
 The IIMS qualification and its supporting certificate belong to Aleksandrs personally. The full credential evidence is presented on the localized About pages, while relevant survey-service pages may use the compact [`SurveyorCredentials`](../src/components/SurveyorCredentials.astro) presentation. Never describe the trading brand or legal operator as IIMS-certified, and never imply IIMS endorsement of the business or a guaranteed survey outcome.
 
@@ -46,7 +45,7 @@ The Business schema uses the neutral `siteConfig.businessDescription`; the
 personal `professionalDescription` remains separate. Do not reuse a person's
 qualification as the company's own certification or licensed role.
 
-Do not describe him as statutory administrator or legal representative unless verified and approved. Do not describe IIMS as a Spanish regulator or imply that IIMS certification makes every survey legally mandatory.
+Do not describe him as statutory administrator or legal representative unless verified and approved. Do not describe IIMS as a Spanish regulator or imply that the qualification makes surveys legally mandatory. Do not edit the existing certificate, preview or original Survey Tips image bytes to update terminology.
 
 See the [Sprint 07 evidence inventory](TRUST_PROFESSIONAL_EVIDENCE_SPRINT_07.md#verified-claims-and-evidence-inventory) for issuer verification, approved public assets and material still awaiting approval.
 
@@ -75,7 +74,7 @@ Never derive a VAT number from a Spanish NIF, use `vatID` schema, claim VIES/ROI
 - No professional liability insurance claim is approved in the repository.
 - `externalLegalReviewCompleted` is `false`.
 
-The former operator's approval does not carry over. The owner approved the localized policies for SIA "Šķiperis" and confirmed the operator and controller effective date as 4 December 2026. This is separate from external legal review and operational cutover. The Terms retain Spanish law and their existing mandatory consumer-protection and dispute provisions pending professional review.
+The former operator's approval does not carry over. The owner approved the Sprint 11 policies and operator/controller effective date of 4 December 2026. The Sprint 12 content date of 7 December 2026 is not owner or independent legal approval of this revision. The Terms retain Spanish law and their existing mandatory consumer-protection and dispute provisions.
 
 ## Retention and privacy
 
@@ -85,11 +84,19 @@ Do not casually change enquiry, unsuccessful-quote, client-record or security-re
 
 ### Current factual value
 
-General enquiries and unsuccessful quotations are configured for 12 months. Client and service records, security records and exceptional extensions use approved criteria rather than one universal fixed period. Read the complete current wording in [`src/data/legal.ts`](../src/data/legal.ts).
+General enquiries and unsuccessful quotations are configured for 12 months. The owner approved a five-year period for survey reports and associated inspection records from final report issue to the client, or from formal assignment closure if no report is issued, with longer retention only where required by law or necessary for establishing, exercising or defending legal claims. The localized candidate implements the rule in Privacy §12; it is not a blanket period. Follow the [operating requirements](LEGAL_COMPLIANCE_SPRINT_12.md#approved-survey-record-retention). Do not implement automatic deletion. See [legal configuration](../src/data/legal.ts) and [localized policy wording](../src/i18n/policy.ts) for the other approved periods and exceptions.
 
 The Contact privacy checkbox acknowledges that the visitor has read the Privacy Policy and understands enquiry handling. It is not blanket consent for every processing activity.
 
 The site change does not transfer historical enquiries, processor agreements, contracts or invoices. Confirm access, retention, lawful handling and any required notices for earlier records before the cutover.
+
+The owner removed the All Yacht Service GA4-to-Google Ads account link on
+7 December 2026. Website advertising measurement remains inactive; Premium
+Yachts Spain's separate advertising is outside this change. The owner deferred
+Google Workspace administrative and contractual changes until a new company is
+established. This does not change the current website operator or resolve the
+applicable processor terms and safeguards. See the [Sprint 12.2 release
+assessment](LEGAL_COMPLIANCE_SPRINT_12.md#sprint-122-final-compliance-review).
 
 ## Service and reporting claims
 

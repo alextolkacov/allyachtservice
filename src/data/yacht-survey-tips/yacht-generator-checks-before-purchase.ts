@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../surveyor-credentials';
 import type {
   SurveyTipArticlePageData,
   SurveyTipsArticle,
@@ -38,8 +39,7 @@ export const yachtGeneratorChecksBeforePurchaseArticle = {
     'All Yacht Service generator survey-tip infographic showing service records, raw-water strainer, hoses, leaks and operation under load',
   author: {
     name: 'Aleksandrs Tolkacovs',
-    professionalDescription:
-      'IIMS-Certified Yacht and Small Craft Marine Surveyor',
+    professionalDescription: `${IIMS_QUALIFICATION}`,
   },
   breadcrumbs: [
     { label: 'Home', href: '/' },
@@ -183,7 +183,7 @@ export const yachtGeneratorChecksBeforePurchaseArticle = {
     id: 'generator-author',
     title: 'About the Author',
     paragraphs: [
-      'Aleksandrs Tolkacovs is an IIMS-Certified Yacht and Small Craft Marine Surveyor and licensed captain. He has more than 20 years of engineering, quality-assurance and management experience, alongside practical yacht-operation experience.',
+      `Aleksandrs Tolkacovs is a licensed captain and holds the ${IIMS_QUALIFICATION}. He has more than 20 years of engineering, quality-assurance and management experience, alongside practical yacht-operation experience.`,
     ],
   },
   sources: {

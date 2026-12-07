@@ -30,10 +30,14 @@ The localization scripts currently include some dated exact route and article as
 
 `npm run check:survey-tips` checks the built weekly route inventory, crawlable and ordered EN/ES/RU archive cards, valid taxonomy and relationship parity, infographic copies, author formatting and buyer-guide links/schema/sitemap. After either build mode, run it alongside localization checks; existing locale-specific fixtures also protect substantive content, historical dates and attribution. Test selection, focus and full image visibility in a browser and verify the unfiltered archive remains usable with JavaScript off.
 
-`check:analytics` exercises absent/rejected/granted/withdrawn consent, EN/ES/RU,
-UTM/referrer sanitization, accepted/failed/honeypot/duplicate enquiries and calculator
-event boundaries with local mocks. It sends no email and cannot verify property
-reception. See [Analytics](ANALYTICS.md) for browser/provider verification. Legal/i18n
+`check:analytics` exercises independent Analytics and Advertising states, legacy
+migration, malformed/blocked storage, withdrawal/cross-tab behavior, EN/ES/RU,
+redaction, accepted/failed/honeypot/duplicate enquiries and calculator-event
+boundaries with local mocks. It sends no email and cannot verify Google-side
+destinations or property reception. Retest both fresh and cached normal tags,
+using synthetic data and intercepted collectors. Check the consent UI in all
+three languages at 360, 390, 820 and 1440 px, including keyboard focus and
+setting withdrawal. See [Analytics](ANALYTICS.md). Legal/i18n
 checks require a preview-safe build; `check:seo` expects an indexable build. These
 existing scripts do not switch their expectations based on shell environment values.
 

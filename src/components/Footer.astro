@@ -244,7 +244,13 @@ const localizedFooter =
           >{`${legalOperatorLabel}: ${legalConfig.legalOperatorName}`}</a
         >
       </p>
-      <button type="button" class="footer-cookie-settings" data-cookie-settings>
+      <button
+        type="button"
+        class="footer-cookie-settings"
+        data-cookie-settings
+        aria-controls="cookie-consent"
+        aria-expanded="false"
+      >
         {
           currentLocale === 'es'
             ? 'Configuración de cookies'

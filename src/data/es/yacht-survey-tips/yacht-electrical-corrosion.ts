@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../../surveyor-credentials';
 import type {
   SurveyTipArticlePageData,
   SurveyTipsArticle,
@@ -38,8 +39,7 @@ export const spanishYachtElectricalCorrosionArticle = {
     'Consejo de All Yacht Service sobre corrosión eléctrica y comprobación de bornes de batería en un yate',
   author: {
     name: 'Aleksandrs Tolkacovs',
-    professionalDescription:
-      'Inspector naval de yates y embarcaciones menores certificado por IIMS',
+    professionalDescription: `Cualificación profesional: ${IIMS_QUALIFICATION}`,
   },
   breadcrumbs: [
     { label: 'Inicio', href: '/es' },

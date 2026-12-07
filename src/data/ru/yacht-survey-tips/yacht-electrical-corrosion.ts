@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../../surveyor-credentials';
 import type {
   SurveyTipArticlePageData,
   SurveyTipsArticle,
@@ -38,8 +39,7 @@ export const russianYachtElectricalCorrosionArticle = {
     'Памятка All Yacht Service о коррозии электрооборудования и проверке клемм аккумулятора яхты',
   author: {
     name: 'Aleksandrs Tolkacovs',
-    professionalDescription:
-      'Сертифицированный IIMS сюрвейер яхт и маломерных судов',
+    professionalDescription: `Профессиональная квалификация: ${IIMS_QUALIFICATION}`,
   },
   breadcrumbs: [
     { label: 'Главная', href: '/ru' },

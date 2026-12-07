@@ -1,4 +1,5 @@
 ---
+import { surveyorQualificationSchema } from '../../data/surveyor-credentials';
 import LocalizedServiceSections from '../../components/LocalizedServiceSections.astro';
 import SurveyorCredentials from '../../components/SurveyorCredentials.astro';
 import { russianAboutUsPage } from '../../data/ru/about-us';
@@ -29,6 +30,7 @@ const personSchema: StructuredData = {
   '@id': personId,
   name: russianAboutUsPage.person.name,
   jobTitle: russianAboutUsPage.person.jobTitle,
+  hasCredential: surveyorQualificationSchema,
   worksFor: { '@id': businessEntityId },
   knowsAbout: russianAboutUsPage.person.knowsAbout,
 };

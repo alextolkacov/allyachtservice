@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from './surveyor-credentials';
 import type { Locale } from './languages';
 import { serviceLimits } from './service-limits';
 
@@ -74,8 +75,7 @@ export const alicanteSurveyCopy = {
     officeHeading: 'Survey at the yacht; office in Altea',
     office:
       'Our office is at Marina Greenwich in Altea. The survey takes place where the yacht is berthed or at an agreed yard, not at the office. If you want to meet in Altea first, please arrange a visit in advance. We do not have a separate office in Alicante city.',
-    surveyor:
-      'Aleksandrs Tolkacovs is an IIMS-certified Yacht and Small Craft Marine Surveyor and licensed captain. His engineering and quality-assurance background informs how he documents findings, limitations and priorities for buyers.',
+    surveyor: `Aleksandrs Tolkacovs is a licensed captain and holds the ${IIMS_QUALIFICATION}. His engineering and quality-assurance background informs how he documents findings, limitations and priorities for buyers.`,
     profile: 'Meet your surveyor and see his qualifications',
     yardsHeading: 'Which marina or boatyard should you speak to?',
     yards:
@@ -127,8 +127,7 @@ export const alicanteSurveyCopy = {
     officeHeading: 'La inspección se realiza a bordo; la oficina está en Altea',
     office:
       'Nuestra oficina está en Marina Greenwich, en Altea. La inspección se realiza en el amarre de la embarcación o en el varadero que se acuerde. Si prefiere reunirse primero con nosotros en Altea, concierte una visita. No tenemos otra oficina en la ciudad de Alicante.',
-    surveyor:
-      'Aleksandrs Tolkacovs es inspector de yates y pequeñas embarcaciones certificado por el IIMS y capitán titulado. Su trayectoria en ingeniería y control de calidad se refleja en cómo documenta los hallazgos, las limitaciones y las prioridades para el comprador.',
+    surveyor: `Aleksandrs Tolkacovs es capitán titulado y posee la cualificación «${IIMS_QUALIFICATION}». Su trayectoria en ingeniería y control de calidad se refleja en cómo documenta los hallazgos, las limitaciones y las prioridades para el comprador.`,
     profile: 'Conozca al inspector y consulte sus cualificaciones',
     yardsHeading: '¿Con qué puerto deportivo o varadero conviene hablar?',
     yards:
@@ -179,8 +178,7 @@ export const alicanteSurveyCopy = {
     officeHeading: 'Осмотр на яхте, офис в Альтеа',
     office:
       'Наш офис находится в Marina Greenwich в Альтеа. Осмотр проводится на стоянке яхты или на согласованной судоремонтной площадке. Если вам удобнее сначала встретиться в Альтеа, договоритесь о визите заранее. Отдельного офиса в городе Аликанте у нас нет.',
-    surveyor:
-      'Александр Толкачёв (Aleksandrs Tolkacovs) — сертифицированный IIMS сюрвейер яхт и маломерных судов и капитан с действующей квалификацией. Опыт в инженерии и обеспечении качества помогает ему описывать выявленные недостатки и ограничения осмотра и выделять то, что важно покупателю.',
+    surveyor: `Александр Толкачёв (Aleksandrs Tolkacovs) — лицензированный капитан. Он имеет профессиональную квалификацию «${IIMS_QUALIFICATION}». Опыт в инженерии и обеспечении качества помогает ему описывать выявленные недостатки и ограничения осмотра и выделять то, что важно покупателю.`,
     profile: 'О сюрвейере и его квалификации',
     yardsHeading: 'В какую марину или на какую площадку обратиться?',
     yards:

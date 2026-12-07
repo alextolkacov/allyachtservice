@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../surveyor-credentials';
 import { serviceLimits } from '../service-limits';
 import { valuationDamageSurveyPage } from '../valuation-damage-survey';
 import { siteConfig } from '../site';
@@ -257,8 +258,7 @@ const sections: readonly LocalizedSection[] = [
         style: 'check',
         items: [
           'Независимое профессиональное заключение',
-          'Сюрвейер яхт и маломерных судов, сертифицированный IIMS',
-          'Yacht & Small Craft Professional Qualification',
+          `Профессиональная квалификация: ${IIMS_QUALIFICATION}`,
           'Более 20 лет инженерного опыта и обеспечения качества',
           'Структурированный сбор доказательств',
           'Понятные фотографии, допущения и ограничения',

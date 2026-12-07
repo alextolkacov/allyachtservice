@@ -23,6 +23,7 @@ This documentation preserves the current product, engineering and operating cont
 | How are old ES/RU subdomain URLs consolidated?               | [Legacy Language Redirects](LEGACY_LANGUAGE_REDIRECTS.md)                   |
 | What must not be changed casually in business/legal content? | [Business and Legal](BUSINESS_AND_LEGAL.md)                                 |
 | What must be confirmed before changing legal operator?       | [Sprint 11 Operator Migration](LEGAL_OPERATOR_MIGRATION_SPRINT_11.md)       |
+| What changed in the legal, consent and qualification review? | [Legal Compliance Sprint 12](LEGAL_COMPLIANCE_SPRINT_12.md)                 |
 | What changed in the survey-first positioning sprint?         | [Service Positioning Review](SERVICE_POSITIONING_REVIEW.md)                 |
 | What changed on the pre-purchase landing pages?              | [Pre-Purchase Sprint 04](SEO_PRE_PURCHASE_SPRINT_04.md)                     |
 | What changed for Spanish search and local enquiries?         | [Spanish and Local Sprint 05](SEO_SPANISH_LOCAL_SPRINT_05.md)               |

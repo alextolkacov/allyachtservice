@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../../surveyor-credentials';
 import type {
   SurveyTipArticlePageData,
   SurveyTipsArticle,
@@ -38,8 +39,7 @@ export const spanishPropellerShaftInspectionArticle = {
     'Infografía de All Yacht Service sobre daños en las palas, desgaste del eje, holgura del cojinete, sellos y vibraciones',
   author: {
     name: 'Aleksandrs Tolkacovs',
-    professionalDescription:
-      'Inspector naval de yates y embarcaciones menores certificado por IIMS',
+    professionalDescription: `Cualificación profesional: ${IIMS_QUALIFICATION}`,
   },
   breadcrumbs: [
     { label: 'Inicio', href: '/es' },
@@ -199,7 +199,7 @@ export const spanishPropellerShaftInspectionArticle = {
     id: 'autor-helice-eje',
     title: 'Sobre el autor',
     paragraphs: [
-      'Aleksandrs Tolkacovs es inspector naval de yates y embarcaciones menores certificado por IIMS, capitán titulado y fundador de All Yacht Service. Su trabajo se apoya en más de 20 años de experiencia en ingeniería, control de calidad, operación y gestión de yates.',
+      `Aleksandrs Tolkacovs es capitán titulado y fundador de All Yacht Service. Posee la cualificación «${IIMS_QUALIFICATION}». Su trabajo se apoya en más de 20 años de experiencia en ingeniería, control de calidad, operación y gestión de yates.`,
     ],
   },
   sources: {

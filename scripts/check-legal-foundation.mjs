@@ -27,7 +27,7 @@ const policies = [
     equivalentRoute: '/es/cookie-policy',
     title: 'Cookie and Browser Storage Policy | All Yacht Service',
     description:
-      'Learn how All Yacht Service uses browser storage and consent-controlled Google Analytics.',
+      'Learn how All Yacht Service uses browser storage and manages Analytics and Advertising preferences.',
     h1: 'Cookie and Browser Storage Policy',
   },
   {
@@ -67,7 +67,7 @@ const policies = [
     equivalentRoute: '/cookie-policy',
     title: 'Política de cookies y almacenamiento | All Yacht Service',
     description:
-      'Conozca las cookies, el almacenamiento y el control de consentimiento de Google Analytics utilizados por All Yacht Service.',
+      'Información sobre las cookies, el almacenamiento y las preferencias de analítica y publicidad de All Yacht Service.',
     h1: 'Política de cookies y almacenamiento del navegador',
   },
   {
@@ -105,7 +105,7 @@ const policies = [
     locale: 'ru',
     title: 'Политика cookies и хранения данных | All Yacht Service',
     description:
-      'Информация о cookies, Cloudflare Turnstile, данных калькуляторов и аналитике Google Analytics на сайте All Yacht Service.',
+      'Информация о cookies, хранилище браузера и настройках аналитики и рекламы на сайте All Yacht Service.',
     h1: 'Политика использования cookies и хранения данных в браузере',
   },
   {
@@ -131,6 +131,7 @@ const footer = read('src/components/Footer.astro');
 const navigation = read('src/data/navigation.ts');
 const contactForm = read('src/components/ContactForm.astro');
 const cookieConsent = read('src/components/CookieConsent.astro');
+const consentStorage = read('src/utils/consent.ts');
 const analyticsConfig = read('src/data/analytics.ts');
 const contactCopy = read('src/i18n/contact.ts');
 const contactValidation = read('functions/_lib/contact-form.ts');
@@ -188,6 +189,7 @@ const auditedImplementationCorpus = [
 ].join('\n');
 const auditedSourceOutsideConsentAndPolicy = [
   'src/components/CookieConsent.astro',
+  'src/utils/consent.ts',
   'src/pages/cookie-policy.astro',
   'src/pages/es/cookie-policy.astro',
   'src/pages/ru/cookie-policy.astro',
@@ -234,7 +236,7 @@ assert(
   'Server-side acknowledgement validation wording is missing.',
 );
 assert(
-  !/(connect\.facebook\.net|clarity\.ms|plausible\.io|segment\.com)/iu.test(
+  !/(connect\.facebook\.net|clarity\.ms|plausible\.io|segment\.com|googleadservices\.com|doubleclick\.net|AW-\d{5,}|GTM-[A-Z0-9]{5,})/iu.test(
     auditedImplementationCorpus,
   ) &&
     analyticsConfig.includes("'G-3WDX4NP4TW'") &&
@@ -266,11 +268,13 @@ assert(
   'The previously inert analytics data attributes now have runtime handling; update the tracking audit.',
 );
 assert(
-  cookieConsent.includes("'ays:analytics-consent:v1'") &&
-    cookieConsent.includes("choice === 'granted'") &&
-    cookieConsent.includes("choice === 'denied'") &&
-    cookieConsent.includes("if (choice === 'granted') startAnalytics()"),
-  'Analytics consent persistence or returning-visitor handling changed.',
+  consentStorage.includes("'ays:analytics-consent:v1'") &&
+    consentStorage.includes("'ays:cookie-consent:v2'") &&
+    cookieConsent.includes('savedChoice().consent.analytics') &&
+    cookieConsent.includes("ad_personalization: 'denied'") &&
+    cookieConsent.includes("ad_user_data: 'denied'") &&
+    cookieConsent.includes("ad_storage: 'denied'"),
+  'Separate consent storage, isolation or legacy migration changed.',
 );
 assert(
   sourceCorpus.includes('sessionStorage'),
@@ -316,8 +320,12 @@ assert(
     russianPolicySources[1],
   ].every(
     (source) =>
-      source.includes('<code>ays:analytics-consent:v1</code>') &&
-      source.includes('Google Analytics'),
+      source.includes('<code>ays:cookie-consent:v2</code>') &&
+      source.includes('Google Analytics') &&
+      source.includes('Google Ads') &&
+      !/cf_clearance|configurar preautorizaci|репозиторий|\brepository\b/iu.test(
+        source,
+      ),
   ),
   'Localized cookie policies must disclose analytics and consent storage.',
 );
@@ -469,12 +477,12 @@ for (const policy of policies) {
       `${policy.route} must display the tax ID separately from the registration number.`,
     );
     const role = {
-      en: 'Marine Surveyor',
-      es: 'Inspector naval',
-      ru: 'Яхтенный сюрвейер',
+      en: 'Chief Operating Officer (COO)',
+      es: 'Director de Operaciones (COO)',
+      ru: 'Операционный директор (COO)',
     }[policy.locale];
     assert(
-      plainFacts.includes(`Aleksandrs Tolkacovs — ${role}, All Yacht Service`),
+      plainFacts.includes(`Aleksandrs Tolkacovs — ${role}, ${operator}`),
       `${policy.route} responsible contact role mismatch.`,
     );
   }
@@ -488,11 +496,115 @@ for (const policy of policies) {
       plainFacts.includes(label),
       `${policy.route} controller label mismatch.`,
     );
+  }
+  assert(
+    (html.match(/<time datetime="2026-12-07"/gu) ?? []).length === 1,
+    `${policy.route} revision date mismatch.`,
+  );
+  const section = (id) =>
+    visibleText(
+      html.match(
+        new RegExp(`<section id="${id}"[^>]*>([\\s\\S]*?)</section>`, 'u'),
+      )?.[1] ?? '',
+    );
+  const adsDisclosure = {
+    en: {
+      link: /Google Analytics property is no longer linked to a Google Ads account/u,
+      direct: /website does not load a Google Ads/u,
+      inactive: /advertising measurement and remarketing are not active/iu,
+      consent: /explicit Advertising consent/u,
+      activeLink: /property is linked to a Google Ads account/u,
+      newChoice:
+        /does not activate tracking or authorize future advertising tracking/u,
+      inactiveLabel: /Advertising \(inactive\)/u,
+    },
+    es: {
+      link: /propiedad de Google Analytics de All Yacht Service ya no está vinculada a ninguna cuenta de Google Ads/u,
+      direct: /sitio no carga ninguna etiqueta (?:de medición )?de Google Ads/u,
+      inactive:
+        /no tiene activados ni la medición publicitaria ni el remarketing/iu,
+      consent: /consentimiento expreso/u,
+      activeLink: /Google Analytics está vinculada a una cuenta de Google Ads/u,
+      newChoice:
+        /no activa el seguimiento ni autoriza el seguimiento publicitario futuro/u,
+      inactiveLabel: /Publicidad \(inactiva\)/u,
+    },
+    ru: {
+      link: /ресурс Google Analytics компании All Yacht Service больше не связан ни с одним аккаунтом Google Ads/iu,
+      direct: /[Сс]айт не загружает тег (?:измерения )?Google Ads/u,
+      inactive:
+        /Измерение эффективности рекламы и ремаркетинг на сайте не используются/iu,
+      consent: /явное согласие на рекламу/u,
+      activeLink: /ресурс Google Analytics связан с аккаунтом Google Ads/iu,
+      newChoice:
+        /не включает отслеживание и не даёт разрешения на рекламное отслеживание в будущем/u,
+      inactiveLabel: /Реклама \(отключена\)/u,
+    },
+  }[policy.locale];
+  if (englishRoute === '/privacy-policy' || englishRoute === '/cookie-policy') {
+    const adsSection = section(
+      englishRoute === '/privacy-policy' ? 'recipients' : 'analytics-marketing',
+    );
     assert(
-      html.includes('datetime="2026-12-04"'),
-      `${policy.route} revision date mismatch.`,
+      [
+        adsDisclosure.link,
+        adsDisclosure.direct,
+        adsDisclosure.inactive,
+        adsDisclosure.consent,
+      ].every((pattern) => pattern.test(adsSection)) &&
+        !adsDisclosure.activeLink.test(visibleText(html)),
+      `${policy.route} must disclose the removed Ads link, inactive measurement and remarketing, and future consent.`,
     );
   }
+  if (englishRoute === '/cookie-policy') {
+    assert(
+      adsDisclosure.newChoice.test(section('analytics-marketing')) &&
+        adsDisclosure.inactiveLabel.test(visibleText(html)) &&
+        section('technologies').includes('Google Analytics') &&
+        !/Google Ads|_gcl_au/u.test(section('technologies')),
+      `${policy.route} must explain the inactive preference without listing Ads as active storage or reusing the choice.`,
+    );
+  }
+  if (englishRoute === '/privacy-policy') {
+    const retention = section('retention');
+    const approvedRetention = {
+      en: /five years from the date the final survey report is issued to the client or, where no report is issued, from the date the assignment is formally closed, unless longer retention is required by applicable law or necessary for the establishment, exercise or defence of legal claims\./u,
+      es: /cinco años desde la fecha en que se emite al cliente el informe definitivo de inspección o, si no se emite ningún informe, desde la fecha de cierre formal del encargo, salvo que la legislación aplicable exija un plazo superior o que la conservación durante más tiempo sea necesaria para la formulación, el ejercicio o la defensa de reclamaciones\./u,
+      ru: /пять лет с даты выдачи клиенту окончательного сюрвейерского отчёта, а если отчёт не выдаётся — с даты официального закрытия задания\. Более длительное хранение допускается, если этого требует применимое законодательство или если это необходимо для предъявления, осуществления либо защиты правовых требований\./u,
+    }[policy.locale];
+    assert(
+      approvedRetention.test(retention),
+      `${policy.route} must state the approved retention start dates and exceptions.`,
+    );
+    assert(
+      (retention.match(/12 (?:months|meses|месяцев)/gu) ?? []).length === 3,
+      `${policy.route} must preserve the separate twelve-month retention periods.`,
+    );
+  }
+  if (englishRoute === '/terms-and-conditions') {
+    assert(
+      /Premium Yachts Spain/u.test(section('brokerage')) &&
+        /\bCOO\b/u.test(section('brokerage')),
+      `${policy.route} lost the Premium Yachts Spain disclosure.`,
+    );
+  }
+  if (
+    englishRoute === '/terms-and-conditions' ||
+    englishRoute === '/legal-notice'
+  ) {
+    assert(
+      !/yacht listings|brokerage listings|anuncios de yates|anuncios externos|объявлени.{0,30}продаже яхт/iu.test(
+        section(englishRoute === '/legal-notice' ? 'purpose' : 'brokerage'),
+      ),
+      `${policy.route} has outdated listing wording.`,
+    );
+  }
+  assert(
+    !/\brepository\b|\brepositorio\b|репозиторий|must be confirmed in the Cloudflare dashboard/iu.test(
+      visibleText(html),
+    ),
+    `${policy.route} shows internal implementation notes.`,
+  );
   assert(
     html.includes(`<html lang="${policy.locale}">`) &&
       html.includes(`<h1>${policy.h1}</h1>`),

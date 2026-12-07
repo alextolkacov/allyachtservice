@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../surveyor-credentials';
 import type {
   SurveyTipArticlePageData,
   SurveyTipsArticle,
@@ -38,8 +39,7 @@ export const yachtSailConditionChecksArticle = {
     'All Yacht Service infographic on sail stitching, UV covers, chafe and other checks for yacht buyers',
   author: {
     name: 'Aleksandrs Tolkacovs',
-    professionalDescription:
-      'IIMS-Certified Yacht and Small Craft Marine Surveyor',
+    professionalDescription: `${IIMS_QUALIFICATION}`,
   },
   breadcrumbs: [
     { label: 'Home', href: '/' },

@@ -17,6 +17,28 @@ const sha256 = (path) =>
 const component = read('src/components/SurveyorCredentials.astro');
 const credentialData = read('src/data/surveyor-credentials.ts');
 const graduateRegister = 'https://www.iims.org.uk/graduate-roll-of-honour/';
+const qualification =
+  'IIMS Professional Qualification in Yacht & Small Craft Marine Surveying';
+const oldCredential =
+  /IIMS[\s\u2010-\u2015-]+certified\b|certificad[oa]s? (?:por|del) (?:el )?IIMS|сертифицирова[\p{L}]*\s+IIMS|Yacht & Small Craft Professional Qualification/iu;
+const textFiles = (directory, extensions) =>
+  readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const path = resolve(directory, entry.name);
+    return entry.isDirectory()
+      ? textFiles(path, extensions)
+      : extensions.test(entry.name)
+        ? [path]
+        : [];
+  });
+for (const path of textFiles(
+  resolve(projectRoot, 'src'),
+  /\.(?:astro|tsx?|mdx?)$/u,
+)) {
+  assert(
+    !oldCredential.test(readFileSync(path, 'utf8')),
+    `${path} contains obsolete IIMS wording.`,
+  );
+}
 
 assert(
   sha256('public/images/credentials/iims-logo.png') ===
@@ -90,22 +112,37 @@ const builtAboutPages = [
   ['dist/ru/about-us.html', 'Профессиональная квалификация'],
 ];
 if (existsSync(resolve(projectRoot, 'dist'))) {
-  const builtFiles = (directory) =>
-    readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-      const path = resolve(directory, entry.name);
-      return entry.isDirectory()
-        ? builtFiles(path)
-        : /\.(?:html|css)$/u.test(entry.name)
-          ? [path]
-          : [];
-    });
-  for (const path of builtFiles(resolve(projectRoot, 'dist'))) {
+  for (const path of textFiles(
+    resolve(projectRoot, 'dist'),
+    /\.(?:html|css)$/u,
+  )) {
+    const source = readFileSync(path, 'utf8');
     assert(
-      !/iims-logo\.png|surveyor-credential-logo/iu.test(
-        readFileSync(path, 'utf8'),
-      ),
+      !/iims-logo\.png|surveyor-credential-logo/iu.test(source),
       `${path} still references the IIMS logo in rendered HTML or CSS.`,
     );
+    assert(
+      !oldCredential.test(source),
+      `${path} contains obsolete IIMS wording in rendered output.`,
+    );
+    if (/\/yacht-survey-tips\/.*\.html$/u.test(path)) {
+      const schemas = [
+        ...source.matchAll(
+          /<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gu,
+        ),
+      ].flatMap((match) => JSON.parse(match[1]));
+      const author = schemas.find(
+        (entity) => entity['@type'] === 'Article',
+      )?.author;
+      assert(
+        author?.name === 'Aleksandrs Tolkacovs' &&
+          author['@id'] ===
+            'https://www.allyachtservice.com/about-us#aleksandrs-tolkacovs' &&
+          author.hasCredential?.name === qualification &&
+          !author.jobTitle.includes(qualification),
+        `${path} must distinguish the author's stable identity, job title and personal qualification.`,
+      );
+    }
   }
   for (const [path, heading] of builtAboutPages) {
     const html = read(path);
@@ -147,7 +184,9 @@ if (existsSync(resolve(projectRoot, 'dist'))) {
         personSchemas[0]['@id'] ===
           'https://www.allyachtservice.com/about-us#aleksandrs-tolkacovs' &&
         businessSchema?.founder?.['@id'] ===
-          'https://www.allyachtservice.com/about-us#aleksandrs-tolkacovs',
+          'https://www.allyachtservice.com/about-us#aleksandrs-tolkacovs' &&
+        personSchemas[0].hasCredential?.name === qualification &&
+        !businessSchema.hasCredential,
       `${path} has unstable or duplicated Person/Business structured data.`,
     );
   }

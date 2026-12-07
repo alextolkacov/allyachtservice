@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from './surveyor-credentials';
 import { commercialRelationship } from '../i18n/commercial-relationship';
 import { createContactHref } from '../utils/contact';
 
@@ -43,8 +44,7 @@ export const homeContent = {
   introduction: {
     heading: 'Independent Yacht Surveyor in Costa Blanca, Spain',
     body: 'All Yacht Service provides professional yacht surveys from Altea, Alicante, across Spain, with Mediterranean assignments by arrangement. Pre-purchase inspections, insurance condition surveys and valuation or damage assessments help buyers and owners understand a yacht’s observed condition within an agreed scope before important decisions.',
-    trustLine:
-      'Surveys performed by Aleksandrs Tolkacovs, an IIMS-Certified Yacht and Small Craft Marine Surveyor and Licensed Captain.',
+    trustLine: `Surveys performed by Aleksandrs Tolkacovs, a licensed captain who holds the ${IIMS_QUALIFICATION}.`,
   },
   services: [
     {
@@ -177,7 +177,7 @@ export const homeContent = {
   about: {
     heading: 'Experience, Precision and Personal Attention',
     paragraphs: [
-      'All Yacht Service is led by Aleksandrs Tolkacovs, an IIMS-Certified Yacht and Small Craft Marine Surveyor and Licensed Captain with practical experience operating sailing and motor yachts in the Mediterranean, Baltic Sea, English Channel and Bay of Biscay.',
+      `All Yacht Service is led by Aleksandrs Tolkacovs, a licensed captain with practical experience operating sailing and motor yachts in the Mediterranean, Baltic Sea, English Channel and Bay of Biscay. He holds the ${IIMS_QUALIFICATION}.`,
       'Services are supported by more than 20 years of experience in engineering, quality assurance and management.',
       `${commercialRelationship.en.operator} ${commercialRelationship.en.role} ${commercialRelationship.en.conflict}`,
     ],

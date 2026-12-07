@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../surveyor-credentials';
 import { serviceLimits } from '../service-limits';
 import { aboutUsPage } from '../about-us';
 import { commercialRelationship } from '../../i18n/commercial-relationship';
@@ -33,7 +34,7 @@ const sections: readonly LocalizedSection[] = [
       {
         type: 'profile',
         paragraphs: [
-          'All Yacht Service возглавляет Aleksandrs Tolkacovs — сертифицированный IIMS сюрвейер яхт и маломерных судов и капитан с действующей квалификацией.',
+          `All Yacht Service возглавляет Aleksandrs Tolkacovs — лицензированный капитан. Он имеет профессиональную квалификацию «${IIMS_QUALIFICATION}».`,
           'Его технический опыт — более 20 лет работы в инженерии, обеспечении качества и управлении.',
           'Этот опыт поддерживает системный подход к осмотрам, анализу дефектов, оценке рисков, подготовке отчётов и взаимодействию с покупателями, владельцами, брокерами, страховщиками, верфями и техническими специалистами.',
           'Aleksandrs имеет практический опыт управления парусными и моторными яхтами в следующих районах:',
@@ -311,7 +312,7 @@ const sections: readonly LocalizedSection[] = [
 export const russianAboutUsPage = {
   title: 'Об All Yacht Service | Яхтенный сюрвейер',
   description:
-    'Узнайте больше об All Yacht Service и Александре Толкачёве — сертифицированном IIMS сюрвейере яхт и маломерных судов в Альтее, Испания.',
+    'Познакомьтесь с Александром Толкачёвым, независимым яхтенным сюрвейером и лицензированным капитаном из Альтеи, Испания.',
   pathname: '/ru/about-us',
   eyebrow: 'Профессиональные яхтенные услуги',
   heading: 'Об All Yacht Service',
@@ -382,8 +383,7 @@ export const russianAboutUsPage = {
   person: {
     id: aboutUsPage.person.id,
     name: siteConfig.surveyor,
-    jobTitle:
-      'Сертифицированный IIMS сюрвейер яхт и маломерных судов и капитан с действующей квалификацией',
+    jobTitle: 'Сюрвейер яхт и маломерных судов и лицензированный капитан',
     knowsAbout: [
       'Сюрвейерские осмотры яхт',
       'Предпокупочные осмотры',

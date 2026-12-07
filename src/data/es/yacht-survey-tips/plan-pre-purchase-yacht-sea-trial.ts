@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../../surveyor-credentials';
 import type {
   SurveyTipArticlePageData,
   SurveyTipsArticle,
@@ -39,8 +40,7 @@ export const spanishPlanPrePurchaseYachtSeaTrialArticle = {
     'Infografía sobre la preparación de una prueba de mar con el puesto de gobierno de un yate y una lista de alcance, patrón, tiempo, seguridad y observación',
   author: {
     name: 'Aleksandrs Tolkacovs',
-    professionalDescription:
-      'Inspector naval de yates y embarcaciones menores certificado por IIMS',
+    professionalDescription: `Cualificación profesional: ${IIMS_QUALIFICATION}`,
   },
   breadcrumbs: [
     { label: 'Inicio', href: '/es' },
@@ -187,7 +187,7 @@ export const spanishPlanPrePurchaseYachtSeaTrialArticle = {
     id: 'autor-prueba-mar',
     title: 'Sobre el autor',
     paragraphs: [
-      'Aleksandrs Tolkacovs es inspector naval de yates y embarcaciones menores certificado por IIMS y capitán titulado. Cuenta con más de 20 años de experiencia en ingeniería, control de calidad y gestión, además de experiencia práctica en la operación de yates.',
+      `Aleksandrs Tolkacovs es capitán titulado y posee la cualificación «${IIMS_QUALIFICATION}». Cuenta con más de 20 años de experiencia en ingeniería, control de calidad y gestión, además de experiencia práctica en la operación de yates.`,
     ],
   },
   sources: {

@@ -1,4 +1,8 @@
 ---
+import {
+  surveyorQualificationSchema,
+  surveyorJobTitles,
+} from '../../data/surveyor-credentials';
 import RelatedSurveyTips from '../../components/RelatedSurveyTips.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { aboutUsPage } from '../../data/about-us';
@@ -51,7 +55,8 @@ const articleSchema: StructuredData = {
     '@type': 'Person',
     '@id': new URL(aboutUsPage.person.id, toAbsoluteUrl('/')).toString(),
     name: article.author.name,
-    jobTitle: article.author.professionalDescription,
+    jobTitle: surveyorJobTitles['en'],
+    hasCredential: surveyorQualificationSchema,
   },
   publisher: {
     '@id': businessEntityId,

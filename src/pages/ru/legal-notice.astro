@@ -1,4 +1,5 @@
 ---
+import { IIMS_QUALIFICATION } from '../../data/surveyor-credentials';
 import PolicyPageLayout from '../../components/PolicyPageLayout.astro';
 import PolicyPartyDetails from '../../components/PolicyPartyDetails.astro';
 import { commercialRelationship } from '../../i18n/commercial-relationship';
@@ -37,8 +38,8 @@ const legalWording = getLegalPolicyWording('ru');
       2. Профессиональная информация
     </h2>
     <p>
-      Aleksandrs Tolkacovs — сертифицированный IIMS сюрвейер яхт и маломерных
-      судов и капитан с действующей квалификацией. Это утверждение не
+      Aleksandrs Tolkacovs — капитан с действующей квалификацией. Он имеет
+      профессиональную квалификацию «{IIMS_QUALIFICATION}». Это утверждение не
       представляет IIMS как испанский регулирующий орган, не утверждает, что
       сюрвейерский осмотр яхт является регулируемой профессией в Испании, и не
       содержит заявлений о страховании профессиональной ответственности.
@@ -50,10 +51,10 @@ const legalWording = getLegalPolicyWording('ru');
   <section id="purpose" aria-labelledby="purpose-heading">
     <h2 id="purpose-heading">3. Назначение сайта</h2>
     <p>
-      Сайт содержит информацию о сюрвейерских осмотрах, перегоне яхт,
-      технической поддержке покупателей, образовательных статьях об осмотре яхт,
-      не имеющих обязательной силы расчётах стоимости и ссылках на внешние
-      объявления о продаже яхт через брокера.
+      На сайте публикуется информация о сюрвейерских осмотрах, перегоне яхт и
+      технической поддержке покупателей, а также образовательные статьи об
+      осмотре яхт. Калькуляторы дают предварительные оценки стоимости, не
+      имеющие обязательной силы.
     </p>
   </section>
 

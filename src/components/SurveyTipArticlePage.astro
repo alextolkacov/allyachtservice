@@ -1,4 +1,8 @@
 ---
+import {
+  surveyorQualificationSchema,
+  surveyorJobTitles,
+} from '../data/surveyor-credentials';
 import { aboutUsPage } from '../data/about-us';
 import type { Locale } from '../data/languages';
 import type { RouteId } from '../data/navigation';
@@ -65,7 +69,8 @@ const articleSchema: StructuredData = {
     '@type': 'Person',
     '@id': personId,
     name: article.author.name,
-    jobTitle: article.author.professionalDescription,
+    jobTitle: surveyorJobTitles[locale],
+    hasCredential: surveyorQualificationSchema,
   },
   publisher: {
     '@id': businessEntityId,

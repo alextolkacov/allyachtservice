@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../../surveyor-credentials';
 import type {
   SurveyTipArticlePageData,
   SurveyTipsArticle,
@@ -38,8 +39,7 @@ export const spanishYachtHatchPortlightLeakChecksArticle = {
     'Infografía de All Yacht Service con un portillo manchado y comprobaciones de juntas, cierres, metacrilato y reparaciones',
   author: {
     name: 'Aleksandrs Tolkacovs',
-    professionalDescription:
-      'Inspector naval de yates y embarcaciones menores certificado por IIMS',
+    professionalDescription: `Cualificación profesional: ${IIMS_QUALIFICATION}`,
   },
   breadcrumbs: [
     { label: 'Inicio', href: '/es' },
@@ -186,7 +186,7 @@ export const spanishYachtHatchPortlightLeakChecksArticle = {
     id: 'autor-escotillas',
     title: 'Sobre el autor',
     paragraphs: [
-      'Aleksandrs Tolkacovs es inspector naval de yates y embarcaciones menores certificado por IIMS y capitán titulado. Cuenta con más de 20 años de experiencia en ingeniería, control de calidad y gestión, además de experiencia práctica en la operación de yates.',
+      `Aleksandrs Tolkacovs es capitán titulado y posee la cualificación «${IIMS_QUALIFICATION}». Cuenta con más de 20 años de experiencia en ingeniería, control de calidad y gestión, además de experiencia práctica en la operación de yates.`,
     ],
   },
   sources: {

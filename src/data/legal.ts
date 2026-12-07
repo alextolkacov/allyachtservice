@@ -51,9 +51,9 @@ export const legalConfig: LegalConfiguration = {
   legalContactAddressConfirmed: true,
   responsibleContactName: siteConfig.surveyor,
   responsibleContactPosition: {
-    en: 'Marine Surveyor',
-    es: 'Inspector naval',
-    ru: 'Яхтенный сюрвейер',
+    en: 'Chief Operating Officer (COO)',
+    es: 'Director de Operaciones (COO)',
+    ru: 'Операционный директор (COO)',
   },
   email: siteConfig.contact.email,
   phone: siteConfig.contact.phone,
@@ -62,13 +62,13 @@ export const legalConfig: LegalConfiguration = {
   enquiryRetentionMonths: 12,
   unsuccessfulQuoteRetentionMonths: 12,
   clientRecordRetentionDescription:
-    'Client and service records are retained for the duration of the professional relationship and afterwards for the periods necessary to comply with applicable accounting, tax, contractual, professional and legal-claims obligations. Access is restricted once the active engagement has ended.',
+    'Other client and service records are retained for the duration of the professional relationship and afterwards for the periods necessary to comply with applicable accounting, tax, contractual, professional and legal-claims obligations. Access is restricted once the active engagement has ended.',
   securityRecordRetentionDescription:
     'Security and anti-abuse records are normally retained for up to 12 months, unless longer retention is necessary to investigate an active incident, establish or defend legal claims, or comply with a legal obligation.',
   applicableLawText: `The website and services operated by ${legalOperatorName} are governed by Spanish law, without prejudice to any mandatory consumer protections that apply under the law of the consumer’s habitual residence.`,
   disputeText:
     'Any dispute will be submitted to the courts determined by mandatory applicable law. Nothing in these terms restricts a consumer’s right to bring proceedings before a court competent under applicable consumer-protection rules.',
-  lastReviewed: '2026-12-04',
+  lastReviewed: '2026-12-07',
   finalPolicyOwnerApproved: true,
   policyOwnerApprovalDate: '2026-12-04',
   operatorTransitionEffectiveDate: '2026-12-04',

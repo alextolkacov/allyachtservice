@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../../surveyor-credentials';
 import type {
   SurveyTipsArticle,
   SurveyTipsImage,
@@ -37,8 +38,7 @@ export const spanishShinyHullArticle = {
     'Gráfico que explica que un casco brillante puede ocultar indicios de reparaciones anteriores',
   author: {
     name: 'Aleksandrs Tolkacovs',
-    professionalDescription:
-      'Inspector naval de yates y embarcaciones menores certificado por IIMS',
+    professionalDescription: `Cualificación profesional: ${IIMS_QUALIFICATION}`,
   },
   breadcrumbs: [
     { label: 'Inicio', href: '/es' },

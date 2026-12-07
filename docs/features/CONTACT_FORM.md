@@ -62,6 +62,8 @@ derived from the locale's canonical Contact path, not a supplied URL.
 
 The acknowledgement means the visitor has read the localized Privacy Policy and understands enquiry handling. It is not universal consent. A Contact or policy change must keep EN/ES/RU links and wording aligned with actual processing.
 
+Contact, calculator handoff and Turnstile work even if both optional cookie categories are denied. A successful Gmail API acknowledgement can emit the existing GA4 lead event only with Analytics consent; no Google Ads conversion is configured here. Authorised Google Workspace mailbox users handle enquiries; confirm Workspace terms and administrative access as the operator. Survey reports and associated inspection records have a separate five-year standard, not a five-year Contact inbox retention rule. See [Business and Legal](../BUSINESS_AND_LEGAL.md#retention-and-privacy).
+
 The [Sprint 11 candidate](../LEGAL_OPERATOR_MIGRATION_SPRINT_11.md) identifies
 the new controller on each Contact page and in the existing operator field in
 internal enquiry emails. The mailbox, OAuth, Turnstile, request contract and

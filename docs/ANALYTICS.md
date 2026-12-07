@@ -1,6 +1,6 @@
 # Analytics
 
-Last reviewed: 2026-12-01
+Last reviewed: 2026-12-07
 
 ## Initialization and consent
 
@@ -8,18 +8,42 @@ The public Measurement ID `G-3WDX4NP4TW` lives in [analytics.ts](../src/data/ana
 [CookieConsent](../src/components/CookieConsent.astro) remains the only loader on all
 EN/ES/RU pages. It queues arguments-object commands: denied Consent Mode v2 default,
 analytics-only grant, sanitized `set`, then `js`. It loads `gtm.js?id=G-…` once per
-document; there is no GTM container, explicit `config`, or manual `page_view`.
+document; the site does not embed a separate GTM loader or issue explicit
+`config` or manual `page_view` commands.
 This matches [Google's current snippet](https://developers.google.com/tag-platform/gtagjs).
 The automatic page view handles full-document navigation. No installation defect was
 established from the reported empty Realtime screen; replacing the tag would not
 diagnose property-side configuration.
 
-Basic consent mode blocks the script entirely before grant and after rejection.
-First-party preference `ays:analytics-consent:v1` stores granted/denied. Failure to
-save keeps measurement off. Footer settings permit withdrawal: disable the event
-sender, deny consent, clear accessible first-party GA cookies, then reload. Advertising
-storage, user data and personalization remain denied; Google signals and advertising
-personalization signals are also explicitly disabled. No Ads click IDs are forwarded.
+Basic consent mode blocks the script before any Analytics grant and after rejection.
+Necessary storage is always on. Analytics and Advertising are independent
+booleans in `ays:cookie-consent:v2`. A valid legacy Analytics grant or denial
+(`ays:analytics-consent:v1`) is respected with Advertising off; the preferences are
+shown again. An explicit save writes v2 and retires v1. A malformed v2 record or
+failed storage operation cannot grant tracking. Footer settings permit withdrawal:
+switch off the sender and tag, clear accessible first-party analytics cookies, then
+reload. Other open tabs react to the stored change. The site cannot erase prior
+provider data or directly delete inaccessible/third-party cookies.
+
+The website's Advertising preference does not initialize an Ads tag or send
+Ads conversion requests. The normal public GA4 tag also identifies Google tag
+`GT-TQDN8HNQ`. Read-only review on 7 December 2026 confirmed the upgraded
+container has only the GA4 web stream as its destination. Separately, the owner
+removed the GA4-to-Google Ads **product link** on 7 December 2026. AYS does not
+run Google Ads campaigns; Premium Yachts Spain uses its own tag and campaigns.
+Historical sharing through the former link is not established. The consent UI
+labels Advertising inactive and the policies do not list Ads cookies as currently
+used. Advertising storage, user data and personalization stay denied; Google signals and ad
+personalization signals are disabled. The site does not forward ad-click IDs.
+If an Ads destination is attached, separate it from the Analytics tag and verify
+both fresh and cached normal-tag requests before release. Do not rely on denied
+storage alone to block advertising pings. Do not enable Ads without explicit
+owner approval, verified destination, label, scope and privacy copy, plus a
+loader gated only by Advertising. Reconfirm Advertising consent against the
+new disclosure; an inactive preference must not silently authorize activation.
+Do not add remarketing, enhanced conversions
+or customer-data uploads as part of this consent work.
+
 Forms/calculators do not depend on consent or wait for measurement. No past events
 are replayed after later consent. Withdrawal cannot erase data already received by Google.
 
@@ -73,11 +97,13 @@ as a lead or as this quote event.
 
 ## Tests and provider verification
 
-Run `npm run check:analytics` (VM browser and response mocks; never sends email), plus
-[Testing and Quality](TESTING_AND_QUALITY.md). At 390/820/1440 verify no script/cookies
-without consent, one loader after acceptance, one auto page view per document,
-working forms/calculators with rejection, withdrawal and EN/ES/RU navigation. Use only
-synthetic public campaign labels. Local tests do not prove property reception.
+Run `npm run check:analytics` (browser simulation and response mocks; never sends email), plus
+[Testing and Quality](TESTING_AND_QUALITY.md). At 360/390/820/1440 verify each
+preference separately, no optional requests before the applicable consent, one
+loader and one automatic page view per consented document, and Contact/calculator
+functionality without optional consent. Exercise withdrawal, EN/ES/RU navigation,
+legacy/malformed storage and fresh and cached normal tag URLs. Use synthetic data
+and intercept conversion requests. Local tests do not prove property reception.
 
 Keep four evidence levels separate: (1) queued browser command; (2) outgoing collection
 with tid G-3WDX4NP4TW, expected en and sanitized dl/dr; (3) endpoint HTTP 204; (4) event
@@ -85,37 +111,42 @@ visible in the intended GA4 property. A 204 is not proof of property receipt. Bl
 filters, wrong property/stream, disconnected destination and testing without debug mode
 remain possible explanations, not established causes.
 
-Owner-supplied prior production observations: seven consented loads produced seven
-page-view requests and a 204; Realtime zero, no DebugView device. In the Release 01
-handoff the owner reported disabling automatic form interactions and outbound
-clicks and retaining page views; the supplied screenshot also showed Site search
-off. Earlier checks had found automatic form/search events with synthetic query
-data under cached settings. A fresh-load pass alone does not close that gate.
-Sprint 06 did not obtain a verified normal-tag network retest or confirmation
-of reception in the intended GA4 property. Treat both as open until a dated
-network capture and property check confirm them. No provider settings were changed.
+### Owner dashboard evidence — 7 December 2026
 
-Owner actions before release/acceptance:
+The intended property is `www.allyachtservice.com`, web stream `13361636601`,
+Measurement ID `G-3WDX4NP4TW`. **Google Ads links** showed **Completed (0)**
+after the owner unlinked the account. The owner unmarked
+`ads_conversion_Purchase_1` as a key event and deleted its rule based on
+`page_view` and the old `/en/pre-purchase-yacht-survey` path. Historical data
+and the default `purchase` event were not changed. The owner registered
+`generate_lead` as a code-generated key event, counted once per event, with no
+default monetary value. Do not create a replacement page-view lead.
 
-1. Admin → Data streams: select the intended web stream; verify Measurement ID and
-   Google tag destinations. Record property/stream IDs privately.
-2. Inspect internal/developer traffic filters and Active/Testing state. Test a clean,
-   consented browser without extensions/blockers and match Realtime to the intended stream.
-3. Audit Enhanced Measurement and UI-managed tags. Disable automatic form interactions
-   and outbound clicks where WhatsApp/mailto URLs include enquiry text; review site
-   search/history collection for URL leakage. Avoid duplicate lead/page-view tags.
-   In-page sanitization does not validate remote configuration; this is a privacy release gate.
-4. Use Tag Assistant and synthetic data to inspect destination, consent and payload.
-   DebugView requires an explicitly debug-enabled test device; debug is not enabled globally.
-   Match the network event to the property, not just a 204. Do not send a real enquiry
-   or test email to the business inbox without approval.
-5. After an authorized success test, Admin → Data display → Events/Key events: mark
-   or create `generate_lead` as a Key Event. Do not count form starts/calculations as
-   enquiries. Event-scoped custom dimensions are optional for the three controlled parameters.
-6. Review EN/ES/RU privacy/cookie wording with the owner/legal adviser. The
-   [Sprint 11 operator migration](LEGAL_OPERATOR_MIGRATION_SPRINT_11.md) changes
-   the intended controller, not the measurement ID, events, consent or tracking
-   behavior. Verify agreement/account administration before cutover; prior
-   approval does not transfer to the new controller.
+The Recent events screen showed `page_view`, `first_visit`, `session_start`,
+`user_engagement`, `survey_estimate_calculated` and
+`delivery_estimate_calculated`, and the stream showed collection within the
+previous 48 hours. This confirms property reception for the listed events, not
+receipt of `generate_lead` (registration only) or `quote_request_clicked`.
+Historical `click`, `form_start`, `scroll` and `view_search_results` entries
+from the 28-day window are not evidence of fresh automatic collection.
+
+The read-only 7 December recheck confirmed **Completed (0)**, the registered key
+events `generate_lead` and `purchase`, and the six received events above.
+In [Enhanced Measurement](https://support.google.com/analytics/answer/9216061)
+the saved **Page loads** setting was on and **Page changes based on browser
+history events** was off. Scrolls, outbound clicks, site search, form
+interactions, video engagement and file downloads were also off.
+
+### Remaining verification
+
+- Keep history-based page views off for this full-document site. Recheck the
+  saved setting and network behavior if the provider or navigation changes.
+- Match `quote_request_clicked` to Recent events/DebugView with a consented
+  synthetic calculator journey. Confirm `generate_lead` only with a real
+  accepted enquiry observed in the property or a separately authorized
+  production delivery test. Check traffic filters if troubleshooting.
+- Keep refreshed and cached normal-tag privacy tests as a release check. Document
+  evidence separately from provider reception in the
+  [Sprint 12.2 review](LEGAL_COMPLIANCE_SPRINT_12.md#sprint-122-final-compliance-review).
 
 See [SEO Growth Baseline](SEO_GROWTH_BASELINE.md) for reporting and provenance.

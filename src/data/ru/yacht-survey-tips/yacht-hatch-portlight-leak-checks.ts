@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../../surveyor-credentials';
 import type {
   SurveyTipArticlePageData,
   SurveyTipsArticle,
@@ -38,8 +39,7 @@ export const russianYachtHatchPortlightLeakChecksArticle = {
     'Инфографика All Yacht Service с пятном под иллюминатором и проверками уплотнителей, замков, акрила и прежнего ремонта',
   author: {
     name: 'Aleksandrs Tolkacovs',
-    professionalDescription:
-      'Сертифицированный IIMS сюрвейер яхт и маломерных судов',
+    professionalDescription: `Профессиональная квалификация: ${IIMS_QUALIFICATION}`,
   },
   breadcrumbs: [
     { label: 'Главная', href: '/ru' },
@@ -186,7 +186,7 @@ export const russianYachtHatchPortlightLeakChecksArticle = {
     id: 'avtor-lyuki',
     title: 'Об авторе',
     paragraphs: [
-      'Aleksandrs Tolkacovs — сертифицированный IIMS сюрвейер яхт и маломерных судов и лицензированный капитан. У него более 20 лет опыта в инженерной работе, контроле качества и управлении, а также практический опыт эксплуатации яхт.',
+      `Aleksandrs Tolkacovs — лицензированный капитан. Он имеет профессиональную квалификацию «${IIMS_QUALIFICATION}». У него более 20 лет опыта в инженерной работе, контроле качества и управлении, а также практический опыт эксплуатации яхт.`,
     ],
   },
   sources: {

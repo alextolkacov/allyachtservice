@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../surveyor-credentials';
 import { serviceLimits } from '../service-limits';
 import { aboutUsPage } from '../about-us';
 import { commercialRelationship } from '../../i18n/commercial-relationship';
@@ -124,7 +125,7 @@ const whyChoose = [
 export const spanishAboutUsPage = {
   title: 'Sobre All Yacht Service | Inspector naval de yates',
   description:
-    'Conozca All Yacht Service y a Aleksandrs Tolkacovs, inspector naval certificado por IIMS con base en Altea, España.',
+    'Conozca a Aleksandrs Tolkacovs, inspector naval independiente y capitán titulado con base en Altea, España.',
   pathname: '/es/about-us',
   eyebrow: 'Servicios profesionales para yates',
   heading: 'Sobre All Yacht Service',
@@ -191,7 +192,7 @@ export const spanishAboutUsPage = {
         {
           type: 'profile',
           paragraphs: [
-            'All Yacht Service está dirigido por Aleksandrs Tolkacovs, Inspector naval de yates y embarcaciones menores certificado por IIMS y capitán titulado.',
+            `All Yacht Service está dirigido por Aleksandrs Tolkacovs, capitán titulado y titular de la cualificación «${IIMS_QUALIFICATION}».`,
             'Su trayectoria técnica abarca más de 20 años en ingeniería, control de calidad y gestión.',
             'Esta combinación respalda un enfoque estructurado de las inspecciones, la evaluación de defectos, los informes, el análisis de riesgos y la comunicación con compradores, propietarios, brókeres, aseguradoras, varaderos y especialistas técnicos.',
             'Aleksandrs cuenta con experiencia práctica operando veleros y yates a motor en:',
@@ -445,7 +446,7 @@ export const spanishAboutUsPage = {
     id: aboutUsPage.person.id,
     name: siteConfig.surveyor,
     jobTitle:
-      'Inspector naval de yates y embarcaciones menores certificado por IIMS y capitán titulado',
+      'Inspector naval de yates y embarcaciones menores y capitán titulado',
     knowsAbout: [
       'Inspección de yates',
       'Inspecciones precompra',

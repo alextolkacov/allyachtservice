@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from './surveyor-credentials';
 import { siteConfig } from './site';
 import { createContactHref } from '../utils/contact';
 
@@ -261,8 +262,7 @@ export const valuationDamageSurveyPage = {
   ],
   whyChoose: [
     'Independent, client-focused technical assessment',
-    'IIMS-Certified Yacht and Small Craft Marine Surveyor',
-    'Yacht & Small Craft Professional Qualification',
+    `${IIMS_QUALIFICATION}`,
     'Licensed captain',
     'More than 20 years of engineering, quality-assurance and management experience',
     'Structured evidence gathering and photographic reporting',

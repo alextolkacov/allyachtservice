@@ -1,4 +1,5 @@
 ---
+import { IIMS_QUALIFICATION } from '../../data/surveyor-credentials';
 import PolicyPageLayout from '../../components/PolicyPageLayout.astro';
 import PolicyPartyDetails from '../../components/PolicyPartyDetails.astro';
 import { commercialRelationship } from '../../i18n/commercial-relationship';
@@ -35,12 +36,12 @@ const legalWording = getLegalPolicyWording('es');
   >
     <h2 id="professional-information-heading">2. Información profesional</h2>
     <p>
-      Aleksandrs Tolkacovs es inspector naval de yates y embarcaciones menores
-      certificado por IIMS y capitán titulado. Esta afirmación no presenta a
-      IIMS como organismo regulador español, no afirma que la inspección de
-      yates sea una profesión regulada en España ni formula ninguna declaración
-      sobre un seguro de responsabilidad profesional. Puede consultar más
-      información profesional en la
+      Aleksandrs Tolkacovs es capitán titulado y posee la cualificación
+      profesional «{IIMS_QUALIFICATION}». Esta afirmación no presenta a IIMS
+      como organismo regulador español, no afirma que la inspección de yates sea
+      una profesión regulada en España ni formula ninguna declaración sobre un
+      seguro de responsabilidad profesional. Puede consultar más información
+      profesional en la
       <a href="/es/about-us">página Sobre nosotros</a>.
     </p>
   </section>
@@ -48,10 +49,9 @@ const legalWording = getLegalPolicyWording('es');
   <section id="purpose" aria-labelledby="purpose-heading">
     <h2 id="purpose-heading">3. Finalidad del sitio web</h2>
     <p>
-      Este sitio web proporciona información sobre inspecciones de yates,
-      entrega de yates, asistencia al comprador, artículos educativos sobre
-      inspección de yates, calculadoras de costes no vinculantes y enlaces a
-      anuncios externos de intermediación de yates.
+      Este sitio ofrece información sobre inspecciones de yates, traslados,
+      asistencia al comprador y artículos educativos sobre inspección naval.
+      También ofrece calculadoras de costes no vinculantes.
     </p>
   </section>
 

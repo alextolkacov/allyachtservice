@@ -4158,7 +4158,9 @@
 
 .footer-cookie-settings:focus-visible,
 .cookie-consent button:focus-visible,
-.cookie-consent a:focus-visible {
+.cookie-consent a:focus-visible,
+.cookie-consent summary:focus-visible,
+.cookie-consent input:focus-visible {
   outline: 3px solid var(--color-gold, #c49a4d);
   outline-offset: 3px;
 }
@@ -4183,6 +4185,7 @@
 
 .cookie-consent-inner {
   display: flex;
+  flex-wrap: wrap;
   width: min(100% - 2rem, 72rem);
   margin: auto;
   padding: 1.25rem 0;
@@ -4214,6 +4217,38 @@
   gap: 0.6rem;
 }
 
+.cookie-consent-preferences {
+  flex-basis: 100%;
+}
+
+.cookie-consent-preferences summary {
+  width: fit-content;
+  min-height: 2.75rem;
+  padding-block: 0.5rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.cookie-consent-preferences fieldset {
+  min-width: 0;
+  margin-bottom: 0.75rem;
+}
+
+.cookie-consent-preferences label {
+  display: flex;
+  width: fit-content;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.cookie-consent-preferences input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--color-gold, #c49a4d);
+}
+
 .cookie-consent button {
   min-height: 2.75rem;
   padding: 0.55rem 0.9rem;
@@ -4224,10 +4259,9 @@
   cursor: pointer;
   font: inherit;
   font-weight: 650;
-  white-space: nowrap;
 }
 
-.cookie-consent [data-consent-accept] {
+.cookie-consent [data-consent-save] {
   background: white;
   color: var(--color-navy, #0a1d2f);
 }

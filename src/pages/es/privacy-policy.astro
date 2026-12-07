@@ -182,7 +182,8 @@ const legalWording = getLegalPolicyWording('es');
         almacenamiento del buzón.
       </li>
       <li>
-        Google Analytics para medir visitas al sitio con su consentimiento.
+        Google Analytics para la medición opcional del uso del sitio, solo si da
+        su consentimiento para la analítica.
       </li>
       <li>
         Proveedores técnicos necesarios para operar o proteger el sitio web.
@@ -196,6 +197,14 @@ const legalWording = getLegalPolicyWording('es');
         Autoridades públicas cuando la comunicación sea legalmente obligatoria.
       </li>
     </ul>
+    <p>
+      La propiedad de Google Analytics de All Yacht Service ya no está vinculada
+      a ninguna cuenta de Google Ads. Este sitio no carga ninguna etiqueta de
+      medición de Google Ads y no tiene activados ni la medición publicitaria ni
+      el remarketing. Si incorporamos alguna de estas funciones, actualizaremos
+      la información y le pediremos su consentimiento expreso para la publicidad
+      antes de activarla.
+    </p>
     <p>
       El acceso a los datos sobre consultas y servicios se limita según su
       finalidad y la función profesional correspondiente. Esta política no
@@ -212,17 +221,7 @@ const legalWording = getLegalPolicyWording('es');
       Las comprobaciones realizadas en el navegador generan un token de
       verificación que el servidor valida con Cloudflare antes de aceptar la
       consulta. Cloudflare puede tratar señales técnicas del navegador,
-      dispositivo, red e interacción para esta finalidad. All Yacht Service no
-      utiliza Turnstile con fines publicitarios.
-    </p>
-    <p>
-      La página de contacto utiliza la representación implícita del widget de
-      Cloudflare con la acción <code>contact</code> y un tema claro. El repositorio
-      no selecciona un modo invisible o no interactivo ni configura preautorización;
-      el tipo de widget y la configuración de preautorización de la cuenta deben confirmarse
-      en el panel de Cloudflare antes de producción. El comportamiento del almacenamiento
-      puede variar según esa configuración, por lo que esta política no afirma que
-      Turnstile esté siempre libre de cookies en cualquier configuración posible.
+      dispositivo, red e interacción para esta finalidad.
     </p>
     <p>
       Consulte la
@@ -240,18 +239,16 @@ const legalWording = getLegalPolicyWording('es');
   <section id="google-workspace" aria-labelledby="google-workspace-heading">
     <h2 id="google-workspace-heading">10. Google Workspace</h2>
     <p>
-      Los envíos del formulario se entregan en
-      <a href={`mailto:${legalConfig.email}`}>{legalConfig.email}</a>. El
-      contenido de los correos electrónicos y los archivos adjuntos puede
-      almacenarse en el buzón de Google Workspace y ser consultado por usuarios
-      autorizados del buzón. Google trata estos datos conforme a las condiciones
-      aplicables del servicio y del tratamiento de datos. No se afirma aquí
-      ninguna región de datos concreta de Google ni un mecanismo de
-      transferencia específico, porque deben confirmarse la configuración de la
-      cuenta y las condiciones contractuales.
+      Utilizamos Google Workspace para recibir, conservar y responder a las
+      consultas enviadas a <a href={`mailto:${legalConfig.email}`}
+        >{legalConfig.email}</a
+      >. El personal autorizado puede acceder a los mensajes y archivos adjuntos
+      para gestionar la consulta o prestar un servicio encargado. A estos
+      registros se les aplican los plazos del apartado de conservación.
     </p>
     <p>
-      Consulte la
+      Para información general sobre las condiciones de tratamiento de datos de
+      Google, consulte la
       <a
         href="https://cloud.google.com/terms/data-processing-addendum/"
         target="_blank"
@@ -275,9 +272,8 @@ const legalWording = getLegalPolicyWording('es');
     <p>
       Algunos proveedores de servicios pueden tratar o prestar asistencia sobre
       datos personales desde lugares situados fuera del Espacio Económico
-      Europeo. Cuando sea necesario, las transferencias se gestionan mediante
-      las garantías contractuales o legales aplicables que facilite el proveedor
-      correspondiente.
+      Europeo. Cuando sea necesario, estas transferencias están sujetas a las
+      garantías contractuales o legales aplicables.
     </p>
   </section>
 
@@ -294,6 +290,7 @@ const legalWording = getLegalPolicyWording('es');
         {legalConfig.unsuccessfulQuoteRetentionMonths} meses desde el vencimiento
         del presupuesto o el último contacto sustancial, lo que ocurra más tarde.
       </li>
+      <li>{legalWording.surveyReportRetentionDescription}</li>
       <li>{legalWording.clientRecordRetentionDescription}</li>
       <li>{legalWording.securityRecordRetentionDescription}</li>
     </ul>

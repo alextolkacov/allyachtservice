@@ -1,4 +1,5 @@
 ---
+import { IIMS_QUALIFICATION } from '../data/surveyor-credentials';
 import PolicyPageLayout from '../components/PolicyPageLayout.astro';
 import PolicyPartyDetails from '../components/PolicyPartyDetails.astro';
 import { commercialRelationship } from '../i18n/commercial-relationship';
@@ -43,11 +44,10 @@ const toc = [
   >
     <h2 id="professional-information-heading">2. Professional Information</h2>
     <p>
-      Aleksandrs Tolkacovs is an IIMS-Certified Yacht and Small Craft Marine
-      Surveyor and licensed captain. This statement does not describe IIMS as a
-      Spanish regulator, assert that yacht surveying is a regulated Spanish
-      profession, or make any claim about professional-liability insurance.
-      Further professional background is available on the
+      Aleksandrs Tolkacovs holds the {IIMS_QUALIFICATION} and is a licensed captain.
+      This statement does not describe IIMS as a Spanish regulator, assert that yacht
+      surveying is a regulated Spanish profession, or make any claim about professional-liability
+      insurance. Further professional background is available on the
       <a href="/about-us">About Us page</a>.
     </p>
   </section>
@@ -56,8 +56,8 @@ const toc = [
     <h2 id="purpose-heading">3. Website Purpose</h2>
     <p>
       This website provides information about yacht surveys, yacht delivery,
-      buyer support, educational yacht-survey articles, non-binding cost
-      calculators and links to external yacht-brokerage listings.
+      buyer support and educational yacht-survey articles. It also offers
+      non-binding cost calculators.
     </p>
   </section>
 

@@ -16,9 +16,9 @@ const toc = [
 
 <PolicyPageLayout
   title="Cookie and Browser Storage Policy | All Yacht Service"
-  description="Learn how All Yacht Service uses browser storage and consent-controlled Google Analytics."
+  description="Learn how All Yacht Service uses browser storage and manages Analytics and Advertising preferences."
   heading="Cookie and Browser Storage Policy"
-  intro="This policy describes browser storage, security technologies and optional analytics used by the All Yacht Service website."
+  intro="This policy explains browser storage, security technologies and your Analytics and Advertising choices on the All Yacht Service website."
   pathname="/cookie-policy"
   routeId="cookiePolicy"
   toc={toc}
@@ -42,9 +42,8 @@ const toc = [
   <section id="technologies" aria-labelledby="technologies-heading">
     <h2 id="technologies-heading">2. Technologies Used</h2>
     <p>
-      The following inventory is based on the current source code. It should be
-      re-audited before adding scripts, embeds, analytics, advertising or
-      consent tooling.
+      This table explains what the website stores or accesses in your browser
+      and when consent is needed.
     </p>
     <div
       class="policy-table-scroll"
@@ -87,11 +86,12 @@ const toc = [
           <tr>
             <th scope="row"><code>ays:contact-prefill</code></th>
             <td>All Yacht Service</td>
-            <td>
-              Reads temporary Contact-form prefill values if this compatibility
-              key is already present. The current source does not write the key.
-            </td>
-            <td><code>sessionStorage</code> compatibility input</td>
+            <td
+              >If your browser already has saved Contact-form details under this
+              key, they may be used to fill in the form. This website does not
+              save new details under this key.</td
+            >
+            <td>Optional form details in <code>sessionStorage</code></td>
             <td>
               Browser session; removed after a successful submission or when
               malformed.
@@ -114,9 +114,9 @@ const toc = [
             <td>Contact form</td>
           </tr>
           <tr>
-            <th scope="row"><code>ays:analytics-consent:v1</code></th>
+            <th scope="row"><code>ays:cookie-consent:v2</code></th>
             <td>All Yacht Service</td>
-            <td>Remembers your analytics choice.</td>
+            <td>Remembers your Analytics and Advertising preferences.</td>
             <td>First-party <code>localStorage</code></td>
             <td>Until you change it or clear site data.</td>
             <td>No; needed to respect your choice</td>
@@ -158,30 +158,22 @@ const toc = [
       the Contact form without sending it.
     </p>
     <p>
-      The Contact page also checks for the compatibility key
-      <code>ays:contact-prefill</code>. If already present, it may contain
-      service, vessel, date, message, source and calculator-summary values used
-      to prefill bounded form fields. The current source does not create this
-      key. It removes malformed data and removes the key after a successful
-      submission; otherwise the browser session controls its lifetime.
+      If <code>ays:contact-prefill</code> is already present in your browser, Contact
+      can use it to fill in the service, vessel, preferred date, message, enquiry
+      source or calculator summary. It is removed if unusable or after a successful
+      submission. Otherwise it expires with the browser session.
     </p>
   </section>
 
   <section id="turnstile-storage" aria-labelledby="turnstile-storage-heading">
     <h2 id="turnstile-storage-heading">4. Turnstile</h2>
     <p>
-      Cloudflare Turnstile runs browser checks and creates a token that the
-      server validates before accepting a Contact submission. The repository
-      uses implicit rendering with the <code>contact</code> action and light theme.
-      It does not explicitly select invisible or non-interactive mode, and it does
-      not configure pre-clearance in source code.
+      Cloudflare Turnstile helps protect the Contact form from automated abuse.
+      It checks the browser and issues a short-lived token that we verify before
+      accepting an enquiry.
     </p>
     <p>
-      Widget type and account-level pre-clearance settings are controlled in
-      Cloudflare and must be confirmed there before production. This inventory
-      therefore does not list <code>cf_clearance</code> as definitely used and does
-      not invent provider cookie names. See Cloudflare’s
-      <a
+      See Cloudflare’s <a
         href="https://www.cloudflare.com/turnstile-privacy-policy/"
         target="_blank"
         rel="noopener noreferrer">Turnstile Privacy Addendum (external link)</a
@@ -197,9 +189,20 @@ const toc = [
     <p>
       Google Analytics 4 measures page visits only after you accept analytics.
       Before acceptance or after rejection, the Google tag is not loaded and no
-      analytics page view is sent. Advertising storage and personalization
-      remain disabled. The website does not add Google Ads conversion or
-      remarketing tags.
+      analytics page view is sent.
+    </p>
+    <p>
+      Analytics and Advertising choices are separate. This website does not load
+      a Google Ads tag or set Google Ads cookies. Advertising measurement and
+      remarketing are not active. The Advertising option saves your choice but
+      does not activate tracking or authorize future advertising tracking. If we
+      introduce either feature, we will update this policy and ask for explicit
+      Advertising consent before it starts.
+    </p>
+    <p>
+      The All Yacht Service Google Analytics property is no longer linked to a
+      Google Ads account. See
+      <a href="/privacy-policy#recipients">Service Providers and Recipients</a>.
     </p>
     <p>
       The site sends the page title and path, referring website origins without
@@ -218,9 +221,9 @@ const toc = [
     <h2 id="managing-storage-heading">6. Managing Browser Storage</h2>
     <p>
       Browser settings generally allow you to inspect or clear cookies and site
-      data. The footer Cookie settings control also lets you accept or reject
-      analytics at any time. Closing the relevant tab or browser session
-      normally clears
+      data. The footer Cookie settings control lets you change or withdraw
+      Analytics and Advertising preferences independently at any time. Closing
+      the relevant tab or browser session normally clears
       <code>sessionStorage</code>. Blocking strictly necessary storage or
       security features may prevent calculator transfer or Contact-form
       submission. Consult the current help documentation for your browser or

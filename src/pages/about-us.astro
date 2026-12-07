@@ -1,4 +1,8 @@
 ---
+import {
+  IIMS_QUALIFICATION,
+  surveyorQualificationSchema,
+} from '../data/surveyor-credentials';
 import { serviceLimits } from '../data/service-limits';
 import { aboutUsPage } from '../data/about-us';
 import { commercialRelationship } from '../i18n/commercial-relationship';
@@ -35,6 +39,7 @@ const personSchema: StructuredData = {
   '@id': personId,
   name: aboutUsPage.person.name,
   jobTitle: aboutUsPage.person.jobTitle,
+  hasCredential: surveyorQualificationSchema,
   worksFor: {
     '@id': businessEntityId,
   },
@@ -97,8 +102,8 @@ const personSchema: StructuredData = {
     <div class="about-profile-grid">
       <div class="about-profile-copy">
         <p>
-          All Yacht Service is led by Aleksandrs Tolkacovs, an IIMS-Certified
-          Yacht and Small Craft Marine Surveyor and licensed captain.
+          All Yacht Service is led by Aleksandrs Tolkacovs, a licensed captain
+          who holds the {IIMS_QUALIFICATION}.
         </p>
         <p>
           His technical career spans more than 20 years in engineering, quality

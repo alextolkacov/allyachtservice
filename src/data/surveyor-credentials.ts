@@ -1,5 +1,8 @@
 import type { Locale } from './languages';
 
+export const IIMS_QUALIFICATION =
+  'IIMS Professional Qualification in Yacht & Small Craft Marine Surveying';
+
 export const surveyorCredentialAssets = {
   iimsGraduateRegisterHref: 'https://www.iims.org.uk/graduate-roll-of-honour/',
   certificate: {
@@ -11,14 +14,26 @@ export const surveyorCredentialAssets = {
   },
 } as const;
 
+export const surveyorQualificationSchema = {
+  '@type': 'EducationalOccupationalCredential',
+  name: IIMS_QUALIFICATION,
+  credentialCategory: 'Professional qualification',
+  url: surveyorCredentialAssets.iimsGraduateRegisterHref,
+} as const;
+
+export const surveyorJobTitles = {
+  en: 'Marine surveyor and licensed captain',
+  es: 'Inspector naval y capitán titulado',
+  ru: 'Яхтенный сюрвейер и лицензированный капитан',
+} as const satisfies Record<Locale, string>;
+
 export const surveyorCredentialCopy = {
   en: {
     sectionHeading: 'Professional Qualifications',
     compactHeading: 'Professional surveyor credentials',
     name: 'Aleksandrs Tolkacovs',
-    title: 'IIMS-Certified Yacht and Small Craft Marine Surveyor',
-    description:
-      'Aleksandrs Tolkacovs holds the IIMS Professional Qualification in Yacht and Small Craft Marine Surveying. His qualification supports a structured, independent approach to yacht condition assessment, pre-purchase surveys and related marine surveying assignments.',
+    title: IIMS_QUALIFICATION,
+    description: `Aleksandrs Tolkacovs holds the ${IIMS_QUALIFICATION}. His qualification supports a structured, independent approach to yacht condition assessment, pre-purchase surveys and related marine surveying assignments.`,
     certificateAlt: 'IIMS certificate for Aleksandrs Tolkacovs',
     viewCertificate: 'View IIMS Certificate',
     verifyQualification:
@@ -34,10 +49,8 @@ export const surveyorCredentialCopy = {
     sectionHeading: 'Cualificaciones profesionales',
     compactHeading: 'Credenciales profesionales del inspector naval',
     name: 'Aleksandrs Tolkacovs',
-    title:
-      'Inspector naval de yates y embarcaciones menores certificado por IIMS',
-    description:
-      'Aleksandrs Tolkacovs cuenta con la cualificación profesional de IIMS en inspección de yates y embarcaciones menores. Su cualificación respalda un enfoque estructurado e independiente de la evaluación del estado de yates, las inspecciones precompra y otros encargos de inspección naval.',
+    title: `Cualificación profesional: ${IIMS_QUALIFICATION}`,
+    description: `Aleksandrs Tolkacovs posee la cualificación «${IIMS_QUALIFICATION}». Esta formación respalda su enfoque metódico e independiente en las inspecciones precompra, las evaluaciones de estado y otros encargos de inspección naval.`,
     certificateAlt: 'Certificado IIMS de Aleksandrs Tolkacovs',
     viewCertificate: 'Ver certificado IIMS',
     verifyQualification:
@@ -53,9 +66,8 @@ export const surveyorCredentialCopy = {
     sectionHeading: 'Профессиональная квалификация',
     compactHeading: 'Профессиональная квалификация сюрвейера',
     name: 'Aleksandrs Tolkacovs',
-    title: 'Сертифицированный IIMS сюрвейер яхт и маломерных судов',
-    description:
-      'Aleksandrs Tolkacovs имеет профессиональную квалификацию IIMS в области сюрвейерских осмотров яхт и маломерных судов. Эта квалификация поддерживает системный и независимый подход к оценке технического состояния яхт, предпокупочным осмотрам и другим сюрвейерским заданиям.',
+    title: `Профессиональная квалификация: ${IIMS_QUALIFICATION}`,
+    description: `Aleksandrs Tolkacovs имеет профессиональную квалификацию «${IIMS_QUALIFICATION}». Эта подготовка помогает ему системно и независимо оценивать состояние яхт, проводить предпокупочные осмотры и выполнять другие сюрвейерские задания.`,
     certificateAlt: 'Сертификат IIMS Aleksandrs Tolkacovs',
     viewCertificate: 'Посмотреть сертификат IIMS',
     verifyQualification:

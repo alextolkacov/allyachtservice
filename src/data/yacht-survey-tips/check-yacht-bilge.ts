@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../surveyor-credentials';
 import type {
   SurveyTipArticlePageData,
   SurveyTipsArticle,
@@ -39,8 +40,7 @@ export const checkYachtBilgeArticle = {
     'All Yacht Service survey tip about checking a yacht bilge before purchase',
   author: {
     name: 'Aleksandrs Tolkacovs',
-    professionalDescription:
-      'IIMS-Certified Yacht and Small Craft Marine Surveyor',
+    professionalDescription: `${IIMS_QUALIFICATION}`,
   },
   breadcrumbs: [
     { label: 'Home', href: '/' },

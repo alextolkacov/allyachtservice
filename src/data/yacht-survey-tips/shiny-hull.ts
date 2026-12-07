@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../surveyor-credentials';
 import type { SurveyTipsArticle, SurveyTipsImage } from './types';
 
 const articleImage = {
@@ -33,8 +34,7 @@ export const shinyHullArticle = {
     'Survey tip graphic explaining that a shiny yacht hull may conceal signs of previous repairs',
   author: {
     name: 'Aleksandrs Tolkacovs',
-    professionalDescription:
-      'IIMS-Certified Yacht and Small Craft Marine Surveyor',
+    professionalDescription: `${IIMS_QUALIFICATION}`,
   },
   breadcrumbs: [
     { label: 'Home', href: '/' },

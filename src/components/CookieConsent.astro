@@ -10,36 +10,61 @@ interface Props {
 const { locale } = Astro.props;
 const copy = {
   en: {
-    heading: 'Analytics cookies',
+    heading: 'Cookie preferences',
     message:
-      'With your permission, Google Analytics helps us understand visits to this website. It is off until you accept. You can change your choice at any time.',
-    accept: 'Accept analytics',
-    reject: 'Reject analytics',
-    settings: 'Cookie settings',
+      'Necessary storage is always on. Analytics is optional. Advertising tracking is inactive. You can change your preferences at any time.',
+    accept: 'Accept all',
+    reject: 'Reject all',
+    customize: 'Customize preferences',
+    necessary: 'Necessary (always on)',
+    analytics: 'Analytics',
+    advertising: 'Advertising (inactive)',
+    advertisingNote:
+      'This setting only saves your choice. We will ask for your consent again before enabling any advertising tracking.',
+    save: 'Save preferences',
+    error:
+      'Your browser could not save these preferences. Optional tracking is off for this page.',
     policy: 'Cookie policy',
   },
   es: {
-    heading: 'Cookies de analítica',
+    heading: 'Preferencias de cookies',
     message:
-      'Con su permiso, Google Analytics nos ayuda a comprender las visitas a este sitio. Está desactivado hasta que acepte. Puede cambiar su elección en cualquier momento.',
-    accept: 'Aceptar analítica',
-    reject: 'Rechazar analítica',
-    settings: 'Configuración de cookies',
+      'El almacenamiento necesario siempre está activo. La analítica es opcional. El seguimiento publicitario está desactivado. Puede cambiar sus preferencias en cualquier momento.',
+    accept: 'Aceptar todas',
+    reject: 'Rechazar todas',
+    customize: 'Personalizar preferencias',
+    necessary: 'Necesarias (siempre activas)',
+    analytics: 'Analíticas',
+    advertising: 'Publicidad (inactiva)',
+    advertisingNote:
+      'Este ajuste solo guarda su elección. Volveremos a pedirle su consentimiento antes de activar cualquier seguimiento publicitario.',
+    save: 'Guardar preferencias',
+    error:
+      'El navegador no ha podido guardar estas preferencias. La medición opcional está desactivada en esta página.',
     policy: 'Política de cookies',
   },
   ru: {
-    heading: 'Аналитические cookies',
+    heading: 'Настройки cookies',
     message:
-      'С вашего разрешения Google Analytics помогает нам оценивать посещения сайта. До вашего согласия аналитика отключена. Вы можете изменить выбор в любое время.',
-    accept: 'Разрешить аналитику',
-    reject: 'Отклонить аналитику',
-    settings: 'Настройки cookies',
+      'Необходимые данные сохраняются всегда. Аналитика необязательна. Рекламное отслеживание отключено. Вы можете изменить настройки в любое время.',
+    accept: 'Принять все',
+    reject: 'Отклонить все',
+    customize: 'Выбрать настройки',
+    necessary: 'Необходимые (всегда включены)',
+    analytics: 'Аналитические',
+    advertising: 'Реклама (отключена)',
+    advertisingNote:
+      'Эта настройка только сохраняет ваш выбор. Прежде чем включить рекламное отслеживание, мы снова запросим ваше согласие.',
+    save: 'Сохранить настройки',
+    error:
+      'Браузер не смог сохранить настройки. На этой странице необязательное отслеживание отключено.',
     policy: 'Политика cookies',
   },
 }[locale];
 ---
 
 <section
+  id="cookie-consent"
   class="cookie-consent"
   data-cookie-consent
   data-measurement-id={GA4_MEASUREMENT_ID}
@@ -58,79 +83,94 @@ const copy = {
       <button type="button" data-consent-reject>{copy.reject}</button>
       <button type="button" data-consent-accept>{copy.accept}</button>
     </div>
+    <details class="cookie-consent-preferences" data-consent-preferences>
+      <summary>{copy.customize}</summary>
+      <form data-consent-form>
+        <fieldset>
+          <legend class="sr-only">{copy.customize}</legend>
+          <p>{copy.necessary}</p>
+          <label
+            ><input type="checkbox" name="analytics" data-consent-analytics />
+            {copy.analytics}</label
+          >
+          <label>
+            <input
+              type="checkbox"
+              name="advertising"
+              data-consent-advertising
+              aria-describedby="cookie-advertising-note"
+            />
+            {copy.advertising}
+          </label>
+          <p id="cookie-advertising-note">{copy.advertisingNote}</p>
+        </fieldset>
+        <button type="submit" data-consent-save>{copy.save}</button>
+      </form>
+    </details>
+    <p role="status" data-consent-error hidden>{copy.error}</p>
   </div>
 </section>
 
 <script>
   import { safeAttribution, setAnalyticsSender } from '../utils/analytics';
+  import {
+    CONSENT_KEY,
+    LEGACY_CONSENT_KEY,
+    NO_CONSENT,
+    readConsent,
+    type Consent,
+  } from '../utils/consent';
+
   const panel = document.querySelector<HTMLElement>('[data-cookie-consent]');
   const settingsButton = document.querySelector<HTMLButtonElement>(
     '[data-cookie-settings]',
   );
   const main = document.querySelector<HTMLElement>('#main-content');
-  const storageKey = 'ays:analytics-consent:v1';
   const measurementId = panel?.dataset.measurementId;
   let tagStarted = false;
+  let settingsOpened = false;
+  let storageFailed = false;
 
-  type ConsentState = 'granted' | 'denied';
-  type ConsentValues = {
-    analytics_storage: ConsentState;
-    ad_storage: 'denied';
-    ad_user_data: 'denied';
-    ad_personalization: 'denied';
+  type GoogleWindow = Window & {
+    dataLayer?: IArguments[];
   };
-  type DataLayer = IArguments[];
-  type GoogleWindow = Window & { dataLayer?: DataLayer };
 
-  function consentValues(analytics: ConsentState): ConsentValues {
-    return {
-      analytics_storage: analytics,
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
-    };
-  }
+  const defaultConsent = {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  } as const;
 
-  // Keep Google's arguments-object queue shape; the typed parameter is intentionally unused.
+  // Keep Google's arguments-object queue shape.
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   function gtag(..._args: unknown[]): void {
     const googleWindow = window as GoogleWindow;
     googleWindow.dataLayer ??= [];
-    // Google expects the arguments object in the data layer.
     // eslint-disable-next-line prefer-rest-params
     googleWindow.dataLayer.push(arguments);
   }
 
-  function savedChoice(): ConsentState | null {
+  function savedChoice() {
     try {
-      const choice = localStorage.getItem(storageKey);
-      return choice === 'granted' || choice === 'denied' ? choice : null;
+      if (!storageFailed) return readConsent(localStorage);
     } catch {
-      return null;
+      /* Inaccessible storage must never grant consent. */
     }
+    return { consent: NO_CONSENT, current: false };
   }
 
-  function saveChoice(choice: ConsentState): boolean {
-    try {
-      localStorage.setItem(storageKey, choice);
-      return true;
-    } catch {
-      return false;
-    }
-  }
-
-  function clearAnalyticsCookies(): void {
-    const names = document.cookie
-      .split(';')
-      .map((part) => part.trim().split('=')[0])
-      .filter((name): name is string => Boolean(name));
+  function clearOptionalCookies(choice: Consent): void {
     const host = location.hostname;
-    const domains = ['', host, `.${host}`];
-    if (host.startsWith('www.'))
-      domains.push(host.slice(4), `.${host.slice(4)}`);
-
-    for (const name of names) {
-      if (!/^_ga(?:_|$)|^_gid$|^_gat(?:_|$)/u.test(name)) continue;
+    const domains = ['', host];
+    if (host.startsWith('www.')) domains.push(host.slice(4));
+    for (const part of document.cookie.split(';')) {
+      const name = part.trim().split('=')[0];
+      if (!name) continue;
+      const analytics = /^(?:_ga(?:_|$)|_gid$|_gat(?:_|$))/u.test(name);
+      const advertising = /^_(?:gcl_|gac_)[\w-]+$/u.test(name);
+      if ((!analytics || choice.analytics) && !advertising) continue;
+      // Advertising is not enabled in this implementation, regardless of preference.
       for (const domain of domains) {
         document.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax${domain ? `; Domain=${domain}` : ''}`;
       }
@@ -138,12 +178,14 @@ const copy = {
   }
 
   function startAnalytics(): void {
-    if (tagStarted || !measurementId) return;
+    if (tagStarted || !measurementId || !savedChoice().consent.analytics)
+      return;
     tagStarted = true;
-    // Basic consent mode: no Google script exists until analytics is granted.
-    gtag('consent', 'default', consentValues('denied'));
-    gtag('consent', 'update', consentValues('granted'));
-    // Use the generated route, not an arbitrary unknown-URL path on the 404 page.
+    gtag('consent', 'default', defaultConsent);
+    gtag('consent', 'update', {
+      ...defaultConsent,
+      analytics_storage: 'granted',
+    });
     let pagePath = '/404';
     try {
       const canonical = document.querySelector<HTMLLinkElement>(
@@ -165,49 +207,131 @@ const copy = {
     });
     gtag('js', new Date());
     setAnalyticsSender((event, parameters) => {
-      if (savedChoice() !== 'granted') return;
+      if (!savedChoice().consent.analytics) return;
       gtag('event', event, { ...parameters, send_to: measurementId });
     });
-
     const script = document.createElement('script');
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(measurementId)}`;
     document.head.append(script);
   }
 
+  function stopAnalytics(reload: boolean): void {
+    if (!tagStarted || !measurementId) return;
+    Reflect.set(window, `ga-disable-${measurementId}`, true);
+    setAnalyticsSender(undefined);
+    // Do not queue a consent update on the live tag: it could itself transmit.
+    if (reload) location.reload();
+  }
+
   if (panel) {
-    const choice = savedChoice();
-    panel.hidden = choice !== null;
-    if (choice === 'granted') startAnalytics();
+    const details = panel.querySelector<HTMLDetailsElement>(
+      '[data-consent-preferences]',
+    );
+    const form = panel.querySelector<HTMLFormElement>('[data-consent-form]');
+    const analytics = panel.querySelector<HTMLInputElement>(
+      '[data-consent-analytics]',
+    );
+    const advertising = panel.querySelector<HTMLInputElement>(
+      '[data-consent-advertising]',
+    );
+    const error = panel.querySelector<HTMLElement>('[data-consent-error]');
+    const initial = savedChoice();
+
+    function syncInputs({
+      analytics: allowAnalytics,
+      advertising: allowAdvertising,
+    }: Consent): void {
+      if (analytics) analytics.checked = allowAnalytics;
+      if (advertising) advertising.checked = allowAdvertising;
+    }
+
+    function close(): void {
+      if (panel) panel.hidden = true;
+      if (details) details.open = false;
+      settingsButton?.setAttribute('aria-expanded', 'false');
+      (settingsOpened ? settingsButton : main)?.focus({ preventScroll: true });
+      settingsOpened = false;
+    }
+
+    function save(choice: Consent): void {
+      const needsFreshDocument = storageFailed && tagStarted;
+      try {
+        localStorage.setItem(CONSENT_KEY, JSON.stringify(choice));
+        storageFailed = false;
+      } catch {
+        storageFailed = true;
+        try {
+          localStorage.removeItem(LEGACY_CONSENT_KEY);
+          localStorage.removeItem(CONSENT_KEY);
+        } catch {
+          /* Stop the active tag even when the browser cannot clear storage. */
+        }
+        stopAnalytics(false);
+        clearOptionalCookies(NO_CONSENT);
+        syncInputs(NO_CONSENT);
+        if (error) error.hidden = false;
+        return;
+      }
+      try {
+        localStorage.removeItem(LEGACY_CONSENT_KEY);
+      } catch {
+        /* The v2 choice takes precedence even if the old key cannot be removed. */
+      }
+      if (error) error.hidden = true;
+      clearOptionalCookies(choice);
+      close();
+      if (choice.analytics && needsFreshDocument) location.reload();
+      else if (choice.analytics) startAnalytics();
+      else stopAnalytics(true);
+    }
+
+    panel.hidden = initial.current;
+    syncInputs(initial.consent);
+    clearOptionalCookies(initial.consent);
+    if (initial.consent.analytics) startAnalytics();
 
     settingsButton?.addEventListener('click', () => {
+      settingsOpened = true;
       panel.hidden = false;
-      panel.querySelector<HTMLButtonElement>('[data-consent-reject]')?.focus();
+      syncInputs(savedChoice().consent);
+      settingsButton.setAttribute('aria-expanded', 'true');
+      if (details) {
+        details.open = true;
+        details.querySelector('summary')?.focus();
+      }
     });
-
+    panel.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && settingsOpened) close();
+    });
     panel
       .querySelector('[data-consent-accept]')
-      ?.addEventListener('click', () => {
-        if (!saveChoice('granted')) return;
-        panel.hidden = true;
-        startAnalytics();
-        main?.focus({ preventScroll: true });
-      });
-
+      ?.addEventListener('click', () =>
+        save({ analytics: true, advertising: true }),
+      );
     panel
       .querySelector('[data-consent-reject]')
-      ?.addEventListener('click', () => {
-        if (!saveChoice('denied')) return;
-        panel.hidden = true;
-        if (tagStarted) {
-          setAnalyticsSender(undefined);
-          gtag('consent', 'update', consentValues('denied'));
-          clearAnalyticsCookies();
-          // This multipage site reloads into the blocked state after withdrawal.
-          location.reload();
-        } else {
-          main?.focus({ preventScroll: true });
-        }
+      ?.addEventListener('click', () => save(NO_CONSENT));
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      save({
+        analytics: analytics?.checked === true,
+        advertising: advertising?.checked === true,
       });
+    });
+    window.addEventListener('storage', (event) => {
+      if (
+        event.key !== null &&
+        event.key !== CONSENT_KEY &&
+        event.key !== LEGACY_CONSENT_KEY
+      )
+        return;
+      const { consent, current } = savedChoice();
+      syncInputs(consent);
+      clearOptionalCookies(consent);
+      if (!settingsOpened) panel.hidden = current;
+      if (!consent.analytics) stopAnalytics(true);
+      else startAnalytics();
+    });
   }
 </script>

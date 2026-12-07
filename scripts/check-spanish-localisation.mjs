@@ -257,7 +257,7 @@ const translatedPages = [
     ru: '/ru/about-us',
     title: 'Sobre All Yacht Service | Inspector naval de yates',
     description:
-      'Conozca All Yacht Service y a Aleksandrs Tolkacovs, inspector naval certificado por IIMS con base en Altea, España.',
+      'Conozca a Aleksandrs Tolkacovs, inspector naval independiente y capitán titulado con base en Altea, España.',
     h1: 'Sobre All Yacht Service',
     pageType: 'AboutPage',
     serviceCount: 0,

@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../../surveyor-credentials';
 import type {
   SurveyTipsArticle,
   SurveyTipsImage,
@@ -35,8 +36,7 @@ export const russianDeckMoistureSoftSpotsArticle = {
     'Информационный материал о возможной влаге и мягких участках палубы яхты',
   author: {
     name: 'Aleksandrs Tolkacovs',
-    professionalDescription:
-      'Сертифицированный IIMS сюрвейер яхт и маломерных судов',
+    professionalDescription: `Профессиональная квалификация: ${IIMS_QUALIFICATION}`,
   },
   breadcrumbs: [
     { label: 'Главная', href: '/ru' },

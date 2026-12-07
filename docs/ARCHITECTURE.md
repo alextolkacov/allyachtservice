@@ -19,7 +19,7 @@ The declared runtime and dependency ranges are authoritative in [`package.json`]
 
 Dynamic server-side behavior is deliberately limited to the Contact endpoint in [`functions/api/contact.ts`](../functions/api/contact.ts). Calculators run in the browser but their formulas and stored-payload validators are maintained as typed domain modules.
 
-The shared document shell includes the consent-controlled Google Analytics integration. See [Analytics](ANALYTICS.md) for its storage, loading and page-view contract.
+The shared document shell controls Analytics separately from Advertising. Only an Analytics preference can load the existing GA4 tag; recording an Advertising preference does not initialize an advertising tag. [Analytics](ANALYTICS.md) documents storage, legacy migration and page views; [ADR-0008](adr/0008-independent-measurement-consent.md) records the isolation requirement.
 
 Operator facts come from the existing legal module; a shared policy facts component renders them in three languages. The [operator migration](LEGAL_OPERATOR_MIGRATION_SPRINT_11.md) does not change rendering, provider bindings, mail routing or the Contact request contract.
 

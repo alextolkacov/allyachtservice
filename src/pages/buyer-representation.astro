@@ -1,4 +1,5 @@
 ---
+import { IIMS_QUALIFICATION } from '../data/surveyor-credentials';
 import { buyerRepresentationPage } from '../data/buyer-representation';
 import { commercialRelationship } from '../i18n/commercial-relationship';
 import ServiceLayout from '../layouts/ServiceLayout.astro';
@@ -54,9 +55,8 @@ const serviceSchema = createServiceSchema({
       Support is provided by
       {' '}<a class="text-link" href="/about-us#aleksandrs-tolkacovs"
         >Aleksandrs Tolkacovs</a
-      >, an IIMS-Certified Yacht and Small Craft Marine Surveyor and licensed
-      captain, with more than 20 years of experience in engineering, quality
-      assurance and management.
+      >, a licensed captain who holds the {IIMS_QUALIFICATION}, with more than
+      20 years of experience in engineering, quality assurance and management.
     </p>
     <p class="service-note">
       The exact scope is agreed individually according to the yacht, location,

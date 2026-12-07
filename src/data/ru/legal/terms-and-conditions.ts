@@ -18,7 +18,7 @@ export const russianTermsAndConditions = {
     { id: 'tips', label: 'Советы по сюрвейерскому осмотру яхт' },
     {
       id: 'brokerage',
-      label: 'Яхты на продажу и внешние брокерские услуги',
+      label: 'Внешние брокерские услуги и конфликт интересов',
     },
     { id: 'external-links', label: 'Внешние ссылки' },
     {

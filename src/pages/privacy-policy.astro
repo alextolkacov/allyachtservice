@@ -178,7 +178,10 @@ const toc = [
     <ul>
       <li>Cloudflare for website delivery, security and Turnstile.</li>
       <li>Google Workspace for email delivery and mailbox storage.</li>
-      <li>Google Analytics for consented website visit measurement.</li>
+      <li>
+        Google Analytics for optional website measurement, only with your
+        Analytics consent.
+      </li>
       <li>Technical providers necessary to operate or secure the website.</li>
       <li>Professional advisers where necessary.</li>
       <li>
@@ -187,6 +190,13 @@ const toc = [
       </li>
       <li>Public authorities where disclosure is legally required.</li>
     </ul>
+    <p>
+      The All Yacht Service Google Analytics property is no longer linked to a
+      Google Ads account. This website does not load a Google Ads measurement
+      tag, and advertising measurement and remarketing are not active. If we
+      introduce either, we will update our disclosures and ask for explicit
+      Advertising consent before it starts.
+    </p>
     <p>
       Access to enquiry and service information is limited according to its
       purpose and the relevant professional role. This notice does not cover
@@ -201,17 +211,7 @@ const toc = [
       Turnstile protects the Contact form from automated abuse. Browser-based
       checks produce a verification token which the server validates with
       Cloudflare before accepting the enquiry. Cloudflare may process technical
-      browser, device, network and interaction signals for this purpose. All
-      Yacht Service does not use Turnstile for advertising.
-    </p>
-    <p>
-      The Contact page uses Cloudflare’s implicit widget rendering with the
-      action <code>contact</code> and a light theme. The repository does not set an
-      invisible or non-interactive mode and does not configure pre-clearance; the
-      widget type and account-level pre-clearance setting must be confirmed in the
-      Cloudflare dashboard before production. Storage behaviour can vary with that
-      configuration, so this policy does not claim Turnstile is cookie-free in every
-      possible setup.
+      browser, device, network and interaction signals for this purpose.
     </p>
     <p>
       Read Cloudflare’s
@@ -226,16 +226,14 @@ const toc = [
   <section id="google-workspace" aria-labelledby="google-workspace-heading">
     <h2 id="google-workspace-heading">10. Google Workspace</h2>
     <p>
-      Form submissions are delivered to
-      <a href={`mailto:${legalConfig.email}`}>{legalConfig.email}</a>. Email
-      content and attachments may be stored in the Google Workspace mailbox and
-      accessed by authorised mailbox users. Google processes this data under the
-      applicable service and data-processing terms. No particular Google data
-      region or transfer mechanism is asserted here because the account and
-      contract settings require confirmation.
+      We use Google Workspace to receive, store and respond to enquiries sent to <a
+        href={`mailto:${legalConfig.email}`}>{legalConfig.email}</a
+      >. Authorised mailbox users may access messages and attachments to handle
+      your enquiry or provide an instructed service. The retention periods below
+      apply to these records.
     </p>
     <p>
-      See Google’s current
+      For general information about Google's data-processing terms, see its
       <a
         href="https://cloud.google.com/terms/data-processing-addendum/"
         target="_blank"
@@ -254,9 +252,8 @@ const toc = [
     </h2>
     <p>
       Some service providers may process or support personal data from locations
-      outside the European Economic Area. Where required, transfers are handled
-      using applicable contractual or legal safeguards made available by the
-      relevant provider.
+      outside the European Economic Area. Where required, such transfers are
+      subject to applicable contractual or legal safeguards.
     </p>
   </section>
 
@@ -272,6 +269,7 @@ const toc = [
         {legalConfig.unsuccessfulQuoteRetentionMonths} months after the quotation
         expires or the last substantive contact, whichever is later.
       </li>
+      <li>{legalWording.surveyReportRetentionDescription}</li>
       <li>{legalWording.clientRecordRetentionDescription}</li>
       <li>{legalWording.securityRecordRetentionDescription}</li>
     </ul>

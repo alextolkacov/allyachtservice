@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../surveyor-credentials';
 import { serviceLimits } from '../service-limits';
 import { insuranceSurveyPage } from '../insurance-survey';
 import { siteConfig } from '../site';
@@ -191,8 +192,7 @@ const reportItems = [
 
 const whyChoose = [
   'Evaluación profesional independiente',
-  'Inspector naval de yates y embarcaciones menores certificado por IIMS',
-  'Yacht & Small Craft Professional Qualification',
+  `Cualificación profesional: ${IIMS_QUALIFICATION}`,
   'Capitán titulado con experiencia práctica en veleros y yates a motor',
   'Más de 20 años de experiencia en ingeniería, control de calidad y gestión',
   'Informes de inspección claros, detallados y prácticos',
@@ -260,8 +260,7 @@ export const spanishInsuranceSurveyPage = {
         },
         {
           type: 'paragraph',
-          content:
-            'Las inspecciones son realizadas por Aleksandrs Tolkacovs, Inspector naval de yates y embarcaciones menores certificado por IIMS y capitán titulado, con más de 20 años de experiencia en ingeniería, control de calidad y gestión.',
+          content: `Las inspecciones son realizadas por Aleksandrs Tolkacovs, capitán titulado y titular de la cualificación «${IIMS_QUALIFICATION}», con más de 20 años de experiencia en ingeniería, control de calidad y gestión.`,
         },
       ],
     },

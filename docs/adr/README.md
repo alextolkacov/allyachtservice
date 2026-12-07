@@ -35,3 +35,4 @@ Use [the template](TEMPLATE.md). When rationale, alternatives or exact historica
 - [ADR-0005: Contact form with Pages Function, Turnstile and Gmail](0005-contact-form-turnstile-gmail.md)
 - [ADR-0006: Localized presentation with shared canonical domain logic](0006-localised-presentation-shared-domain-logic.md)
 - [ADR-0007: Static localized Survey Tips article architecture](0007-survey-tips-static-article-architecture.md)
+- [ADR-0008: Independent measurement consent](0008-independent-measurement-consent.md)

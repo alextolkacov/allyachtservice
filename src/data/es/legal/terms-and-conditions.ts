@@ -18,7 +18,7 @@ export const spanishTermsAndConditions = {
     { id: 'tips', label: 'Consejos para la inspección de yates' },
     {
       id: 'brokerage',
-      label: 'Yates en venta e intermediación externa',
+      label: 'Intermediación externa y conflictos de intereses',
     },
     { id: 'external-links', label: 'Enlaces externos' },
     { id: 'permitted-use', label: 'Propiedad intelectual y uso permitido' },

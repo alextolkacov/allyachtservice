@@ -4,7 +4,7 @@ import { createContactHref } from '../utils/contact';
 export const aboutUsPage = {
   title: 'About All Yacht Service | Yacht Surveyor in Spain',
   description:
-    'Meet Aleksandrs Tolkacovs, an IIMS-certified yacht and small craft marine surveyor and licensed captain based in Altea, Spain.',
+    'Meet Aleksandrs Tolkacovs, independent marine surveyor and licensed captain based in Altea, Spain.',
   pathname: '/about-us',
   eyebrow: 'Professional yacht services',
   heading: 'About All Yacht Service',
@@ -200,8 +200,7 @@ export const aboutUsPage = {
   person: {
     id: '/about-us#aleksandrs-tolkacovs',
     name: siteConfig.surveyor,
-    jobTitle:
-      'IIMS-Certified Yacht and Small Craft Marine Surveyor and Licensed Captain',
+    jobTitle: 'Yacht and small craft marine surveyor and licensed captain',
     knowsAbout: [
       'Yacht surveying',
       'Pre-purchase yacht surveys',

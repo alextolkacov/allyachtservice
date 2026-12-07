@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../../surveyor-credentials';
 import type {
   SurveyTipArticlePageData,
   SurveyTipsArticle,
@@ -39,8 +40,7 @@ export const spanishYachtLiferaftChecksBeforePurchaseArticle = {
     'Infografía sobre una balsa salvavidas: revisión, capacidad, acceso y puesta a flote',
   author: {
     name: 'Aleksandrs Tolkacovs',
-    professionalDescription:
-      'Inspector naval de yates y embarcaciones menores certificado por IIMS',
+    professionalDescription: `Cualificación profesional: ${IIMS_QUALIFICATION}`,
   },
   breadcrumbs: [
     {
@@ -154,7 +154,7 @@ export const spanishYachtLiferaftChecksBeforePurchaseArticle = {
     id: 'liferaft-author',
     title: 'Sobre el autor',
     paragraphs: [
-      'Aleksandrs Tolkacovs es inspector naval de yates y embarcaciones menores certificado por IIMS y capitán titulado. Cuenta con más de 20 años de experiencia en ingeniería, aseguramiento de la calidad y gestión, además de experiencia práctica en la operación de yates.',
+      `Aleksandrs Tolkacovs es capitán titulado y posee la cualificación «${IIMS_QUALIFICATION}». Cuenta con más de 20 años de experiencia en ingeniería, aseguramiento de la calidad y gestión, además de experiencia práctica en la operación de yates.`,
     ],
   },
   sources: {

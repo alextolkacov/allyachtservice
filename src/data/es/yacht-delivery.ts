@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../surveyor-credentials';
 import { serviceLimits } from '../service-limits';
 import { yachtDeliveryPage } from '../yacht-delivery';
 import { siteConfig } from '../site';
@@ -39,7 +40,7 @@ const processSteps = [
 ] as const;
 
 const whyChoose = [
-  'Inspector naval de yates y embarcaciones menores certificado por IIMS',
+  `Cualificación profesional: ${IIMS_QUALIFICATION}`,
   'Capitán titulado con experiencia práctica en entrega de yates',
   'Experiencia operando veleros y yates a motor en distintas zonas marítimas europeas',
   'Experiencia en ingeniería y control de calidad',
@@ -99,7 +100,7 @@ export const spanishYachtDeliveryPage = {
               text: 'Aleksandrs Tolkacovs',
               href: '/es/about-us#perfil-profesional',
             },
-            ', inspector naval de yates y embarcaciones menores certificado por IIMS y capitán titulado, con experiencia práctica operando veleros y yates a motor en el Mediterráneo, el mar Báltico, el canal de la Mancha y el golfo de Vizcaya.',
+            `, capitán titulado y titular de la cualificación «${IIMS_QUALIFICATION}», con experiencia práctica operando veleros y yates a motor en el Mediterráneo, el mar Báltico, el canal de la Mancha y el golfo de Vizcaya.`,
           ],
         },
       ],

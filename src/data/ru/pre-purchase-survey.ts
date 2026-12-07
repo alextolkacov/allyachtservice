@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../surveyor-credentials';
 import { serviceLimits } from '../service-limits';
 import { prePurchaseSurveyPage } from '../pre-purchase-survey';
 import { siteConfig } from '../site';
@@ -303,8 +304,7 @@ const sections: readonly LocalizedSection[] = [
         style: 'check',
         items: [
           'Независимый подход с приоритетом интересов клиента',
-          'Сюрвейер яхт и маломерных судов, сертифицированный IIMS',
-          'Yacht & Small Craft Professional Qualification',
+          `Профессиональная квалификация: ${IIMS_QUALIFICATION}`,
           'Лицензированный капитан с практическим морским опытом',
           'Более 20 лет опыта в инженерии, обеспечении качества и управлении',
           'Понятные отчёты с фотографиями и приоритетами',

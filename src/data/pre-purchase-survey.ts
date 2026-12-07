@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from './surveyor-credentials';
 import { siteConfig } from './site';
 import { createContactHref } from '../utils/contact';
 
@@ -161,8 +162,7 @@ export const prePurchaseSurveyPage = {
   ],
   whyChoose: [
     'Independent, buyer-focused approach',
-    'IIMS-Certified Yacht and Small Craft Marine Surveyor',
-    'Yacht & Small Craft Professional Qualification',
+    `${IIMS_QUALIFICATION}`,
     'Licensed captain with yacht delivery and regatta experience',
     'More than 20 years of engineering, quality-assurance and management experience',
     'Clear, detailed and practical survey reports',

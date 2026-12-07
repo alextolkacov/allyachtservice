@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../surveyor-credentials';
 import type { HomeService } from '../home';
 import { commercialRelationship } from '../../i18n/commercial-relationship';
 import { createContactHref } from '../../utils/contact';
@@ -32,8 +33,7 @@ export const russianHomeIntroduction = {
   eyebrow: 'Сюрвейерские осмотры яхт в Испании',
   heading: 'Независимый яхтенный сюрвейер на Коста-Бланке, Испания',
   body: 'All Yacht Service проводит профессиональные сюрвейерские осмотры яхт из Альтеа, Аликанте, в Испании и, по согласованию, в Средиземноморье. Предпокупочные и страховые осмотры, оценка стоимости и ущерба помогают покупателям и владельцам понять наблюдаемое состояние яхты в рамках согласованного задания.',
-  trustLine:
-    'Осмотры проводит Aleksandrs Tolkacovs — сертифицированный IIMS сюрвейер яхт и маломерных судов с квалификацией Yacht & Small Craft и лицензированный капитан.',
+  trustLine: `Осмотры проводит Aleksandrs Tolkacovs — сюрвейер яхт и маломерных судов и лицензированный капитан. Он имеет профессиональную квалификацию «${IIMS_QUALIFICATION}».`,
 } as const;
 
 export const russianHomeServices = [
@@ -173,7 +173,7 @@ export const russianHomeAbout = {
   eyebrow: 'О компании All Yacht Service',
   heading: 'Опыт, точность и персональный подход',
   paragraphs: [
-    'All Yacht Service возглавляет Aleksandrs Tolkacovs — сертифицированный IIMS сюрвейер яхт и маломерных судов и лицензированный капитан с практическим опытом управления парусными и моторными яхтами в Средиземном и Балтийском морях, Ла-Манше и Бискайском заливе.',
+    `All Yacht Service возглавляет Aleksandrs Tolkacovs — лицензированный капитан с практическим опытом управления парусными и моторными яхтами в Средиземном и Балтийском морях, Ла-Манше и Бискайском заливе. Он имеет профессиональную квалификацию «${IIMS_QUALIFICATION}».`,
     'В основе услуг — более 20 лет опыта в инженерии, обеспечении качества и управлении.',
     `${commercialRelationship.ru.operator} ${commercialRelationship.ru.role} ${commercialRelationship.ru.conflict}`,
   ],

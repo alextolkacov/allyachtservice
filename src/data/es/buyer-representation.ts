@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../surveyor-credentials';
 import { buyerRepresentationPage } from '../buyer-representation';
 import { commercialRelationship } from '../../i18n/commercial-relationship';
 import { siteConfig } from '../site';
@@ -174,8 +175,7 @@ const processSteps = [
 
 const whyChoose = [
   'Enfoque técnico independiente y centrado en el comprador',
-  'Inspector naval de yates y embarcaciones menores certificado por IIMS',
-  'Yacht & Small Craft Professional Qualification',
+  `Cualificación profesional: ${IIMS_QUALIFICATION}`,
   'Capitán titulado con experiencia en entrega de yates y regatas',
   'Más de 20 años de experiencia en ingeniería, control de calidad y gestión',
   'Explicación clara de los hallazgos técnicos y sus prioridades',
@@ -249,7 +249,7 @@ export const spanishBuyerRepresentationPage = {
               text: 'Aleksandrs Tolkacovs',
               href: '/es/about-us#perfil-profesional',
             },
-            ', inspector naval de yates y embarcaciones menores certificado por IIMS y capitán titulado, con más de 20 años de experiencia en ingeniería, control de calidad y gestión.',
+            `, capitán titulado y titular de la cualificación «${IIMS_QUALIFICATION}», con más de 20 años de experiencia en ingeniería, control de calidad y gestión.`,
           ],
         },
         {

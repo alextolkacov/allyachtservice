@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../../surveyor-credentials';
 import type {
   SurveyTipArticlePageData,
   SurveyTipsArticle,
@@ -38,8 +39,7 @@ export const russianYachtAnchoringGearBeforePurchaseArticle = {
     'Инфографика о якорном устройстве с цепью, канатом, палубными креплениями и перечнем элементов для проверки перед покупкой яхты',
   author: {
     name: 'Aleksandrs Tolkacovs',
-    professionalDescription:
-      'Сертифицированный IIMS сюрвейер яхт и маломерных судов',
+    professionalDescription: `Профессиональная квалификация: ${IIMS_QUALIFICATION}`,
   },
   breadcrumbs: [
     { label: 'Главная', href: '/ru' },
@@ -161,7 +161,7 @@ export const russianYachtAnchoringGearBeforePurchaseArticle = {
     id: 'avtor-yakor',
     title: 'Об авторе',
     paragraphs: [
-      'Aleksandrs Tolkacovs — сертифицированный IIMS сюрвейер яхт и маломерных судов и лицензированный капитан. За его плечами более 20 лет работы в инженерии, контроле качества и управлении, а также практический опыт эксплуатации яхт.',
+      `Aleksandrs Tolkacovs — лицензированный капитан. Он имеет профессиональную квалификацию «${IIMS_QUALIFICATION}». За его плечами более 20 лет работы в инженерии, контроле качества и управлении, а также практический опыт эксплуатации яхт.`,
     ],
   },
   sources: {

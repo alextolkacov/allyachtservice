@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../../surveyor-credentials';
 import type {
   SurveyTipsArticle,
   SurveyTipsImage,
@@ -36,8 +37,7 @@ export const spanishDeckMoistureSoftSpotsArticle = {
     'Gráfico sobre la entrada de humedad y las zonas blandas en la cubierta de un yate',
   author: {
     name: 'Aleksandrs Tolkacovs',
-    professionalDescription:
-      'Inspector naval de yates y embarcaciones menores certificado por IIMS',
+    professionalDescription: `Cualificación profesional: ${IIMS_QUALIFICATION}`,
   },
   breadcrumbs: [
     { label: 'Inicio', href: '/es' },

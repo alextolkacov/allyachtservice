@@ -41,7 +41,9 @@ The Function exchanges the stored refresh token for a short-lived Google access 
 
 ## Browser storage and third parties
 
-Current code uses `sessionStorage` for calculator handoff and a read/remove compatibility key. The analytics choice is stored in first-party `localStorage`; the Google tag and its cookies are allowed only after an explicit analytics grant. Regression checks restrict this tracking and persistent storage to the consent component and still prohibit unrecorded services. Turnstile, Gmail and consented Google Analytics are the relevant external processors in current website operation. See [Analytics](ANALYTICS.md) and the localized cookie policies.
+Current code uses `sessionStorage` for calculator handoff and a read/remove compatibility key. Independent Analytics and Advertising choices share a versioned first-party `localStorage` record. Only Analytics consent loads GA4; Advertising preference does not initialize any tag. Provider-side destinations may change without a code release, so verify them in addition to the browser. Do not retain or print real Contact data in network logs. Never let a local test submit a real enquiry or advertising conversion. See [Analytics](ANALYTICS.md) and the localized policies.
+
+The Contact Turnstile widget renders implicitly with action `contact` and a light theme; it does not explicitly select widget mode or pre-clearance. Confirm the production widget's actual mode, hostname allowlist, pre-clearance and observed storage in Cloudflare. Do not claim that `cf_clearance` is used (or that Turnstile is cookie-free) solely from repository code. For Workspace, verify the mailbox's controller, applicable data-processing terms and account settings with the owner; do not infer a storage region or international-transfer arrangement.
 
 ## Headers and routing
 

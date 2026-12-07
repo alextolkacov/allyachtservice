@@ -236,7 +236,7 @@ const translatedServiceRoutes = [
     ru: '/ru/about-us',
     title: 'Об All Yacht Service | Яхтенный сюрвейер',
     description:
-      'Узнайте больше об All Yacht Service и Александре Толкачёве — сертифицированном IIMS сюрвейере яхт и маломерных судов в Альтее, Испания.',
+      'Познакомьтесь с Александром Толкачёвым, независимым яхтенным сюрвейером и лицензированным капитаном из Альтеи, Испания.',
     heading: 'Об All Yacht Service',
   },
 ];
@@ -757,7 +757,7 @@ const translatedLegalRoutes = [
     ru: '/ru/cookie-policy',
     title: 'Политика cookies и хранения данных | All Yacht Service',
     description:
-      'Информация о cookies, Cloudflare Turnstile, данных калькуляторов и аналитике Google Analytics на сайте All Yacht Service.',
+      'Информация о cookies, хранилище браузера и настройках аналитики и рекламы на сайте All Yacht Service.',
     heading: 'Политика использования cookies и хранения данных в браузере',
   },
   {
@@ -1387,7 +1387,7 @@ if (existsSync(distDirectory)) {
     'ays:pre-purchase-survey-estimate:v1',
     'ays:yacht-delivery-estimate:v1',
     'ays:contact-prefill',
-    'ays:analytics-consent:v1',
+    'ays:cookie-consent:v2',
   ]) {
     assert(
       russianCookiePolicy.includes(`<code>${storageKey}</code>`),
@@ -1396,7 +1396,7 @@ if (existsSync(distDirectory)) {
   }
   assert(
     visibleText(russianCookiePolicy).includes(
-      'Текущий исходный код не создаёт этот ключ.',
+      'Сайт не сохраняет новые данные с этим ключом.',
     ) &&
       visibleText(russianCookiePolicy).includes(
         'Google Analytics 4 измеряет посещения только после вашего согласия',

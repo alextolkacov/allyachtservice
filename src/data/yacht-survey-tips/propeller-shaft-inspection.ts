@@ -1,3 +1,4 @@
+import { IIMS_QUALIFICATION } from '../surveyor-credentials';
 import type {
   SurveyTipArticlePageData,
   SurveyTipsArticle,
@@ -38,8 +39,7 @@ export const propellerShaftInspectionArticle = {
     'All Yacht Service infographic on propeller blade damage, shaft wear, bearing play, seals and vibration checks',
   author: {
     name: 'Aleksandrs Tolkacovs',
-    professionalDescription:
-      'IIMS-Certified Yacht and Small Craft Marine Surveyor',
+    professionalDescription: `${IIMS_QUALIFICATION}`,
   },
   breadcrumbs: [
     { label: 'Home', href: '/' },
@@ -194,7 +194,7 @@ export const propellerShaftInspectionArticle = {
     id: 'propeller-shaft-author',
     title: 'About the Author',
     paragraphs: [
-      'Aleksandrs Tolkacovs is an IIMS-Certified Yacht and Small Craft Marine Surveyor, licensed captain and founder of All Yacht Service. His work draws on more than 20 years of experience in engineering, quality assurance, yacht operation and management.',
+      `Aleksandrs Tolkacovs is a licensed captain and founder of All Yacht Service. He holds the ${IIMS_QUALIFICATION}. His work draws on more than 20 years of experience in engineering, quality assurance, yacht operation and management.`,
     ],
   },
   sources: {
