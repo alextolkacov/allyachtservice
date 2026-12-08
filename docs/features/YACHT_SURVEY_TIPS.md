@@ -43,6 +43,8 @@ The localized [buyer guide](../../src/pages/pre-purchase-yacht-survey-guide.astr
 13. Build, verify the three sitemap URLs and reciprocal hreflang/English x-default, and run all applicable regressions.
 14. Deploy and request Search Console indexing only when explicitly authorized; otherwise report the local state.
 
+For a contextual citation in a technical section, use a paragraph array of plain text and typed `{ label, href }` links. Keep existing plain-text paragraphs unchanged. Use the separate visible caption and source links to credit the original photograph and link its licence.
+
 The repository skill [Add Tuesday Yacht Survey Tip](../../.agents/skills/add-yacht-survey-tip/SKILL.md) packages this workflow.
 
 ## Content and safety rules

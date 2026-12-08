@@ -222,6 +222,14 @@ export const surveyTipEditorial: Readonly<Record<string, EditorialEntry>> = {
     ],
     buyerGuide: true,
   },
+  'yacht-navigation-light-checks-before-purchase': {
+    category: 'onboard-systems',
+    related: [
+      'yacht-electrical-corrosion',
+      'plan-pre-purchase-yacht-sea-trial',
+      'yacht-liferaft-checks-before-purchase',
+    ],
+  },
   'yacht-sail-condition-checks': {
     category: 'rigging-deck-equipment',
     related: [

@@ -300,6 +300,23 @@ const spanishSurveyTipsPages = [
     article: false,
   },
   {
+    en: '/yacht-survey-tips/yacht-navigation-light-checks-before-purchase',
+    es: '/es/yacht-survey-tips/yacht-navigation-light-checks-before-purchase',
+    ru: '/ru/yacht-survey-tips/yacht-navigation-light-checks-before-purchase',
+    title: 'Luces de navegación: qué comprobar antes de comprar un yate',
+    description:
+      'Cómo comprobar las luces de navegación de un yate antes de comprarlo, revisar lentes, fijaciones y cableado y conocer los límites de una prueba en puerto.',
+    h1: 'Antes de comprar un yate, compruebe todas las luces de navegación',
+    article: true,
+    datePublished: '2026-12-08',
+    dateModified: '2026-12-08',
+    timeRequired: 'PT3M',
+    image: '/images/yacht-survey-tips/navigation-lights-survey-tip.png',
+    width: 1080,
+    height: 1350,
+    authorLine: 'Por Aleksandrs Tolkacovs',
+  },
+  {
     en: '/yacht-survey-tips/yacht-liferaft-checks-before-purchase',
     es: '/es/yacht-survey-tips/yacht-liferaft-checks-before-purchase',
     ru: '/ru/yacht-survey-tips/yacht-liferaft-checks-before-purchase',

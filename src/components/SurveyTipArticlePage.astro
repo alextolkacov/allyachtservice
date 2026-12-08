@@ -168,7 +168,17 @@ const articleSchema: StructuredData = {
             <section aria-labelledby={section.id}>
               <h2 id={section.id}>{section.title}</h2>
               {section.paragraphs.map((paragraph) => (
-                <p>{paragraph}</p>
+                <p>
+                  {typeof paragraph === 'string'
+                    ? paragraph
+                    : paragraph.map((part) =>
+                        typeof part === 'string' ? (
+                          part
+                        ) : (
+                          <a href={part.href}>{part.label}</a>
+                        ),
+                      )}
+                </p>
               ))}
               {section.items && section.items.length > 0 && (
                 <ul class="survey-guide-list-grid">

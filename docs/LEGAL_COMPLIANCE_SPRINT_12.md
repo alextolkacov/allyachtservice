@@ -1,6 +1,21 @@
 # Sprint 12: Legal, measurement consent and professional wording
 
-Sprint 12–12.2 revision date: 7 December 2026. **Local candidate only; NO-GO for publication pending independent review and confirmation of applicable Workspace processing terms and safeguards.** The owner removed the AYS GA4-to-Google Ads link and retired the legacy custom event. See [Sprint 12.2](#sprint-122-final-compliance-review) for the current state; earlier provider findings and gates below are historical. This is an engineering record, not legal advice or independent approval.
+Sprint 12–12.2 revision date: 7 December 2026. **Website changes are live.** See [Production verification](#production-verification--7-december-2026) for the deployed commit, tests, and remaining issues. The earlier review describes the unpublished candidate and its then-current gates. Google Workspace administrative changes are deferred and the applicable processing terms and safeguards remain unverified. This is an engineering record, not legal advice or independent approval.
+
+## Production verification — 7 December 2026
+
+| Item               | Observed result                                                                                                                                                                                                                                                                               |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Intended release   | `ed944e8d5da8552d75595595801e0d4024bc8151`; its diff against `7dfde1dbe4bcdf9327a5edcea74bca2a9d0d2327` matched all 135 manifest paths. The working tree was clean at intake.                                                                                                                 |
+| Cloudflare Pages   | The existing GitHub integration had already started the production build for that commit on `main`. Cloudflare marked it successful and active on **7 December 2026 at 13:56:29 CET (12:56:29 UTC)**, deployment `a20d991c-7ae3-4cc3-80fb-89a434e6d5da`. No second push or deploy was needed. |
+| Rollback reference | Previous successful production deployment `5fa9db3d-9915-4125-9646-3c203ed3e6f9`, commit `7dfde1dbe4bcdf9327a5edcea74bca2a9d0d2327`. No rollback was made.                                                                                                                                    |
+
+- **Release checks:** Preview-safe and indexable builds of the exact commit passed. Formatting, ESLint, Astro and Functions TypeScript, documentation, legal, EN/ES/RU and credential checks, analytics/Contact mocks, calculator, positioning, pre-purchase, Spanish SEO and Survey Tips passed. Local Pages verified 66 exact redirects and genuine 404s; build checks covered 6,764 internal link and anchor checks. A redacted secret scan and Git whitespace checks passed.
+- **Live content and indexing:** All 12 localized legal pages matched the reviewed release sections. The registered Latvian entity, company registration and tax identifier, Altea office, COO wording, personal IIMS qualification, five-year survey retention rule and inactive Advertising copy were present. The live sitemap contained 111 URLs and matched the indexable build. All 112 HTML routes matched title, description, robots, canonical, hreflang, social metadata and JSON-LD. All 66 native redirects returned a single 301 to a live canonical target, both without and with a query string. Five unknown/unsupported paths returned noindex 404s.
+- **Live privacy:** All consent combinations, persisted preferences, legacy preference migration and withdrawal passed in Chrome using the normal GA4 tag. Ten consented loads produced ten page views, with nine cached tag loads. Advertising alone loaded neither Analytics nor Ads; accepting both still did not enable Ads. No Ads requests or cookies, unexpected automatic form/search/outbound events, or synthetic enquiry values were seen. Google collectors were intercepted. History changes did not produce duplicate page views. The browser observed survey and quote-intent requests; this does not verify receipt of `quote_request_clicked` or `generate_lead` in the GA4 property.
+- **Live Contact and calculators:** Both calculators, service preselection and estimate revision/removal passed at representative widths across EN/ES/RU. The certificate preview and PDF worked. Contact and its Turnstile widget loaded in three languages. All production submissions were blocked in the checks; no enquiry was sent, and a completed challenge and inbox delivery were not reverified. Local mocked accepted, invalid and duplicate Contact cases passed separately.
+- **Scope and open items:** Nothing in this release changed Premium Yachts Spain's website, tag or Ads settings. Its public homepage still responded, but its private Ads delivery and conversion reporting were not independently tested. No provider settings were changed. The unrelated GitHub Pages build failed; it is not the successful Cloudflare deployment for the canonical site. Workspace arrangements and independent legal/accounting review remain open.
+- **Public repository exposure:** The release commit was already publicly accessible on GitHub at intake and included internal provider-review notes. The Cloudflare site returned 404 for this document and does not serve the source repository. Rolling back Cloudflare would not remove the Git history. Do not push another internal report or rewrite shared history without separate approval. This production-verification update is local only.
 
 ## Sprint 12 and 12.1 — what changed
 
@@ -226,7 +241,7 @@ Privacy §8 removes Ads from the current recipients list and discloses the remov
 
 **Owner instruction:** Google Workspace administrative and contractual changes have been deferred at the owner's instruction until the establishment of a new company.
 
-The owner saw organization `allyachtservice`, Business Starter, Flexible billing, one licence, Cloud Data Processing Addendum (CDPA) **Not accepted**, Google Cloud Platform sharing disabled, and uncompleted local privacy representative and DPO fields. This is owner dashboard evidence, not independent review of the governing contract. The screen does not prove a CDPA was accepted, nor does it prove that the contract fails to incorporate processing terms by reference. See [Google's documentation on incorporation by reference](https://knowledge.workspace.google.com/admin/compliance/privacy-compliance-and-records-for-google-workspace-and-cloud-identity).
+The owner's administrative review did not establish which Cloud Data Processing Addendum (CDPA) or other processing terms apply. Keep non-public settings and evidence out of the public repository. Dashboard evidence does not establish whether the contract incorporates terms by reference. See [Google's documentation on incorporation by reference](https://knowledge.workspace.google.com/admin/compliance/privacy-compliance-and-records-for-google-workspace-and-cloud-identity).
 
 Before publication, have the independent reviewer confirm the actual contracting party, applicable processing terms and CDPA status, authorized mailbox and OAuth access, data-region settings or limits, retention/holds and international transfer safeguards. Confirm the related Spanish/Latvian operator disclosures, consumer and supervisory authority matters, legacy records and tax/invoicing obligations as appropriate. Do not infer the need for a DPO solely from a blank field or assume an EU data location. No administrative deferral resolves these obligations. SIA "Šķiperis" remains the approved operator; no future company is identified. Owner authorization after independent review is required. No contract, provider settings, mailbox authorization or infrastructure changed.
 
@@ -247,14 +262,10 @@ Before publication, have the independent reviewer confirm the actual contracting
 
 ### Independent reviewer access
 
-Review the **local** preview-safe candidate, not the current public pages. From
-a private copy containing the complete uncommitted candidate, build with
-`PUBLIC_SITE_INDEXABLE=false npm run build` and serve with
-`npm run preview -- --host 127.0.0.1`. For remote reviewers, share the candidate
-privately through an owner-approved channel without environment files, or
-review it together by screen share. Do not deploy a public preview. The twelve
-production URL paths below identify the documents; use these same paths on the
-local preview.
+The twelve paths below are live on `https://www.allyachtservice.com`. Before
+publication, the same paths were reviewed using a private preview-safe build
+with `PUBLIC_SITE_INDEXABLE=false`. Do not publish a separate review build or
+share environment files.
 
 | Document     | English                 | Spanish                    | Russian                    |
 | ------------ | ----------------------- | -------------------------- | -------------------------- |
@@ -265,7 +276,7 @@ local preview.
 
 ## File manifest (135 files)
 
-The branch and index are unchanged at `7dfde1dbe4bcdf9327a5edcea74bca2a9d0d2327` (`main` matches the local `origin/main` tracking ref). The worktree was clean at the start of Sprint 12; Sprint 12.1 and 12.2 began with the existing unstaged candidate. The files below are the combined release candidate, including three untracked files. Sprint 12.2 changed only this report, `docs/ANALYTICS.md`, `docs/BUSINESS_AND_LEGAL.md`, `src/components/CookieConsent.astro`, the six EN/ES/RU Privacy and Cookie pages, and `scripts/check-legal-foundation.mjs`.
+The files below are the combined release, verified against the committed diff from `7dfde1dbe4bcdf9327a5edcea74bca2a9d0d2327` to `ed944e8d5da8552d75595595801e0d4024bc8151`, including three new files. Sprint 12.2 changed only this report, `docs/ANALYTICS.md`, `docs/BUSINESS_AND_LEGAL.md`, `src/components/CookieConsent.astro`, the six EN/ES/RU Privacy and Cookie pages, and `scripts/check-legal-foundation.mjs`.
 
 ### Documentation
 

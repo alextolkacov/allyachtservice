@@ -15,6 +15,7 @@ export type RouteId =
   | 'yachtsForSale'
   | 'yachtSurveyTips'
   | 'prePurchaseYachtSurveyGuide'
+  | 'yachtNavigationLightChecksBeforePurchase'
   | 'yachtLiferaftChecksBeforePurchase'
   | 'yachtWinchChecksBeforePurchase'
   | 'yachtAnchoringGearBeforePurchase'
@@ -117,6 +118,11 @@ export const translatedRoutes: Record<
     en: '/pre-purchase-yacht-survey-guide',
     es: '/es/pre-purchase-yacht-survey-guide',
     ru: '/ru/pre-purchase-yacht-survey-guide',
+  },
+  yachtNavigationLightChecksBeforePurchase: {
+    en: '/yacht-survey-tips/yacht-navigation-light-checks-before-purchase',
+    es: '/es/yacht-survey-tips/yacht-navigation-light-checks-before-purchase',
+    ru: '/ru/yacht-survey-tips/yacht-navigation-light-checks-before-purchase',
   },
   yachtLiferaftChecksBeforePurchase: {
     en: '/yacht-survey-tips/yacht-liferaft-checks-before-purchase',

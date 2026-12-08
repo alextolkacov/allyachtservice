@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { log } from 'node:console';
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import process from 'node:process';
 import { URL } from 'node:url';
@@ -47,6 +48,20 @@ const authors = { en: 'By', es: 'Por', ru: 'Материал подготови�
 const personName = 'Aleksandrs Tolkacovs';
 const personId = `${origin}/about-us#aleksandrs-tolkacovs`;
 const businessId = `${origin}/#business`;
+const navigationLightsSlug = 'yacht-navigation-light-checks-before-purchase';
+const navigationLightsImage =
+  '/images/yacht-survey-tips/navigation-lights-survey-tip.png';
+const navigationLightsPhoto = readFileSync(
+  new URL('.' + navigationLightsImage, publicDir),
+);
+assert.equal(navigationLightsPhoto.readUInt32BE(16), 1080);
+assert.equal(navigationLightsPhoto.readUInt32BE(20), 1350);
+assert.equal(navigationLightsPhoto.length, 796883);
+assert.equal(
+  createHash('sha256').update(navigationLightsPhoto).digest('hex'),
+  'f252707c12163b585ac7101af930403345a975c3e002bd506834b4c53b71427e',
+  'The approved navigation-lights infographic must remain byte-identical',
+);
 const expectedRoutes = [];
 const guideHeadings = new Set();
 
@@ -165,6 +180,66 @@ for (const [locale, prefix] of locales) {
       topicPaths.every((href) => routes.includes(href.split('/').pop())),
       `${path}: published related routes`,
     );
+    if (slug === navigationLightsSlug) {
+      assert.equal(topic, 'onboard-systems');
+      assert.equal(article.datePublished, '2026-12-08');
+      assert.equal(article.dateModified, article.datePublished);
+      assert.equal(article.image, origin + navigationLightsImage);
+      assert.equal((articleHtml.match(/<h1(?:\s|>)/gu) ?? []).length, 1);
+      const faq =
+        articleHtml.match(
+          /<section aria-labelledby="navigation-lights-faq">([\s\S]*?)<\/section>/u,
+        )?.[1] ?? '';
+      assert.deepEqual(
+        [...faq.matchAll(/<h3 id="([^"]+)"/gu)].map(([, id]) => id),
+        ['lit-switch', 'mast-mounted-lights', 'dockside-compliance'],
+      );
+      assert.match(articleHtml, /<figcaption>[^<]*Robert So \/ Pexels\./u);
+      assert.ok(
+        articleHtml.includes(
+          'IIMS Professional Qualification in Yacht &amp; Small Craft Marine Surveying',
+        ),
+      );
+      for (const [heading, source] of [
+        [
+          'inspect-fittings',
+          'https://www.rya.org.uk/water-safety/passage-planning-and-navigation/navigation-lights/',
+        ],
+        [
+          'dockside-check-limitations',
+          'https://navcen.uscg.gov/sites/default/files/pdf/navRules/Handbook/Nav%20Rules%20Handbook_Corrected_08-12-2024.pdf#page=41',
+        ],
+        [
+          'dockside-check-limitations',
+          'https://www.rya.org.uk/water-safety/water-safety-at-night/be-prepared-from-dusk-to-dawn/',
+        ],
+        [
+          'navigation-lights-photo-sources',
+          'https://www.pexels.com/photo/close-up-of-the-navigational-lights-on-a-yacht-19750390/',
+        ],
+        ['navigation-lights-photo-sources', 'https://www.pexels.com/license/'],
+      ]) {
+        const content =
+          articleHtml
+            .split(`aria-labelledby="${heading}"`)[1]
+            ?.split('</section>')[0] ?? '';
+        assert.ok(
+          content.includes(`href="${source}"`),
+          `${path}: contextual reference or credit`,
+        );
+      }
+      for (const href of [
+        '/pre-purchase-survey',
+        '/pre-purchase-survey-calculator',
+        '/pre-purchase-yacht-survey-guide',
+        '/contact?service=pre-purchase-survey',
+      ]) {
+        assert.ok(
+          articleHtml.includes(`href="${prefix + href}"`),
+          `${path}: localized CTA`,
+        );
+      }
+    }
   }
   assert.deepEqual(
     articleDates,

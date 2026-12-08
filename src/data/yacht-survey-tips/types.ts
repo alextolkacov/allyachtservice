@@ -21,7 +21,7 @@ export interface SurveyTipsArticle {
 export interface SurveyTipContentSection {
   id: string;
   title: string;
-  paragraphs: readonly string[];
+  paragraphs: readonly SurveyTipParagraph[];
   items?: readonly string[];
   closingParagraphs?: readonly string[];
   note?: string;
@@ -41,6 +41,9 @@ export interface SurveyTipRelatedLink {
   label: string;
   href: string;
 }
+
+export type SurveyTipParagraph =
+  string | readonly (string | SurveyTipRelatedLink)[];
 
 export interface SurveyTipArticlePageData {
   sourceUrl: string;
